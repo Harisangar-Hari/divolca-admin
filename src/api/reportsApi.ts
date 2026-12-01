@@ -188,6 +188,7 @@ export interface AgingCustomer {
     CustomerName: string;
     CustomerPhone: string;
     CustomerEmail: string | null;
+    CustomerAddress: string;
     CustomerType: string;
     CreditLimit: number;
     CreditBalance: number;
@@ -231,6 +232,7 @@ export const getCustomerAging = async (): Promise<AgingResponse> => {
             CustomerName: c.CustomerName,
             CustomerPhone: c.CustomerPhone,
             CustomerEmail: c.CustomerEmail || null,
+            CustomerAddress: c.CustomerAddress || c.Address || c.Customers?.Address || "",
             CustomerType: c.CustomerType,
             CreditLimit: mapNum(c.CreditLimit),
             CreditBalance: mapNum(c.CreditBalance),
@@ -269,6 +271,7 @@ export interface OutstandingInvoice {
     CustomerId: string | null;
     CustomerName: string;
     CustomerPhone: string;
+    CustomerAddress: string;
     CustomerType: string;
 
     PaymentMode: string;
@@ -308,6 +311,7 @@ export const getOutstandingInvoices = async (): Promise<OutstandingInvoicesRespo
             CustomerId: r.CustomerId || null,
             CustomerName: r.CustomerName || "Walk-in Customer",
             CustomerPhone: r.CustomerPhone || "",
+            CustomerAddress: r.CustomerAddress || r.Address || r.Customers?.Address || "",
             CustomerType: r.CustomerType || "RETAIL",
 
             PaymentMode: r.PaymentMode || "cash",

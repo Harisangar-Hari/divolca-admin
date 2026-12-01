@@ -154,27 +154,30 @@ export default function Purchases() {
     };
 
     const addToCart = (p: Product) => {
-        const exists = cart.find(c => c.productId === p.id);
+        setCart((currentCart) => {
+            const exists = currentCart.find(c => c.productId === p.id);
 
-        if (exists) {
-            setCart(
-                cart.map(c =>
-                    c.productId === p.id
-                        ? { ...c, quantity: c.quantity + 1 }
-                        : c
-                )
-            );
-        } else {
-            setCart([
-                ...cart,
+            if (exists) {
+                const updatedItem = {
+                    ...exists,
+                    quantity: exists.quantity + 1,
+                };
+                return [
+                    updatedItem,
+                    ...currentCart.filter(c => c.productId !== p.id),
+                ];
+            }
+
+            return [
                 {
                     productId: p.id,
                     name: p.name,
                     quantity: 1,
                     costPrice: p.costPrice,
                 },
-            ]);
-        }
+                ...currentCart,
+            ];
+        });
     };
 
     const updateQty = (id: string, qty: number) => {
@@ -330,7 +333,7 @@ export default function Purchases() {
                 <div className="lg:col-span-2 bg-white p-4 rounded-2xl shadow-sm border border-black/5">
                     <div className="flex justify-between items-center mb-3">
                         <h2 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
-                            Products
+                            Products 
                         </h2>
                         <button
                             onClick={() => {
@@ -437,6 +440,16 @@ export default function Purchases() {
                             </option>
                         ))}
                     </select>
+
+                    {/* TOP TOTAL */}
+                    <div className="bg-[#12171A] rounded-2xl p-3 flex items-center justify-between">
+                        <p className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                            Total
+                        </p>
+                        <p className="font-mono text-xl font-semibold tabular-nums text-[#4ADE9A] [text-shadow:0_0_18px_rgba(74,222,154,0.35)]">
+                            Rs {total}
+                        </p>
+                    </div>
 
                     {cart.length === 0 ? (
                         <div className="py-8 text-center text-black/30 text-sm">

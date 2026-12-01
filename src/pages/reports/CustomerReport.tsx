@@ -89,7 +89,8 @@ export default function CustomerReport() {
                 !q ||
                 c.CustomerName.toLowerCase().includes(q) ||
                 c.CustomerPhone.includes(q) ||
-                (c.CustomerEmail || "").toLowerCase().includes(q);
+                (c.CustomerEmail || "").toLowerCase().includes(q) ||
+                (c.CustomerAddress || "").toLowerCase().includes(q);
             return matchesType && matchesSearch;
         });
     }, [customers, search, typeFilter]);
@@ -124,7 +125,8 @@ export default function CustomerReport() {
                 !q ||
                 inv.InvoiceNumber.toLowerCase().includes(q) ||
                 inv.CustomerName.toLowerCase().includes(q) ||
-                inv.CustomerPhone.includes(q);
+                inv.CustomerPhone.includes(q) ||
+                (inv.CustomerAddress || "").toLowerCase().includes(q);
             const matchesBucket =
                 bucketFilter === "ALL" || inv.Bucket === bucketFilter;
             return matchesSearch && matchesBucket;
@@ -158,6 +160,7 @@ export default function CustomerReport() {
             const rows = filteredCustomers.map((c) => ({
                 Customer: c.CustomerName,
                 Phone: c.CustomerPhone,
+                Address: c.CustomerAddress,
                 Type: c.CustomerType,
                 "0-30": c.days0to30,
                 "31-60": c.days31to60,
@@ -172,6 +175,7 @@ export default function CustomerReport() {
             rows.push({
                 Customer: "TOTAL",
                 Phone: "",
+                Address: "",
                 Type: "",
                 "0-30": filteredSummaryTotals.days0to30,
                 "31-60": filteredSummaryTotals.days31to60,
@@ -185,7 +189,7 @@ export default function CustomerReport() {
 
             const ws = XLSX.utils.json_to_sheet(rows);
             ws["!cols"] = [
-                { wch: 28 }, { wch: 15 }, { wch: 15 },
+                { wch: 28 }, { wch: 15 }, { wch: 35 }, { wch: 15 },
                 { wch: 12 }, { wch: 12 }, { wch: 12 },
                 { wch: 12 }, { wch: 12 }, { wch: 12 },
                 { wch: 14 }, { wch: 10 },
@@ -268,6 +272,7 @@ export default function CustomerReport() {
                 rows.push({
                     Customer: customerName,
                     Phone: invoices[0]?.CustomerPhone || "",
+                    Address: invoices[0]?.CustomerAddress || "",
                     Date: "",
                     Type: "",
                     "Invoice No": "",
@@ -286,6 +291,7 @@ export default function CustomerReport() {
                     rows.push({
                         Customer: "",
                         Phone: "",
+                        Address: "",
                         Date: new Date(r.InvoiceDate).toLocaleDateString("en-GB"),
                         Type: r.PaymentMode.toUpperCase(),
                         "Invoice No": r.InvoiceNumber,
@@ -301,6 +307,7 @@ export default function CustomerReport() {
                 rows.push({
                     Customer: `${customerName} TOTAL`,
                     Phone: "",
+                    Address: "",
                     Date: "",
                     Type: "",
                     "Invoice No": `${invoices.length} invoice${invoices.length === 1 ? "" : "s"
@@ -316,6 +323,7 @@ export default function CustomerReport() {
                 rows.push({
                     Customer: "",
                     Phone: "",
+                    Address: "",
                     Date: "",
                     Type: "",
                     "Invoice No": "",
@@ -343,6 +351,7 @@ export default function CustomerReport() {
             rows.push({
                 Customer: "GRAND TOTAL",
                 Phone: "",
+                Address: "",
                 Date: "",
                 Type: "",
                 "Invoice No": `${filteredInvoices.length} invoices`,
@@ -360,6 +369,7 @@ export default function CustomerReport() {
             ws["!cols"] = [
                 { wch: 32 }, // Customer
                 { wch: 15 }, // Phone
+                { wch: 35 }, // Address
                 { wch: 12 }, // Date
                 { wch: 12 }, // Type
                 { wch: 20 }, // Invoice No
@@ -381,7 +391,7 @@ export default function CustomerReport() {
 
                 // Determine cell's column key
                 const header = [
-                    "Customer", "Phone", "Date", "Type",
+                    "Customer", "Phone", "Address", "Date", "Type",
                     "Invoice No", "Amount", "Pending Amount",
                     "Days", "Bucket",
                 ];
