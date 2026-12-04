@@ -271,6 +271,20 @@ export default function CustomerCheques() {
                                                     group.clearedAt
                                                 ).toLocaleDateString()}`}
                                         </p>
+                                        <p className="text-[11px] text-black/40 mt-0.5">
+                                            Created:{" "}
+                                            {group.paidAt
+                                                ? new Date(
+                                                    group.paidAt
+                                                ).toLocaleString("en-GB", {
+                                                    day: "2-digit",
+                                                    month: "short",
+                                                    year: "numeric",
+                                                    hour: "2-digit",
+                                                    minute: "2-digit",
+                                                })
+                                                : "—"}
+                                        </p>
                                     </div>
                                 </div>
 

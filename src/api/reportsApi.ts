@@ -86,6 +86,97 @@ export const getProfitLossReport = async (filters?: {
 };
 
 // ============================
+// CHEQUE REPORTS
+// ============================
+export interface ChequeReportFilters {
+    startDate?: string;
+    endDate?: string;
+    month?: string;
+    status?: string;
+    search?: string;
+}
+
+export interface ChequeReportRow {
+    Id: string;
+    ChequeNumber: string;
+    ChequeDate: string;
+    Month: string;
+    PartyId: string | null;
+    PartyName: string;
+    PartyPhone: string;
+    Amount: number;
+    Status: string;
+    PaymentCount: number;
+}
+
+export interface ChequeReportTotals {
+    TotalCheques: number;
+    TotalAmount: number;
+    PendingAmount: number;
+    ClearedAmount: number;
+    BouncedAmount: number;
+    CountByStatus: Record<string, number>;
+}
+
+export interface ChequeReportResponse {
+    generatedAt: string;
+    count: number;
+    rows: ChequeReportRow[];
+    totals: ChequeReportTotals;
+}
+
+const mapChequeReport = (data: any): ChequeReportResponse => {
+    const n = (v: any) => Number(v || 0);
+
+    return {
+        generatedAt: data.generatedAt,
+        count: n(data.count),
+        rows: (data.rows || []).map((r: any) => ({
+            Id: r.Id,
+            ChequeNumber: r.ChequeNumber || "-",
+            ChequeDate: r.ChequeDate,
+            Month: r.Month,
+            PartyId: r.PartyId || null,
+            PartyName: r.PartyName || "Unknown",
+            PartyPhone: r.PartyPhone || "",
+            Amount: n(r.Amount),
+            Status: (r.Status || "cleared").toLowerCase(),
+            PaymentCount: n(r.PaymentCount),
+        })),
+        totals: {
+            TotalCheques: n(data.totals?.TotalCheques),
+            TotalAmount: n(data.totals?.TotalAmount),
+            PendingAmount: n(data.totals?.PendingAmount),
+            ClearedAmount: n(data.totals?.ClearedAmount),
+            BouncedAmount: n(data.totals?.BouncedAmount),
+            CountByStatus: data.totals?.CountByStatus || {},
+        },
+    };
+};
+
+export const getCreditChequeReport = async (filters?: ChequeReportFilters): Promise<ChequeReportResponse> => {
+    const res = await api.get("/reports/credit-cheques", { params: filters });
+    return mapChequeReport(res.data);
+};
+
+export const getSupplierChequeReport = async (filters?: ChequeReportFilters): Promise<ChequeReportResponse> => {
+    const res = await api.get("/reports/supplier-cheques", { params: filters });
+    return mapChequeReport(res.data);
+};
+
+// Remove a cleared/bounced cheque from a cheque report (with a reason).
+// The payment, sale and purchase records are not deleted — only the report row is hidden.
+export const removeCreditCheque = async (key: string, reason: string) => {
+    const res = await api.post("/reports/credit-cheques/remove", { key, reason });
+    return res.data;
+};
+
+export const removeSupplierCheque = async (key: string, reason: string) => {
+    const res = await api.post("/reports/supplier-cheques/remove", { key, reason });
+    return res.data;
+};
+
+// ============================
 // EXPORT FUNCTIONS
 // ============================
 

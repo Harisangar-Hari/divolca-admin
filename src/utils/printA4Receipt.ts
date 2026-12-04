@@ -669,6 +669,12 @@ export function buildA4ReceiptHtml(data: ReceiptData): string {
         <span class="label">Due Date:</span>
         <span>within 60 days</span>
       </div>
+      <div class="field">
+        <span class="label" style="min-width: auto;">Rep:</span>
+        <span>K.thinujan</span>
+        <span class="label" style="min-width: auto;">| P.No:</span>
+        <span>0771424122</span>
+      </div>
     </div>
   </div>
 

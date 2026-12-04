@@ -21,6 +21,7 @@ export interface Cheque {
     clearedAt: string | null;
     chequeNumber: string | null;
     chequeDate: string | null;
+    createdAt: string | null;
     supplier: string;
     invoice: string;
     isAdvance: boolean;
@@ -56,6 +57,9 @@ const mapCheque = (c: any): Cheque => {
         chequeNumber: c.ChequeNumber ?? null,
 
         chequeDate: c.ChequeDate ?? null,
+
+        // PaidAt is set when the payment/cheque was recorded
+        createdAt: c.PaidAt ?? c.CreatedAt ?? null,
 
         // ✅ Prefer direct supplier from new Suppliers relation
         supplier:

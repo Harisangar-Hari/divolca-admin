@@ -8,6 +8,7 @@ interface Cheque {
     chequeNumber: string | null;
     chequeDate: string | null;
     clearedAt: string | null;
+    createdAt: string | null;
     supplier: string;
     invoice: string;
     status?: string;
@@ -37,6 +38,7 @@ interface ChequeGroup {
     chequeNumber: string;
     chequeDate: string | null;
     clearedAt: string | null;
+    createdAt: string | null;
     supplier: string;
     total: number;
     rows: Cheque[];
@@ -111,11 +113,20 @@ export default function SupplierChequeDashboard() {
                 if (r.clearedAt && !existing.clearedAt) {
                     existing.clearedAt = r.clearedAt;
                 }
+                // earliest row creation wins
+                if (
+                    r.createdAt &&
+                    (!existing.createdAt ||
+                        new Date(r.createdAt) < new Date(existing.createdAt))
+                ) {
+                    existing.createdAt = r.createdAt;
+                }
             } else {
                 map.set(key, {
                     chequeNumber: r.chequeNumber || "—",
                     chequeDate: r.chequeDate,
                     clearedAt: r.clearedAt,
+                    createdAt: r.createdAt,
                     supplier: r.supplier,
                     total: Number(r.amount),
                     rows: [r],
@@ -242,6 +253,20 @@ export default function SupplierChequeDashboard() {
                                     ` • Cleared: ${new Date(
                                         group.clearedAt
                                     ).toLocaleDateString()}`}
+                            </p>
+                            <p className="text-[11px] text-black/40 mt-0.5">
+                                Created:{" "}
+                                {group.createdAt
+                                    ? new Date(
+                                        group.createdAt
+                                    ).toLocaleString("en-GB", {
+                                        day: "2-digit",
+                                        month: "short",
+                                        year: "numeric",
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                    })
+                                    : "—"}
                             </p>
                         </div>
                     </div>
