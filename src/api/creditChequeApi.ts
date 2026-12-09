@@ -64,20 +64,25 @@ export const bounceCreditCheque = async (id: string, reason?: string) => {
 };
 
 // Bulk clear/bounce by reference (whole cheque at once)
-export const clearChequeByReference = async (reference: string) => {
+export const clearChequeByReference = async (
+    reference: string,
+    paymentIds?: string[]
+) => {
     const res = await api.post(
-        `/sales/credit-cheques/clear-by-reference/${encodeURIComponent(reference)}`
+        `/sales/credit-cheques/clear-by-reference/${encodeURIComponent(reference)}`,
+        { paymentIds }
     );
     return res.data;
 };
 
 export const bounceChequeByReference = async (
     reference: string,
-    reason?: string
+    reason?: string,
+    paymentIds?: string[]
 ) => {
     const res = await api.post(
         `/sales/credit-cheques/bounce-by-reference/${encodeURIComponent(reference)}`,
-        { reason }
+        { reason, paymentIds }
     );
     return res.data;
 };

@@ -34,16 +34,18 @@ export default function CustomerCheques() {
         }
     };
 
-    // Group by Reference
+    // Group by Reference + Status. The same cheque number can be used again
+    // after a bounce, so the old bounced rows must not mix with the new cheque.
     const grouped = useMemo(() => {
         const map = new Map<string, IncomingCheque[]>();
         cheques.forEach((c) => {
-            const key = c.Reference || c.Id;
+            const key = `${c.Reference || c.Id}::${c.Status}`;
             if (!map.has(key)) map.set(key, []);
             map.get(key)!.push(c);
         });
-        return Array.from(map.entries()).map(([reference, rows]) => ({
-            reference,
+        return Array.from(map.entries()).map(([, rows]) => ({
+            reference: rows[0].Reference || rows[0].Id,
+            rowIds: rows.map((r) => r.Id),
             rows,
             total: rows.reduce((sum, r) => sum + r.Amount, 0),
             status: rows[0].Status,
@@ -79,11 +81,11 @@ export default function CustomerCheques() {
         };
     }, [grouped]);
 
-    const handleClear = async (reference: string) => {
+    const handleClear = async (reference: string, rowIds: string[]) => {
         if (!confirm(`Clear cheque #${reference}?`)) return;
         try {
             setActionRef(reference);
-            await clearChequeByReference(reference);
+            await clearChequeByReference(reference, rowIds);
             showToast("Cheque cleared", "success");
             await load();
         } catch (err: any) {
@@ -96,13 +98,13 @@ export default function CustomerCheques() {
         }
     };
 
-    const handleBounce = async (reference: string) => {
+    const handleBounce = async (reference: string, rowIds: string[]) => {
         const reason = prompt("Reason for bounce (optional):");
         if (reason === null) return;
         if (!confirm(`Bounce cheque #${reference}? This will reverse the payment.`)) return;
         try {
             setActionRef(reference);
-            await bounceChequeByReference(reference, reason || undefined);
+            await bounceChequeByReference(reference, reason || undefined, rowIds);
             showToast("Cheque bounced — invoices reversed", "success");
             await load();
         } catch (err: any) {
@@ -234,7 +236,7 @@ export default function CustomerCheques() {
                 <div className="space-y-3">
                     {filtered.map((group) => (
                         <div
-                            key={group.reference}
+                            key={`${group.reference}-${group.status}`}
                             className="bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden"
                         >
                             {/* Header */}
@@ -304,7 +306,10 @@ export default function CustomerCheques() {
                                         <div className="flex gap-2">
                                             <button
                                                 onClick={() =>
-                                                    handleClear(group.reference)
+                                                    handleClear(
+                                                        group.reference,
+                                                        group.rowIds
+                                                    )
                                                 }
                                                 disabled={
                                                     actionRef ===
@@ -319,7 +324,8 @@ export default function CustomerCheques() {
                                             <button
                                                 onClick={() =>
                                                     handleBounce(
-                                                        group.reference
+                                                        group.reference,
+                                                        group.rowIds
                                                     )
                                                 }
                                                 disabled={
