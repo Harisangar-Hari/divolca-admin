@@ -59,6 +59,8 @@ export const getSaleById = async (id: string) => {
         invoiceDiscountAmount: parseFloat(sale.InvoiceDiscount || "0"),
         returnedAmount: parseFloat(sale.ReturnedAmount || "0"),
         hasReturns: sale.HasReturns || false,
+        // Sum of this customer's other unpaid invoices, computed by the API
+        previousOutstanding: parseFloat(sale.PreviousOutstanding || "0"),
 
         customer: sale.Customers
             ? {

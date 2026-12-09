@@ -48,6 +48,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
       // ignore
     }
     localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
     navigate("/login");
   };

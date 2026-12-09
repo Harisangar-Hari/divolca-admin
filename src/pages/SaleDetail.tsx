@@ -442,7 +442,9 @@ export default function SaleDetail() {
 
         const customerCreditBalance = sale.customer?.creditBalance || 0;
         const currentBalance = sale.balanceAmount || 0;
-        const previousOutstanding = Math.max(0, customerCreditBalance - currentBalance);
+        const previousOutstanding =
+            sale.previousOutstanding ??
+            Math.max(0, customerCreditBalance - currentBalance);
 
         const customerAddress = sale.customer?.address
             ? `${sale.customer.address}${sale.customer.city ? `, ${sale.customer.city}` : ''}${sale.customer.country ? `, ${sale.customer.country}` : ''}`
@@ -490,7 +492,9 @@ export default function SaleDetail() {
 
         const customerCreditBalance = sale.customer?.creditBalance || 0;
         const currentBalance = sale.balanceAmount || 0;
-        const previousOutstanding = Math.max(0, customerCreditBalance - currentBalance);
+        const previousOutstanding =
+            sale.previousOutstanding ??
+            Math.max(0, customerCreditBalance - currentBalance);
 
         const customerAddress = sale.customer?.address
             ? `${sale.customer.address}${sale.customer.city ? `, ${sale.customer.city}` : ''}${sale.customer.country ? `, ${sale.customer.country}` : ''}`

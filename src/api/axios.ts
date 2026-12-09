@@ -63,11 +63,18 @@ api.interceptors.response.use(
     isRefreshing = true;
 
     try {
-      // ✅ Call refresh using the bare axios instance
-      const { data } = await bareAxios.post(AUTH_REFRESH_URL);
+      // ✅ Call refresh using the bare axios instance.
+      // Send the refresh token in the body, because the browser can block the
+      // third-party refresh cookie (app on vercel.app, API on onrender.com).
+      const { data } = await bareAxios.post(AUTH_REFRESH_URL, {
+        refreshToken: localStorage.getItem("refreshToken") || undefined,
+      });
 
       const newToken = data.accessToken;
       localStorage.setItem("token", newToken);
+      if (data.refreshToken) {
+        localStorage.setItem("refreshToken", data.refreshToken);
+      }
       if (data.user) {
         localStorage.setItem("user", JSON.stringify(data.user));
       }
@@ -85,6 +92,7 @@ api.interceptors.response.use(
       pendingQueue = [];
 
       localStorage.removeItem("token");
+      localStorage.removeItem("refreshToken");
       localStorage.removeItem("user");
 
       if (window.location.pathname !== "/login") {
