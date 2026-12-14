@@ -5,6 +5,8 @@ import { useToast } from "../../store/toastStore";
 import {
     getCustomerAging,
     getOutstandingInvoices,
+    exportCustomerAgingToPDF,
+    exportOutstandingInvoicesToPDF,
     type AgingCustomer,
     type OutstandingInvoice,
 } from "../../api/reportsApi";
@@ -29,6 +31,7 @@ export default function CustomerReport() {
 
     const [tab, setTab] = useState<Tab>("summary");
     const [loading, setLoading] = useState(true);
+    const [exportingPdf, setExportingPdf] = useState(false);
 
     // ---------------- Summary state ----------------
     const [customers, setCustomers] = useState<AgingCustomer[]>([]);
@@ -429,6 +432,28 @@ export default function CustomerReport() {
             showToast("Failed to export", "error");
         }
     };
+    const exportPDF = async () => {
+        try {
+            setExportingPdf(true);
+            if (tab === "summary") {
+                await exportCustomerAgingToPDF({
+                    search: search.trim() || undefined,
+                    customerType: typeFilter === "ALL" ? undefined : typeFilter,
+                });
+            } else {
+                await exportOutstandingInvoicesToPDF({
+                    search: search.trim() || undefined,
+                    bucket: bucketFilter === "ALL" ? undefined : bucketFilter,
+                });
+            }
+            showToast("PDF exported successfully!", "success");
+        } catch {
+            showToast("Failed to export PDF", "error");
+        } finally {
+            setExportingPdf(false);
+        }
+    };
+
     const fmt = (n: number) =>
         n === 0
             ? "—"
@@ -618,6 +643,26 @@ export default function CustomerReport() {
                             Reset
                         </button>
                     )}
+                    <button
+                        onClick={exportPDF}
+                        disabled={exportingPdf}
+                        className="px-4 py-2 bg-white hover:bg-[#EDF2FF] text-[#2F5BE8] border border-[#2F5BE8]/30 rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2 disabled:opacity-50"
+                    >
+                        <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                            />
+                        </svg>
+                        {exportingPdf ? "Preparing..." : "Export PDF"}
+                    </button>
                     <button
                         onClick={tab === "summary" ? exportSummary : exportDetails}
                         className="px-4 py-2 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2"

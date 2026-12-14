@@ -1,7 +1,7 @@
 // src/pages/reports/ProfitLossReport.tsx
 import { useEffect, useState } from "react";
 import { useToast } from "../../store/toastStore";
-import { getProfitLossReport } from "../../api/reportsApi";
+import { getProfitLossReport, exportProfitLossToPDF } from "../../api/reportsApi";
 
 interface ProfitLossData {
     summary: {
@@ -27,6 +27,7 @@ export default function ProfitLossReport() {
     const [loading, setLoading] = useState(true);
     const [filters, setFilters] = useState({ startDate: "", endDate: "" });
     const { showToast } = useToast();
+    const [exportingPdf, setExportingPdf] = useState(false);
 
     useEffect(() => {
         loadData();
@@ -62,6 +63,21 @@ export default function ProfitLossReport() {
     const resetFilters = () => {
         setFilters({ startDate: "", endDate: "" });
         loadData();
+    };
+
+    const exportToPDF = async () => {
+        try {
+            setExportingPdf(true);
+            await exportProfitLossToPDF({
+                startDate: filters.startDate || undefined,
+                endDate: filters.endDate || undefined,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            showToast("Failed to export PDF", "error");
+        } finally {
+            setExportingPdf(false);
+        }
     };
 
     if (loading) {
@@ -151,6 +167,20 @@ export default function ProfitLossReport() {
                         </button>
                     </div>
                 </div>
+            </div>
+
+            {/* Export */}
+            <div className="flex justify-end">
+                <button
+                    onClick={exportToPDF}
+                    disabled={exportingPdf}
+                    className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2 disabled:opacity-50"
+                >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    {exportingPdf ? "Preparing..." : "Export PDF"}
+                </button>
             </div>
 
             {/* Sales List */}

@@ -1,7 +1,7 @@
 // src/pages/reports/SalesReport.tsx
 import { useEffect, useState } from "react";
 import { useToast } from "../../store/toastStore";
-import { getSalesReport, exportSalesToExcel } from "../../api/reportsApi";
+import { getSalesReport, exportSalesToExcel, exportSalesToPDF } from "../../api/reportsApi";
 import { getCreditCustomers } from "../../api/customerApi";
 
 interface SaleItem {
@@ -38,6 +38,7 @@ export default function SalesReport() {
     });
     const [filteredData, setFilteredData] = useState<SaleItem[]>([]);
     const { showToast } = useToast();
+    const [exportingPdf, setExportingPdf] = useState(false);
 
     useEffect(() => {
         loadData();
@@ -105,6 +106,22 @@ export default function SalesReport() {
             showToast("Excel exported successfully!", "success");
         } catch (error) {
             showToast("Failed to export Excel", "error");
+        }
+    };
+
+    const handleExportPDF = async () => {
+        try {
+            setExportingPdf(true);
+            await exportSalesToPDF({
+                startDate: filters.startDate || undefined,
+                endDate: filters.endDate || undefined,
+                paymentMode: filters.paymentMode || undefined,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            showToast("Failed to export PDF", "error");
+        } finally {
+            setExportingPdf(false);
         }
     };
 
@@ -227,7 +244,7 @@ export default function SalesReport() {
             </div>
 
             {/* Actions */}
-            <div className="flex justify-end">
+            <div className="flex justify-end gap-2">
                 <button
                     onClick={handleExportExcel}
                     className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
@@ -236,6 +253,16 @@ export default function SalesReport() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     Export Excel
+                </button>
+                <button
+                    onClick={handleExportPDF}
+                    disabled={exportingPdf}
+                    className="bg-white hover:bg-[#EDF2FF] text-[#2F5BE8] border border-[#2F5BE8]/30 px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2 disabled:opacity-50"
+                >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    {exportingPdf ? "Preparing..." : "Export PDF"}
                 </button>
             </div>
 

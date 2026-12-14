@@ -272,6 +272,81 @@ export const exportSalesToExcel = async (filters?: {
 
 
 // ============================
+// PDF EXPORTS
+// ============================
+const downloadPdf = async (
+    path: string,
+    body: object | undefined,
+    fallbackName: string,
+) => {
+    const res = await api.post(path, body || {}, {
+        responseType: "blob",
+        headers: { Accept: "application/pdf" },
+    });
+
+    const contentType = (res.headers["content-type"] as string) || "";
+    if (contentType && !contentType.includes("application/pdf")) {
+        const text = await (res.data as Blob).text();
+        throw new Error(text || "Failed to generate PDF");
+    }
+
+    const blob = new Blob([res.data], { type: "application/pdf" });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+
+    const disposition = (res.headers["content-disposition"] as string) || "";
+    const match = disposition.match(/filename="?([^"]+)"?/);
+    link.download = match ? match[1] : fallbackName;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => window.URL.revokeObjectURL(url), 5000);
+};
+
+export const exportSalesToPDF = (filters?: {
+    startDate?: string;
+    endDate?: string;
+    paymentMode?: string;
+}) => downloadPdf("/reports/export/sales-pdf", filters, "sales_report.pdf");
+
+export const exportPurchaseToPDF = (filters?: {
+    startDate?: string;
+    endDate?: string;
+}) => downloadPdf("/reports/export/purchase-pdf", filters, "purchase_report.pdf");
+
+export const exportCustomerAgingToPDF = (filters?: {
+    search?: string;
+    customerType?: string;
+}) => downloadPdf("/reports/export/customer-aging-pdf", filters, "customer_aging_summary.pdf");
+
+export const exportOutstandingInvoicesToPDF = (filters?: {
+    search?: string;
+    bucket?: string;
+}) => downloadPdf("/reports/export/outstanding-invoices-pdf", filters, "outstanding_invoices.pdf");
+
+export const exportProfitLossToPDF = (filters?: {
+    startDate?: string;
+    endDate?: string;
+}) => downloadPdf("/reports/export/profit-loss-pdf", filters, "profit_and_loss.pdf");
+
+export const exportCreditChequesToPDF = (filters?: ChequeReportFilters) =>
+    downloadPdf("/reports/export/credit-cheques-pdf", filters, "credit_customer_cheques.pdf");
+
+export const exportSupplierChequesToPDF = (filters?: ChequeReportFilters) =>
+    downloadPdf("/reports/export/supplier-cheques-pdf", filters, "supplier_cheques.pdf");
+
+export const exportCashFlowToPDF = (filters?: {
+    startDate?: string;
+    endDate?: string;
+    category?: string;
+    search?: string;
+}) => downloadPdf("/reports/export/cash-flow-pdf", filters, "cash_flow_report.pdf");
+
+
+// ============================
 // CUSTOMER AGING ANALYSIS
 // ============================
 export interface AgingCustomer {
