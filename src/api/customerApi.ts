@@ -23,6 +23,7 @@ export const getCreditCustomers = async () => {
         availableCredit: Number(c.AvailableCredit || 0),
         isActive: c.IsActive !== undefined ? c.IsActive : true,
         isBlocked: c.IsBlocked || false,
+        isTestCustomer: c.IsTestCustomer || false,
         loyaltyPoints: c.LoyaltyPoints || 0,
         loyaltyTier: c.LoyaltyTier || "Bronze",
         totalPurchases: Number(c.TotalPurchases || 0),
@@ -144,12 +145,13 @@ export const createCustomer = async (data: {
     paymentTerms?: string;
     notes?: string;
 }) => {
-    let creditLimitValue = 0;
+    // Default credit limit for a new customer. The operator can change it.
+    let creditLimitValue = 1000000;
     if (data.creditLimit !== undefined && data.creditLimit !== null && data.creditLimit !== '') {
         const parsed = typeof data.creditLimit === 'string'
             ? parseFloat(data.creditLimit)
             : data.creditLimit;
-        creditLimitValue = isNaN(parsed) ? 0 : parsed;
+        creditLimitValue = isNaN(parsed) ? 1000000 : parsed;
     }
 
     const payload = {

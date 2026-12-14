@@ -60,7 +60,8 @@ export default function SalesReport() {
     const loadCustomers = async () => {
         try {
             const res = await getCreditCustomers();
-            setCustomers(res || []);
+            // Test customers never appear in a report filter.
+            setCustomers((res || []).filter((c: any) => !c.isTestCustomer));
         } catch (error) {
             console.error("Failed to load customers:", error);
         }

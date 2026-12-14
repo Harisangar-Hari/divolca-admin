@@ -53,7 +53,7 @@ export default function SupplierChequeDashboard() {
 
     const [bounceCheque, setBounceCheque] = useState<string | null>(null);
 
-    const handleBounce = async (chequeNumber: string) => {
+    const handleBounce = async (chequeNumber: string, paymentIds: string[]) => {
         if (chequeNumber === "—") return;
 
         const reason = prompt(
@@ -68,7 +68,11 @@ export default function SupplierChequeDashboard() {
 
         try {
             setBounceCheque(chequeNumber);
-            await bounceChequeByNumber(chequeNumber, reason || undefined);
+            await bounceChequeByNumber(
+                chequeNumber,
+                reason || undefined,
+                paymentIds
+            );
             await load();
         } catch (error: any) {
             console.error(error);
@@ -148,13 +152,13 @@ export default function SupplierChequeDashboard() {
         };
     }, [data]);
 
-    const handleClear = async (chequeNumber: string) => {
+    const handleClear = async (chequeNumber: string, paymentIds: string[]) => {
         if (chequeNumber === "—") return;
         if (!confirm(`Clear cheque #${chequeNumber}?`)) return;
 
         try {
             setActionCheque(chequeNumber);
-            await clearChequeByNumber(chequeNumber);
+            await clearChequeByNumber(chequeNumber, paymentIds);
             await load();
         } catch (error: any) {
             console.error(error);
@@ -282,22 +286,35 @@ export default function SupplierChequeDashboard() {
                             </p>
                         </div>
 
-                        {showActions && !isCleared && (
+                        {showActions && (
                             <div className="flex gap-2">
+                                {!isCleared && (
+                                    <button
+                                        onClick={() =>
+                                            handleClear(
+                                                group.chequeNumber,
+                                                group.rows.map((r) => r.id)
+                                            )
+                                        }
+                                        disabled={
+                                            actionCheque ===
+                                            group.chequeNumber ||
+                                            bounceCheque === group.chequeNumber
+                                        }
+                                        className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
+                                    >
+                                        {actionCheque === group.chequeNumber
+                                            ? "Clearing…"
+                                            : "Clear"}
+                                    </button>
+                                )}
                                 <button
-                                    onClick={() => handleClear(group.chequeNumber)}
-                                    disabled={
-                                        actionCheque === group.chequeNumber ||
-                                        bounceCheque === group.chequeNumber
+                                    onClick={() =>
+                                        handleBounce(
+                                            group.chequeNumber,
+                                            group.rows.map((r) => r.id)
+                                        )
                                     }
-                                    className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
-                                >
-                                    {actionCheque === group.chequeNumber
-                                        ? "Clearing…"
-                                        : "Clear"}
-                                </button>
-                                <button
-                                    onClick={() => handleBounce(group.chequeNumber)}
                                     disabled={
                                         actionCheque === group.chequeNumber ||
                                         bounceCheque === group.chequeNumber
@@ -488,7 +505,7 @@ export default function SupplierChequeDashboard() {
                                 <ChequeCard
                                     key={g.chequeNumber}
                                     group={g}
-                                    showActions={false}
+                                    showActions
                                 />
                             ))
                         ))}

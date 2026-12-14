@@ -269,20 +269,25 @@ export const getSupplierLedger = async (
 
 };
 
-export const clearChequeByNumber = async (chequeNumber: string) => {
+export const clearChequeByNumber = async (
+    chequeNumber: string,
+    paymentIds?: string[]
+) => {
     const res = await api.post(
-        `/suppliers/cheque/clear-by-number/${encodeURIComponent(chequeNumber)}`
+        `/suppliers/cheque/clear-by-number/${encodeURIComponent(chequeNumber)}`,
+        { paymentIds }
     );
     return res.data;
 };
 
 export const bounceChequeByNumber = async (
     chequeNumber: string,
-    reason?: string
+    reason?: string,
+    paymentIds?: string[]
 ) => {
     const res = await api.post(
         `/suppliers/cheque/bounce-by-number/${encodeURIComponent(chequeNumber)}`,
-        { reason }
+        { reason, paymentIds }
     );
     return res.data;
 };

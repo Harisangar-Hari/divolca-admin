@@ -302,25 +302,28 @@ export default function CustomerCheques() {
                                         </p>
                                     </div>
 
-                                    {group.status === "pending" && (
+                                    {group.status !== "bounced" && (
                                         <div className="flex gap-2">
-                                            <button
-                                                onClick={() =>
-                                                    handleClear(
-                                                        group.reference,
-                                                        group.rowIds
-                                                    )
-                                                }
-                                                disabled={
-                                                    actionRef ===
+                                            {group.status === "pending" && (
+                                                <button
+                                                    onClick={() =>
+                                                        handleClear(
+                                                            group.reference,
+                                                            group.rowIds
+                                                        )
+                                                    }
+                                                    disabled={
+                                                        actionRef ===
+                                                        group.reference
+                                                    }
+                                                    className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
+                                                >
+                                                    {actionRef ===
                                                     group.reference
-                                                }
-                                                className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
-                                            >
-                                                {actionRef === group.reference
-                                                    ? "…"
-                                                    : "Clear"}
-                                            </button>
+                                                        ? "…"
+                                                        : "Clear"}
+                                                </button>
+                                            )}
                                             <button
                                                 onClick={() =>
                                                     handleBounce(
