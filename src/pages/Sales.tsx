@@ -194,7 +194,7 @@ export default function Sales() {
                     {new Date(s.createdAt).toLocaleString()}
                   </p>
                   <p className="text-[13px] text-black/40 mt-1">
-                    <span>{s.customer.name}</span>
+                    <span>{s.customer?.name || "Walk-in customer"}</span>
                   </p>
 
                   {(() => {
