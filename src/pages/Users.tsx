@@ -263,15 +263,15 @@ export default function Users() {
             {/* HEADER */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold text-[#14181C]">Users</h1>
-                    <p className="text-[13px] text-black/40 mt-0.5">
+                    <h1 className="text-2xl font-bold text-[#0F1B33]">Users</h1>
+                    <p className="text-[13px] text-[#64719A] mt-0.5">
                         {users.length} {users.length === 1 ? "user" : "users"} in system
                     </p>
                 </div>
 
                 <button
                     onClick={openCreate}
-                    className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+                    className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
                 >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                         <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -287,7 +287,7 @@ export default function Users() {
                     height="17"
                     viewBox="0 0 24 24"
                     fill="none"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-black/30"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A97B8]"
                 >
                     <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
                     <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -296,7 +296,7 @@ export default function Users() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by username, name, or email…"
-                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition shadow-sm"
                 />
             </div>
 
@@ -304,7 +304,7 @@ export default function Users() {
             <div className="bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-[13px]">
-                        <thead className="text-left text-black/40 border-b border-black/5">
+                        <thead className="text-left text-[#64719A] border-b border-black/5">
                             <tr>
                                 <th className="p-4 font-semibold text-[11px] uppercase tracking-widest">User</th>
                                 <th className="font-semibold text-[11px] uppercase tracking-widest">Role</th>
@@ -317,7 +317,7 @@ export default function Users() {
                         <tbody>
                             {filtered.length === 0 && (
                                 <tr>
-                                    <td colSpan={6} className="p-10 text-center text-black/30">
+                                    <td colSpan={6} className="p-10 text-center text-[#8A97B8]">
                                         {search ? "No users match your search" : "No users yet"}
                                     </td>
                                 </tr>
@@ -326,17 +326,17 @@ export default function Users() {
                             {filtered.map((u) => (
                                 <tr
                                     key={u.id}
-                                    className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                    className="border-b border-black/5 last:border-0 hover:bg-[#F4F7FF] transition"
                                 >
                                     <td className="p-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-9 h-9 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-sm shrink-0">
+                                            <div className="w-9 h-9 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#3A5CEB] font-semibold text-sm shrink-0">
                                                 {(u.fullName || u.username).charAt(0).toUpperCase()}
                                             </div>
                                             <div>
-                                                <p className="font-medium text-[#14181C]">{u.username}</p>
+                                                <p className="font-medium text-[#0F1B33]">{u.username}</p>
                                                 {u.fullName && (
-                                                    <p className="text-[12px] text-black/40">{u.fullName}</p>
+                                                    <p className="text-[12px] text-[#64719A]">{u.fullName}</p>
                                                 )}
                                             </div>
                                         </div>
@@ -346,12 +346,12 @@ export default function Users() {
                                             {u.role}
                                         </span>
                                     </td>
-                                    <td className="font-mono text-black/60 text-[12px]">
+                                    <td className="font-mono text-[#47547A] text-[12px]">
                                         {u.email || "—"}
                                     </td>
                                     <td>
                                         {u.isActive ? (
-                                            <span className="text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded-full bg-emerald-50 text-[#0B6E4F]">
+                                            <span className="text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded-full bg-emerald-50 text-[#2F5BE8]">
                                                 Active
                                             </span>
                                         ) : (
@@ -360,7 +360,7 @@ export default function Users() {
                                             </span>
                                         )}
                                     </td>
-                                    <td className="text-[12px] text-black/50">
+                                    <td className="text-[12px] text-[#55628A]">
                                         {u.lastLogin
                                             ? new Date(u.lastLogin).toLocaleString()
                                             : "—"}
@@ -369,7 +369,7 @@ export default function Users() {
                                         <div className="flex gap-2 justify-end">
                                             <button
                                                 onClick={() => openEdit(u)}
-                                                className="px-3 py-1.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-lg font-medium text-[12px] cursor-pointer transition"
+                                                className="px-3 py-1.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-lg font-medium text-[12px] cursor-pointer transition"
                                             >
                                                 Edit
                                             </button>
@@ -404,12 +404,12 @@ export default function Users() {
                     <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] shadow-xl flex flex-col">
                         {/* HEADER */}
                         <div className="p-6 border-b border-black/5 flex items-center justify-between">
-                            <h2 className="text-lg font-semibold text-[#14181C]">
+                            <h2 className="text-lg font-semibold text-[#0F1B33]">
                                 {editingUser ? "Edit user" : "Create user"}
                             </h2>
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="text-black/30 hover:text-black/60"
+                                className="text-[#8A97B8] hover:text-[#47547A]"
                             >
                                 ✕
                             </button>
@@ -419,7 +419,7 @@ export default function Users() {
                         <div className="overflow-y-auto flex-1 p-6 space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                                    <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                                         Username *
                                     </label>
                                     <input
@@ -429,12 +429,12 @@ export default function Users() {
                                             setForm({ ...form, username: e.target.value })
                                         }
                                         placeholder="e.g. cashier1"
-                                        className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                                    <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                                         Role *
                                     </label>
                                     <select
@@ -445,7 +445,7 @@ export default function Users() {
                                                 role: e.target.value as UserRole,
                                             })
                                         }
-                                        className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] cursor-pointer outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] cursor-pointer outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     >
                                         <option value="admin">Admin</option>
                                         <option value="manager">Manager</option>
@@ -456,7 +456,7 @@ export default function Users() {
                                 </div>
 
                                 <div>
-                                    <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                                    <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                                         Full Name
                                     </label>
                                     <input
@@ -466,12 +466,12 @@ export default function Users() {
                                             setForm({ ...form, fullName: e.target.value })
                                         }
                                         placeholder="e.g. John Doe"
-                                        className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                                    <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                                         Email
                                     </label>
                                     <input
@@ -481,12 +481,12 @@ export default function Users() {
                                             setForm({ ...form, email: e.target.value })
                                         }
                                         placeholder="e.g. john@example.com"
-                                        className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                                    <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                                         {editingUser ? "New Password (leave blank to keep)" : "Password *"}
                                     </label>
                                     <input
@@ -496,12 +496,12 @@ export default function Users() {
                                             setForm({ ...form, password: e.target.value })
                                         }
                                         placeholder="Minimum 6 characters"
-                                        className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                                    <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                                         {editingUser ? "Confirm New Password" : "Confirm Password *"}
                                     </label>
                                     <input
@@ -511,7 +511,7 @@ export default function Users() {
                                             setForm({ ...form, confirmPassword: e.target.value })
                                         }
                                         placeholder="Re-enter password"
-                                        className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     />
                                 </div>
                             </div>
@@ -519,26 +519,26 @@ export default function Users() {
                             {/* PERMISSIONS PREVIEW */}
                             <div className="border-t border-black/5 pt-4">
                                 <div className="flex items-center justify-between mb-3">
-                                    <p className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
-                                        Permissions for <span className="text-[#0B6E4F]">{form.role}</span>
+                                    <p className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
+                                        Permissions for <span className="text-[#2F5BE8]">{form.role}</span>
                                     </p>
                                     {permissionsLoading && (
-                                        <span className="text-[11px] text-black/30">Loading…</span>
+                                        <span className="text-[11px] text-[#8A97B8]">Loading…</span>
                                     )}
                                 </div>
 
                                 {permissions ? (
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 bg-[#FAFAF8] border border-black/5 rounded-xl p-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 bg-[#F4F7FF] border border-black/5 rounded-xl p-4">
                                         {Object.entries(permissions).map(([key, allowed]) => (
                                             <div
                                                 key={key}
                                                 className="flex items-center justify-between text-[12px] py-1"
                                             >
-                                                <span className={allowed ? "text-black/70" : "text-black/30 line-through"}>
+                                                <span className={allowed ? "text-[#33405F]" : "text-[#8A97B8] line-through"}>
                                                     {PERMISSION_LABELS[key] || key}
                                                 </span>
                                                 <span
-                                                    className={`font-mono font-semibold ${allowed ? "text-[#0B6E4F]" : "text-red-400"
+                                                    className={`font-mono font-semibold ${allowed ? "text-[#2F5BE8]" : "text-red-400"
                                                         }`}
                                                 >
                                                     {allowed ? "✓" : "✕"}
@@ -548,7 +548,7 @@ export default function Users() {
                                     </div>
                                 ) : (
                                     !permissionsLoading && (
-                                        <p className="text-[12px] text-black/30">
+                                        <p className="text-[12px] text-[#8A97B8]">
                                             Could not load permissions
                                         </p>
                                     )
@@ -560,7 +560,7 @@ export default function Users() {
                         <div className="p-6 border-t border-black/5 flex justify-end gap-2">
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition"
+                                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] cursor-pointer transition"
                             >
                                 Cancel
                             </button>
@@ -568,7 +568,7 @@ export default function Users() {
                             <button
                                 onClick={handleSave}
                                 disabled={saving}
-                                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm disabled:opacity-50"
+                                className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm disabled:opacity-50"
                             >
                                 {saving ? "Saving…" : editingUser ? "Update user" : "Create user"}
                             </button>

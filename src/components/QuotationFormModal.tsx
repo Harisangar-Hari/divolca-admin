@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 import { useEffect, useMemo, useState } from "react";
 import { useToast } from "../store/toastStore";
 import { getProducts } from "../api/productsApi";
@@ -320,7 +321,7 @@ export default function QuotationFormModal({
     if (loading) {
         return (
             <Backdrop onClose={onClose}>
-                <div className="p-10 text-center text-black/40">
+                <div className="p-10 text-center text-[#64719A]">
                     Loading…
                 </div>
             </Backdrop>
@@ -330,12 +331,12 @@ export default function QuotationFormModal({
     return (
         <Backdrop onClose={onClose}>
             <div className="p-5 border-b border-black/5 flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-[#14181C]">
+                <h2 className="text-lg font-semibold text-[#0F1B33]">
                     {quotationId ? "Edit Quotation" : "New Quotation"}
                 </h2>
                 <button
                     onClick={onClose}
-                    className="text-black/30 hover:text-black/60 text-lg leading-none"
+                    className="text-[#8A97B8] hover:text-[#47547A] text-lg leading-none"
                 >
                     ✕
                 </button>
@@ -344,7 +345,7 @@ export default function QuotationFormModal({
             <div className="overflow-y-auto flex-1 p-5 space-y-4">
                 {/* ================= CUSTOMER ================= */}
                 <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 space-y-3">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/50 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#55628A] uppercase">
                         Customer
                     </p>
 
@@ -352,13 +353,13 @@ export default function QuotationFormModal({
                         value={customerSearch}
                         onChange={(e) => setCustomerSearch(e.target.value)}
                         placeholder="Search existing customer…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                     />
 
                     {customerSearch && (
                         <div className="max-h-40 overflow-y-auto border border-black/10 rounded-xl bg-white">
                             {filteredCustomers.length === 0 ? (
-                                <p className="p-3 text-center text-xs text-black/40">
+                                <p className="p-3 text-center text-xs text-[#64719A]">
                                     No matches — fill in name/phone below
                                 </p>
                             ) : (
@@ -380,7 +381,7 @@ export default function QuotationFormModal({
                                         <p className="font-medium">
                                             {c.name}
                                         </p>
-                                        <p className="text-[11px] font-mono text-black/40">
+                                        <p className="text-[11px] font-mono text-[#64719A]">
                                             {c.phone}
                                         </p>
                                     </button>
@@ -414,13 +415,13 @@ export default function QuotationFormModal({
                                 value={freeName}
                                 onChange={(e) => setFreeName(e.target.value)}
                                 placeholder="Name (optional)"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             />
                             <input
                                 value={freePhone}
                                 onChange={(e) => setFreePhone(e.target.value)}
                                 placeholder="Phone"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             />
                         </div>
                     )}
@@ -428,14 +429,14 @@ export default function QuotationFormModal({
 
                 {/* ================= PRODUCT PICKER ================= */}
                 <div>
-                    <p className="text-[11px] font-semibold tracking-widest text-black/50 uppercase mb-2">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#55628A] uppercase mb-2">
                         Add Products
                     </p>
                     <input
                         value={productSearch}
                         onChange={(e) => setProductSearch(e.target.value)}
                         placeholder="Search product name or barcode…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                     />
 
                     {productSearch && filteredProducts.length > 0 && (
@@ -458,12 +459,12 @@ export default function QuotationFormModal({
                                             <p className="truncate">
                                                 {p.name}
                                             </p>
-                                            <p className="text-[10px] font-mono text-black/40">
+                                            <p className="text-[10px] font-mono text-[#64719A]">
                                                 Stock: {stock}
                                             </p>
                                         </div>
-                                        <span className="font-mono text-[#0B6E4F] shrink-0 ml-2">
-                                            Rs {p.price}
+                                        <span className="font-mono text-[#2F5BE8] shrink-0 ml-2">
+                                            Rs {money(p.price)}
                                         </span>
                                     </button>
                                 );
@@ -473,23 +474,23 @@ export default function QuotationFormModal({
                 </div>
 
                 {/* ================= LINE ITEMS ================= */}
-                <div className="border border-black/10 rounded-xl overflow-hidden">
+                <div className="border border-black/10 rounded-xl overflow-x-auto">
                     <table className="w-full text-[13px]">
                         <thead className="bg-gray-50 border-b border-black/5">
                             <tr>
-                                <th className="px-3 py-2 text-left font-semibold text-[10px] uppercase tracking-widest text-black/40">
+                                <th className="px-3 py-2 text-left font-semibold text-[10px] uppercase tracking-widest text-[#64719A]">
                                     Product
                                 </th>
-                                <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-black/40 w-24">
+                                <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-24">
                                     Qty / Stock
                                 </th>
-                                <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-black/40 w-20">
+                                <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-20">
                                     Unit
                                 </th>
-                                <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-black/40 w-24">
+                                <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-24">
                                     Disc %
                                 </th>
-                                <th className="px-3 py-2 text-right font-semibold text-[10px] uppercase tracking-widest text-black/40 w-28">
+                                <th className="px-3 py-2 text-right font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-28">
                                     Line Total
                                 </th>
                                 <th className="w-8"></th>
@@ -500,7 +501,7 @@ export default function QuotationFormModal({
                                 <tr>
                                     <td
                                         colSpan={6}
-                                        className="p-6 text-center text-black/30 text-sm"
+                                        className="p-6 text-center text-[#8A97B8] text-sm"
                                     >
                                         No items yet — search above
                                     </td>
@@ -527,7 +528,7 @@ export default function QuotationFormModal({
 
                                             <td className="px-2 py-2">
                                                 <input
-                                                    type="number"
+                                                    type="number" step="0.01"
                                                     min={1}
                                                     max={i.stockQty}
                                                     value={i.quantity}
@@ -543,13 +544,13 @@ export default function QuotationFormModal({
                                                             : "border-black/10"
                                                     }`}
                                                 />
-                                                <p className="text-[9px] text-black/40 mt-0.5 text-center">
+                                                <p className="text-[9px] text-[#64719A] mt-0.5 text-center">
                                                     of {i.stockQty}
                                                 </p>
                                             </td>
 
                                             <td className="px-2 py-2 text-center font-mono">
-                                                {i.unitPrice}
+                                                {money(i.unitPrice)}
                                             </td>
 
                                             <td className="px-2 py-2">
@@ -568,7 +569,7 @@ export default function QuotationFormModal({
                                                         }
                                                         className="w-full text-center border border-black/10 rounded px-1 py-1 text-sm font-mono pr-5"
                                                     />
-                                                    <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-black/30 pointer-events-none">
+                                                    <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-[#8A97B8] pointer-events-none">
                                                         %
                                                     </span>
                                                 </div>
@@ -587,7 +588,7 @@ export default function QuotationFormModal({
 
                                             <td className="px-3 py-2 text-right font-mono font-semibold">
                                                 Rs{" "}
-                                                {lineTotal.toLocaleString()}
+                                                {lineTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
 
                                             <td className="pr-2">
@@ -609,11 +610,11 @@ export default function QuotationFormModal({
                 </div>
 
                 {/* ================= TOTALS ================= */}
-                <div className="bg-[#12171A] rounded-2xl p-4 text-white space-y-1.5">
+                <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4 text-white space-y-1.5">
                     <div className="flex justify-between text-sm">
-                        <span className="text-white/50">Sub Total</span>
+                        <span className="text-white/75">Sub Total</span>
                         <span className="font-mono">
-                            Rs {subTotal.toLocaleString()}
+                            Rs {subTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </div>
 
@@ -627,11 +628,11 @@ export default function QuotationFormModal({
                     )}
 
                     <div className="flex justify-between text-sm">
-                        <span className="text-white/50">
+                        <span className="text-white/75">
                             After Item Discounts
                         </span>
                         <span className="font-mono">
-                            Rs {afterItemDiscount.toLocaleString()}
+                            Rs {afterItemDiscount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </div>
 
@@ -639,7 +640,7 @@ export default function QuotationFormModal({
 
                     <div className="flex items-center justify-between gap-3 text-sm">
                         <div className="flex items-center gap-2">
-                            <span className="text-white/50">
+                            <span className="text-white/75">
                                 Invoice Discount
                             </span>
                             <input
@@ -661,7 +662,7 @@ export default function QuotationFormModal({
                                 }
                                 className="w-16 px-2 py-0.5 rounded bg-white/10 border border-white/10 text-white text-right font-mono text-sm outline-none focus:border-white/30"
                             />
-                            <span className="text-white/40 text-xs">%</span>
+                            <span className="text-white/70 text-xs">%</span>
                         </div>
 
                         <span className="font-mono text-red-400">
@@ -674,18 +675,18 @@ export default function QuotationFormModal({
                     <div className="h-px bg-white/10 my-1.5" />
 
                     <div className="flex justify-between items-baseline">
-                        <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                        <span className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Total
                         </span>
-                        <span className="font-mono text-2xl font-bold text-[#4ADE9A]">
-                            Rs {totalAmount.toLocaleString()}
+                        <span className="font-mono text-2xl font-bold text-white">
+                            Rs {totalAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </div>
                 </div>
 
                 {/* ================= NOTES ================= */}
                 <div>
-                    <label className="text-[11px] font-semibold tracking-widest text-black/50 uppercase block mb-1">
+                    <label className="text-[11px] font-semibold tracking-widest text-[#55628A] uppercase block mb-1">
                         Notes
                     </label>
                     <textarea
@@ -693,7 +694,7 @@ export default function QuotationFormModal({
                         onChange={(e) => setNotes(e.target.value)}
                         rows={2}
                         placeholder="Special instructions, delivery notes…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition resize-none"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition resize-none"
                     />
                 </div>
             </div>
@@ -702,14 +703,14 @@ export default function QuotationFormModal({
                 <button
                     onClick={onClose}
                     disabled={saving}
-                    className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
+                    className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] transition disabled:opacity-50"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleSave}
                     disabled={saving || items.length === 0}
-                    className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {saving
                         ? "Saving…"

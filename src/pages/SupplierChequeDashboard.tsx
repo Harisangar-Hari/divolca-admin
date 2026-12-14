@@ -197,7 +197,7 @@ export default function SupplierChequeDashboard() {
                     className={`absolute left-0 top-0 h-full w-1 ${accent}`}
                 />
             )}
-            <p className="text-[11px] uppercase tracking-widest text-black/40 font-semibold">
+            <p className="text-[11px] uppercase tracking-widest text-[#64719A] font-semibold">
                 {title}
             </p>
             <h2 className="text-2xl font-bold font-mono mt-1">{value}</h2>
@@ -222,7 +222,7 @@ export default function SupplierChequeDashboard() {
                     <div className="flex items-start gap-3">
                         <div
                             className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0 ${isCleared
-                                ? "bg-[#0B6E4F]"
+                                ? "bg-[#2F5BE8]"
                                 : "bg-amber-500"
                                 }`}
                         >
@@ -232,10 +232,10 @@ export default function SupplierChequeDashboard() {
                             <p className="font-mono font-semibold text-[15px]">
                                 Cheque {group.chequeNumber}
                             </p>
-                            <p className="text-[12px] text-black/50 mt-0.5">
+                            <p className="text-[12px] text-[#55628A] mt-0.5">
                                 {group.supplier}
                             </p>
-                            <p className="text-[11px] text-black/40 mt-0.5">
+                            <p className="text-[11px] text-[#64719A] mt-0.5">
                                 Cheque date:{" "}
                                 {group.chequeDate
                                     ? new Date(
@@ -258,7 +258,7 @@ export default function SupplierChequeDashboard() {
                                         group.clearedAt
                                     ).toLocaleDateString()}`}
                             </p>
-                            <p className="text-[11px] text-black/40 mt-0.5">
+                            <p className="text-[11px] text-[#64719A] mt-0.5">
                                 Created:{" "}
                                 {group.createdAt
                                     ? new Date(
@@ -278,9 +278,9 @@ export default function SupplierChequeDashboard() {
                     <div className="flex items-center gap-3 sm:flex-col sm:items-end">
                         <div className="text-right">
                             <p className="font-mono font-bold text-lg">
-                                Rs {group.total.toLocaleString()}
+                                Rs {group.total.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </p>
-                            <p className="text-[11px] text-black/40">
+                            <p className="text-[11px] text-[#64719A]">
                                 {group.rows.length} invoice
                                 {group.rows.length === 1 ? "" : "s"}
                             </p>
@@ -301,7 +301,7 @@ export default function SupplierChequeDashboard() {
                                             group.chequeNumber ||
                                             bounceCheque === group.chequeNumber
                                         }
-                                        className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
+                                        className="px-3 py-1.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
                                     >
                                         {actionCheque === group.chequeNumber
                                             ? "Clearing…"
@@ -329,7 +329,7 @@ export default function SupplierChequeDashboard() {
                         )}
 
                         {isCleared && (
-                            <span className="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full bg-emerald-50 text-[#0B6E4F]">
+                            <span className="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full bg-emerald-50 text-[#2F5BE8]">
                                 Cleared
                             </span>
                         )}
@@ -358,7 +358,7 @@ export default function SupplierChequeDashboard() {
                                             Advance
                                         </span>
                                     ) : (
-                                        <span className="font-mono text-black/70">
+                                        <span className="font-mono text-[#33405F]">
                                             {r.invoice}
                                         </span>
                                     )}
@@ -367,7 +367,7 @@ export default function SupplierChequeDashboard() {
                                     className={`font-mono font-medium ${isAdvance ? "text-amber-700" : ""
                                         }`}
                                 >
-                                    Rs {Number(r.amount).toLocaleString()}
+                                    Rs {Number(r.amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </span>
                             </div>
                         );
@@ -378,14 +378,14 @@ export default function SupplierChequeDashboard() {
     };
 
     const EmptyState = ({ message }: { message: string }) => (
-        <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-black/30 text-sm">
+        <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-[#8A97B8] text-sm">
             {message}
         </div>
     );
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-6 space-y-3">
+            <div className="min-h-screen bg-[#E4EBFF] p-6 space-y-3">
                 {[...Array(4)].map((_, i) => (
                     <div
                         key={i}
@@ -398,14 +398,14 @@ export default function SupplierChequeDashboard() {
 
     if (!data || !grouped) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] flex items-center justify-center">
-                <p className="text-black/40">No data</p>
+            <div className="min-h-screen bg-[#E4EBFF] flex items-center justify-center">
+                <p className="text-[#64719A]">No data</p>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-6xl mx-auto space-y-5">
                 {/* Summary cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -448,7 +448,7 @@ export default function SupplierChequeDashboard() {
                                 ? key === "bounced"
                                     ? "bg-red-600 text-white"
                                     : "bg-black text-white"
-                                : "text-black/50 hover:text-black/70"
+                                : "text-[#55628A] hover:text-[#33405F]"
                                 }`}
                         >
                             {label}

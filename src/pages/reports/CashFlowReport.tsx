@@ -225,28 +225,28 @@ export default function CashFlowReport() {
     return (
         <div className="space-y-4">
             <div>
-                <h2 className="text-lg font-bold text-[#14181C]">Cash Flow Report</h2>
-                <p className="text-xs text-black/40 mt-0.5">
+                <h2 className="text-lg font-bold text-[#0F1B33]">Cash Flow Report</h2>
+                <p className="text-xs text-[#64719A] mt-0.5">
                     Cash received (cash in) recorded in the manual cash entries
                 </p>
             </div>
 
             {/* Summary Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#2F5BE8] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Total Cash In</p>
                     <p className="text-2xl font-bold mt-1 text-white">LKR {totalIn.toFixed(2)}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Entries</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Entries</p>
                     <p className="text-2xl font-bold mt-1">{count}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Average Entry</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Average Entry</p>
                     <p className="text-2xl font-bold mt-1">LKR {average.toFixed(2)}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Largest Entry</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Largest Entry</p>
                     <p className="text-2xl font-bold mt-1">LKR {largest.toFixed(2)}</p>
                 </div>
             </div>
@@ -272,7 +272,7 @@ export default function CashFlowReport() {
                             type="date"
                             value={filters.startDate}
                             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div>
@@ -281,7 +281,7 @@ export default function CashFlowReport() {
                             type="date"
                             value={filters.endDate}
                             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div>
@@ -289,7 +289,7 @@ export default function CashFlowReport() {
                         <select
                             value={filters.category}
                             onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition bg-white"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition bg-white"
                         >
                             <option value="">All Categories</option>
                             {IN_CATEGORIES.map((c) => (
@@ -306,7 +306,7 @@ export default function CashFlowReport() {
                             placeholder="Category or description"
                             value={filters.search}
                             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div className="flex items-end gap-2">
@@ -318,7 +318,7 @@ export default function CashFlowReport() {
                         </button>
                         <button
                             onClick={exportToExcel}
-                            className="flex-1 bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center justify-center gap-2"
+                            className="flex-1 bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-3 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center justify-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -363,12 +363,12 @@ export default function CashFlowReport() {
                                         <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{row.dateLabel}</td>
                                         <td className="px-4 py-3 text-gray-500 font-mono text-xs">{row.month}</td>
                                         <td className="px-4 py-3">
-                                            <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0B6E4F]/10 text-[#0B6E4F]">
+                                            <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#2F5BE8]/10 text-[#2F5BE8]">
                                                 {row.category}
                                             </span>
                                         </td>
                                         <td className="px-4 py-3 text-gray-800">{row.description}</td>
-                                        <td className="px-4 py-3 text-right font-mono text-[#0B6E4F] font-semibold">
+                                        <td className="px-4 py-3 text-right font-mono text-[#2F5BE8] font-semibold">
                                             LKR {row.amount.toFixed(2)}
                                         </td>
                                     </tr>

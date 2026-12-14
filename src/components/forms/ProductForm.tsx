@@ -154,7 +154,7 @@ export default function ProductForm({
     <div className="space-y-6">
       {/* IDENTITY */}
       <div className="space-y-3">
-        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
           Identity
         </p>
 
@@ -193,7 +193,7 @@ export default function ProductForm({
                     barcode: generateBarcode(),
                   })
                 }
-                className="text-[#4338CA] text-[12px] font-medium hover:underline cursor-pointer"
+                className="text-[#3A5CEB] text-[12px] font-medium hover:underline cursor-pointer"
               >
                 Generate new
               </button>
@@ -202,7 +202,7 @@ export default function ProductForm({
                 type="button"
                 onClick={handleOpenPrintModal}
                 disabled={!form.barcode}
-                className="text-[#0B6E4F] disabled:text-black/30 disabled:cursor-not-allowed text-[12px] font-medium hover:underline cursor-pointer"
+                className="text-[#2F5BE8] disabled:text-[#8A97B8] disabled:cursor-not-allowed text-[12px] font-medium hover:underline cursor-pointer"
               >
                 Print barcode
               </button>
@@ -225,7 +225,7 @@ export default function ProductForm({
 
       {/* PRICING & COST CALCULATION */}
       <div className="space-y-3">
-        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
           Pricing & Cost Calculation
         </p>
 
@@ -247,7 +247,7 @@ export default function ProductForm({
         {/* Discount 1 */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-[13px] text-black/60 font-medium block mb-1">
+            <label className="text-[13px] text-[#47547A] font-medium block mb-1">
               Discount 1 (%)
             </label>
             <div className="flex items-center gap-2">
@@ -262,10 +262,10 @@ export default function ProductForm({
                   setDiscount1Percent(Math.min(100, Math.max(0, val)));
                   setForm({ ...form, manualCostPrice: false });
                 }}
-                className="flex-1 border border-black/10 bg-[#FAFAF8] p-2.5 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                className="flex-1 border border-black/10 bg-[#F4F7FF] p-2.5 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                 placeholder="0"
               />
-              <span className="text-sm text-black/40">%</span>
+              <span className="text-sm text-[#64719A]">%</span>
             </div>
             {discount1Percent > 0 && (
               <p className="text-[11px] text-green-600 mt-0.5">
@@ -275,7 +275,7 @@ export default function ProductForm({
           </div>
 
           <div>
-            <label className="text-[13px] text-black/60 font-medium block mb-1">
+            <label className="text-[13px] text-[#47547A] font-medium block mb-1">
               Discount 2 (%)
             </label>
             <div className="flex items-center gap-2">
@@ -290,10 +290,10 @@ export default function ProductForm({
                   setDiscount2Percent(Math.min(100, Math.max(0, val)));
                   setForm({ ...form, manualCostPrice: false });
                 }}
-                className="flex-1 border border-black/10 bg-[#FAFAF8] p-2.5 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                className="flex-1 border border-black/10 bg-[#F4F7FF] p-2.5 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                 placeholder="0"
               />
-              <span className="text-sm text-black/40">%</span>
+              <span className="text-sm text-[#64719A]">%</span>
             </div>
             {discount2Percent > 0 && (
               <p className="text-[11px] text-green-600 mt-0.5">
@@ -306,7 +306,7 @@ export default function ProductForm({
         {/* Cost Price - Auto-calculated with manual override */}
         <div className="relative">
           <div className="flex items-center justify-between mb-1">
-            <label className="text-[13px] text-black/60 font-medium">
+            <label className="text-[13px] text-[#47547A] font-medium">
               Cost Price
             </label>
             {form.manualCostPrice && (
@@ -334,8 +334,8 @@ export default function ProductForm({
                 }
               }}
               className={`w-full border p-2.5 rounded-xl text-[14px] outline-none transition ${form.manualCostPrice
-                  ? "border-[#4338CA] bg-blue-50/20 focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA]"
-                  : "border-black/10 bg-[#FAFAF8] focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F]"
+                  ? "border-[#3A5CEB] bg-blue-50/20 focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB]"
+                  : "border-black/10 bg-[#F4F7FF] focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8]"
                 }`}
               placeholder="Auto-calculated"
             />
@@ -352,7 +352,7 @@ export default function ProductForm({
           </div>
           {/* Show calculation breakdown */}
           {!form.manualCostPrice && Number(form.price) > 0 && (discount1Percent > 0 || discount2Percent > 0) && (
-            <div className="text-[10px] text-black/40 mt-1 space-x-2">
+            <div className="text-[10px] text-[#64719A] mt-1 space-x-2">
               <span>Selling Price: Rs {Number(form.price).toFixed(2)}</span>
               {discount1Percent > 0 && (
                 <span>→ {discount1Percent}%: -Rs {(Number(form.price) * discount1Percent / 100).toFixed(2)}</span>
@@ -370,7 +370,7 @@ export default function ProductForm({
 
       {/* DISCOUNT + UNIT */}
       <div className="space-y-3">
-        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
           Additional Pricing
         </p>
 
@@ -404,7 +404,7 @@ export default function ProductForm({
 
       {/* STOCK */}
       <div className="space-y-3">
-        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
           Stock
         </p>
 
@@ -439,25 +439,25 @@ export default function ProductForm({
 
       {/* ORGANIZATION - UPDATED SECTION */}
       <div className="space-y-3">
-        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
           Organization
         </p>
 
         {/* Category Dropdown with Add Button */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-[13px] text-black/60 font-medium">Category</label>
+            <label className="text-[13px] text-[#47547A] font-medium">Category</label>
             <button
               type="button"
               onClick={() => setShowAddCategory(true)}
-              className="text-[12px] text-[#4338CA] font-medium hover:underline cursor-pointer"
+              className="text-[12px] text-[#3A5CEB] font-medium hover:underline cursor-pointer"
             >
               + Add Category
             </button>
           </div>
 
           {showAddCategory ? (
-            <div className="flex gap-2 bg-[#FAFAF8] p-2 border border-black/10 rounded-xl">
+            <div className="flex gap-2 bg-[#F4F7FF] p-2 border border-black/10 rounded-xl">
               <input
                 type="text"
                 autoFocus
@@ -473,14 +473,14 @@ export default function ProductForm({
               <button
                 type="button"
                 onClick={handleAddCategory}
-                className="px-3 py-1 bg-[#0B6E4F] text-white text-[12px] rounded-lg font-medium"
+                className="px-3 py-1 bg-[#2F5BE8] text-white text-[12px] rounded-lg font-medium"
               >
                 Save
               </button>
               <button
                 type="button"
                 onClick={() => setShowAddCategory(false)}
-                className="px-2 py-1 text-black/60 text-[12px]"
+                className="px-2 py-1 text-[#47547A] text-[12px]"
               >
                 ✕
               </button>
@@ -494,7 +494,7 @@ export default function ProductForm({
                   categoryId: e.target.value,
                 })
               }
-              className="border border-black/10 bg-[#FAFAF8] p-2.5 rounded-xl text-[14px] cursor-pointer outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+              className="border border-black/10 bg-[#F4F7FF] p-2.5 rounded-xl text-[14px] cursor-pointer outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
             >
               <option value="">Select category</option>
               {categories.map((c) => (
@@ -509,18 +509,18 @@ export default function ProductForm({
         {/* Brand Dropdown with Add Button */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-[13px] text-black/60 font-medium">Brand</label>
+            <label className="text-[13px] text-[#47547A] font-medium">Brand</label>
             <button
               type="button"
               onClick={() => setShowAddBrand(true)}
-              className="text-[12px] text-[#4338CA] font-medium hover:underline cursor-pointer"
+              className="text-[12px] text-[#3A5CEB] font-medium hover:underline cursor-pointer"
             >
               + Add Brand
             </button>
           </div>
 
           {showAddBrand ? (
-            <div className="flex gap-2 bg-[#FAFAF8] p-2 border border-black/10 rounded-xl">
+            <div className="flex gap-2 bg-[#F4F7FF] p-2 border border-black/10 rounded-xl">
               <input
                 type="text"
                 autoFocus
@@ -536,14 +536,14 @@ export default function ProductForm({
               <button
                 type="button"
                 onClick={handleAddBrand}
-                className="px-3 py-1 bg-[#0B6E4F] text-white text-[12px] rounded-lg font-medium"
+                className="px-3 py-1 bg-[#2F5BE8] text-white text-[12px] rounded-lg font-medium"
               >
                 Save
               </button>
               <button
                 type="button"
                 onClick={() => setShowAddBrand(false)}
-                className="px-2 py-1 text-black/60 text-[12px]"
+                className="px-2 py-1 text-[#47547A] text-[12px]"
               >
                 ✕
               </button>
@@ -557,7 +557,7 @@ export default function ProductForm({
                   brandId: e.target.value,
                 })
               }
-              className="border border-black/10 bg-[#FAFAF8] p-2.5 rounded-xl text-[14px] cursor-pointer outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+              className="border border-black/10 bg-[#F4F7FF] p-2.5 rounded-xl text-[14px] cursor-pointer outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
             >
               <option value="">Select brand</option>
               {brands.map((b) => (
@@ -572,7 +572,7 @@ export default function ProductForm({
 
       {/* PRODUCT INFORMATION */}
       <div className="space-y-3">
-        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
           Product Information
         </p>
 
@@ -603,7 +603,7 @@ export default function ProductForm({
           />
 
           <div className="space-y-2">
-            <label className="text-[13px] text-black/60 font-medium">Product Image</label>
+            <label className="text-[13px] text-[#47547A] font-medium">Product Image</label>
             <input
               type="file"
               accept="image/*"
@@ -615,7 +615,7 @@ export default function ProductForm({
                   setImagePreview(preview);
                 }
               }}
-              className="border border-black/10 bg-[#FAFAF8] p-2.5 rounded-xl text-sm w-full"
+              className="border border-black/10 bg-[#F4F7FF] p-2.5 rounded-xl text-sm w-full"
             />
             {imagePreview && (
               <img
@@ -636,30 +636,30 @@ export default function ProductForm({
       {isPrintModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-xl">
-            <h2 className="text-lg font-semibold text-[#14181C]">
+            <h2 className="text-lg font-semibold text-[#0F1B33]">
               Print barcode stickers
             </h2>
-            <p className="text-[13px] text-black/60">
+            <p className="text-[13px] text-[#47547A]">
               How many stickers do you want to print?
             </p>
             <input
-              type="number"
+              type="number" step="0.01"
               min="1"
               max="100"
               value={printCopies}
               onChange={(e) => setPrintCopies(Number(e.target.value))}
-              className="border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-center w-full"
+              className="border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-center w-full"
             />
             <div className="flex gap-2 pt-2">
               <button
                 onClick={() => setIsPrintModalOpen(false)}
-                className="flex-1 px-4 py-2.5 bg-[#F3F6F4] rounded-xl"
+                className="flex-1 px-4 py-2.5 bg-[#EDF2FF] rounded-xl"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmPrint}
-                className="flex-1 px-4 py-2.5 bg-[#0B6E4F] text-white rounded-xl"
+                className="flex-1 px-4 py-2.5 bg-[#2F5BE8] text-white rounded-xl"
               >
                 Print
               </button>

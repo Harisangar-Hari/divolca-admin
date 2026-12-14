@@ -140,19 +140,19 @@ export default function PurchaseReport() {
             {/* Summary Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Purchases</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Total Purchases</p>
                     <p className="text-2xl font-bold mt-1">{totalPurchases}</p>
                 </div>
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#2F5BE8] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Total Amount</p>
                     <p className="text-2xl font-bold mt-1 text-white">LKR {totalAmount.toFixed(2)}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Paid</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Total Paid</p>
                     <p className="text-2xl font-bold mt-1 text-green-600">LKR {totalPaid.toFixed(2)}</p>
                 </div>
                 <div className="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Balance</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Total Balance</p>
                     <p className="text-2xl font-bold mt-1 text-red-600">LKR {totalBalance.toFixed(2)}</p>
                 </div>
             </div>
@@ -166,7 +166,7 @@ export default function PurchaseReport() {
                             type="date"
                             value={filters.startDate}
                             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div>
@@ -175,13 +175,13 @@ export default function PurchaseReport() {
                             type="date"
                             value={filters.endDate}
                             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div className="flex items-end gap-2 col-span-1 md:col-span-2">
                         <button
                             onClick={applyFilters}
-                            className="flex-1 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
+                            className="flex-1 bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
                         >
                             Apply Filters
                         </button>
@@ -193,7 +193,7 @@ export default function PurchaseReport() {
                         </button>
                         <button
                             onClick={exportToExcel}
-                            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center gap-2"
+                            className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

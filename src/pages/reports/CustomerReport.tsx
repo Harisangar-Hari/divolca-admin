@@ -461,7 +461,7 @@ export default function CustomerReport() {
             {/* ============ SUMMARY CARDS ============ */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         {tab === "summary" ? "Customers" : "Invoices"}
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono">
@@ -471,7 +471,7 @@ export default function CustomerReport() {
                     </p>
                 </div>
                 <div className="bg-red-50 border border-red-200 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Total Outstanding
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono text-red-600">
@@ -479,11 +479,11 @@ export default function CustomerReport() {
                         {(tab === "summary"
                             ? filteredSummaryTotals.TotalOutstanding
                             : filteredInvoiceTotals.BalanceAmount
-                        ).toLocaleString()}
+                        ).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Over 90 Days
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono text-amber-700">
@@ -493,25 +493,25 @@ export default function CustomerReport() {
                                 filteredSummaryTotals.days91to120 +
                                 filteredSummaryTotals.days121to150 +
                                 filteredSummaryTotals.days151plus
-                            ).toLocaleString()
+                            ).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                             : filteredInvoices
                                 .filter((i) => i.AgeDays > 90)
                                 .reduce((s, i) => s + i.BalanceAmount, 0)
-                                .toLocaleString()}
+                                .toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
-                <div className="bg-[#12171A] rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
+                <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4 shadow-sm">
+                    <p className="text-[11px] font-semibold tracking-widest text-white/70 uppercase">
                         Critical (≥151)
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono text-[#F87171]">
                         Rs{" "}
                         {tab === "summary"
-                            ? filteredSummaryTotals.days151plus.toLocaleString()
+                            ? filteredSummaryTotals.days151plus.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                             : filteredInvoices
                                 .filter((i) => i.AgeDays > 150)
                                 .reduce((s, i) => s + i.BalanceAmount, 0)
-                                .toLocaleString()}
+                                .toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
             </div>
@@ -521,8 +521,8 @@ export default function CustomerReport() {
                 <button
                     onClick={() => setTab("summary")}
                     className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === "summary"
-                        ? "bg-[#14181C] text-white"
-                        : "text-black/50 hover:text-black/70"
+                        ? "bg-[#2F5BE8] text-white"
+                        : "text-[#55628A] hover:text-[#33405F]"
                         }`}
                 >
                     Summary (Aging)
@@ -530,8 +530,8 @@ export default function CustomerReport() {
                 <button
                     onClick={() => setTab("details")}
                     className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === "details"
-                        ? "bg-[#14181C] text-white"
-                        : "text-black/50 hover:text-black/70"
+                        ? "bg-[#2F5BE8] text-white"
+                        : "text-[#55628A] hover:text-[#33405F]"
                         }`}
                 >
                     Details (By Invoice)
@@ -542,7 +542,7 @@ export default function CustomerReport() {
             <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div className={tab === "summary" ? "md:col-span-2" : ""}>
-                        <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                        <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                             Search
                         </label>
                         <input
@@ -550,19 +550,19 @@ export default function CustomerReport() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Customer, phone, invoice #…"
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
 
                     {tab === "summary" ? (
                         <div>
-                            <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                            <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                 Customer Type
                             </label>
                             <select
                                 value={typeFilter}
                                 onChange={(e) => setTypeFilter(e.target.value)}
-                                className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             >
                                 {CUSTOMER_TYPES.map((t) => (
                                     <option key={t} value={t}>
@@ -574,7 +574,7 @@ export default function CustomerReport() {
                     ) : (
                         <>
                             <div>
-                                <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                                <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                     Aging Bucket
                                 </label>
                                 <select
@@ -582,7 +582,7 @@ export default function CustomerReport() {
                                     onChange={(e) =>
                                         setBucketFilter(e.target.value)
                                     }
-                                    className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 >
                                     {BUCKETS.map((b) => (
                                         <option key={b} value={b}>
@@ -597,7 +597,7 @@ export default function CustomerReport() {
                                         setSearch("");
                                         setBucketFilter("ALL");
                                     }}
-                                    className="w-full px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                                    className="w-full px-4 py-2 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[13px] transition"
                                 >
                                     Reset
                                 </button>
@@ -613,14 +613,14 @@ export default function CustomerReport() {
                                 setSearch("");
                                 setTypeFilter("ALL");
                             }}
-                            className="px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                            className="px-4 py-2 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[13px] transition"
                         >
                             Reset
                         </button>
                     )}
                     <button
                         onClick={tab === "summary" ? exportSummary : exportDetails}
-                        className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2"
+                        className="px-4 py-2 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2"
                     >
                         <svg
                             className="w-4 h-4"
@@ -647,7 +647,7 @@ export default function CustomerReport() {
                         <table className="w-full text-[13px] min-w-[900px]">
                             <thead className="bg-gray-50 border-b border-black/5">
                                 <tr>
-                                    <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Customer
                                     </th>
                                     <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-emerald-700">
@@ -668,7 +668,7 @@ export default function CustomerReport() {
                                     <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-red-900">
                                         ≥151
                                     </th>
-                                    <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/60 border-l border-black/5">
+                                    <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#47547A] border-l border-black/5">
                                         Total
                                     </th>
                                 </tr>
@@ -678,7 +678,7 @@ export default function CustomerReport() {
                                     <tr>
                                         <td
                                             colSpan={8}
-                                            className="px-4 py-10 text-center text-black/30"
+                                            className="px-4 py-10 text-center text-[#8A97B8]"
                                         >
                                             No customers with outstanding balances
                                         </td>
@@ -692,14 +692,14 @@ export default function CustomerReport() {
                                                     `/credit-customers/${c.CustomerId}`
                                                 )
                                             }
-                                            className={`border-b border-black/5 cursor-pointer hover:bg-[#FAFAF8] transition ${c.days151plus > 0
+                                            className={`border-b border-black/5 cursor-pointer hover:bg-[#F4F7FF] transition ${c.days151plus > 0
                                                 ? "bg-red-50/30"
                                                 : ""
                                                 }`}
                                         >
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-xs shrink-0">
+                                                    <div className="w-8 h-8 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#3A5CEB] font-semibold text-xs shrink-0">
                                                         {c.CustomerName
                                                             .charAt(0)
                                                             .toUpperCase()}
@@ -708,7 +708,7 @@ export default function CustomerReport() {
                                                         <p className="font-medium text-[13px] truncate">
                                                             {c.CustomerName}
                                                         </p>
-                                                        <p className="text-[11px] font-mono text-black/40">
+                                                        <p className="text-[11px] font-mono text-[#64719A]">
                                                             {c.CustomerPhone}
                                                         </p>
                                                     </div>
@@ -733,7 +733,7 @@ export default function CustomerReport() {
                                                 {fmt(c.days151plus)}
                                             </td>
                                             <td className="px-4 py-3 text-right font-mono font-bold text-black border-l border-black/5">
-                                                Rs {c.TotalOutstanding.toLocaleString()}
+                                                Rs {c.TotalOutstanding.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
                                         </tr>
                                     ))
@@ -742,29 +742,29 @@ export default function CustomerReport() {
                             {filteredCustomers.length > 0 && (
                                 <tfoot className="bg-gray-100 border-t-2 border-black/10">
                                     <tr>
-                                        <td className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-black/60">
+                                        <td className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-[#47547A]">
                                             Grand Total
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-emerald-800">
-                                            {filteredSummaryTotals.days0to30.toLocaleString()}
+                                            {filteredSummaryTotals.days0to30.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-lime-800">
-                                            {filteredSummaryTotals.days31to60.toLocaleString()}
+                                            {filteredSummaryTotals.days31to60.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-amber-800">
-                                            {filteredSummaryTotals.days61to90.toLocaleString()}
+                                            {filteredSummaryTotals.days61to90.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-orange-800">
-                                            {filteredSummaryTotals.days91to120.toLocaleString()}
+                                            {filteredSummaryTotals.days91to120.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-red-800">
-                                            {filteredSummaryTotals.days121to150.toLocaleString()}
+                                            {filteredSummaryTotals.days121to150.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-red-900">
-                                            {filteredSummaryTotals.days151plus.toLocaleString()}
+                                            {filteredSummaryTotals.days151plus.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-4 py-3 text-right font-mono font-bold text-black border-l border-black/10">
-                                            Rs {filteredSummaryTotals.TotalOutstanding.toLocaleString()}
+                                            Rs {filteredSummaryTotals.TotalOutstanding.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                     </tr>
                                 </tfoot>
@@ -781,25 +781,25 @@ export default function CustomerReport() {
                         <table className="w-full text-[13px] min-w-[1000px]">
                             <thead className="bg-gray-50 border-b border-black/5">
                                 <tr>
-                                    <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Customer
                                     </th>
-                                    <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Date
                                     </th>
-                                    <th className="px-3 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Type
                                     </th>
-                                    <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Invoice No
                                     </th>
-                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Amount
                                     </th>
-                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Pending
                                     </th>
-                                    <th className="px-3 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Days
                                     </th>
                                 </tr>
@@ -809,7 +809,7 @@ export default function CustomerReport() {
                                     <tr>
                                         <td
                                             colSpan={7}
-                                            className="px-4 py-10 text-center text-black/30"
+                                            className="px-4 py-10 text-center text-[#8A97B8]"
                                         >
                                             No outstanding invoices found
                                         </td>
@@ -821,19 +821,19 @@ export default function CustomerReport() {
                                             onClick={() =>
                                                 navigate(`/sales/${r.SaleId}`)
                                             }
-                                            className="border-b border-black/5 cursor-pointer hover:bg-[#FAFAF8] transition"
+                                            className="border-b border-black/5 cursor-pointer hover:bg-[#F4F7FF] transition"
                                         >
                                             <td className="px-4 py-3">
                                                 <p className="font-medium text-[13px] truncate">
                                                     {r.CustomerName}
                                                 </p>
                                                 {r.CustomerPhone && (
-                                                    <p className="text-[11px] font-mono text-black/40">
+                                                    <p className="text-[11px] font-mono text-[#64719A]">
                                                         {r.CustomerPhone}
                                                     </p>
                                                 )}
                                             </td>
-                                            <td className="px-3 py-3 text-[12px] text-black/60 whitespace-nowrap">
+                                            <td className="px-3 py-3 text-[12px] text-[#47547A] whitespace-nowrap">
                                                 {new Date(
                                                     r.InvoiceDate
                                                 ).toLocaleDateString("en-GB", {
@@ -854,14 +854,14 @@ export default function CustomerReport() {
                                                     {r.PaymentMode}
                                                 </span>
                                             </td>
-                                            <td className="px-3 py-3 font-mono text-[12px] text-[#4338CA] font-medium whitespace-nowrap">
+                                            <td className="px-3 py-3 font-mono text-[12px] text-[#3A5CEB] font-medium whitespace-nowrap">
                                                 {r.InvoiceNumber}
                                             </td>
-                                            <td className="px-3 py-3 text-right font-mono text-black/70">
-                                                Rs {r.TotalAmount.toLocaleString()}
+                                            <td className="px-3 py-3 text-right font-mono text-[#33405F]">
+                                                Rs {r.TotalAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
                                             <td className="px-3 py-3 text-right font-mono font-semibold text-red-600">
-                                                Rs {r.BalanceAmount.toLocaleString()}
+                                                Rs {r.BalanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
                                             <td
                                                 className={`px-3 py-3 text-center font-mono ${daysColor(
@@ -879,17 +879,17 @@ export default function CustomerReport() {
                                     <tr>
                                         <td
                                             colSpan={4}
-                                            className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-black/60"
+                                            className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-[#47547A]"
                                         >
                                             Grand Total ({filteredInvoices.length} invoices)
                                         </td>
-                                        <td className="px-3 py-3 text-right font-mono font-bold text-black/70">
+                                        <td className="px-3 py-3 text-right font-mono font-bold text-[#33405F]">
                                             Rs{" "}
-                                            {filteredInvoiceTotals.TotalAmount.toLocaleString()}
+                                            {filteredInvoiceTotals.TotalAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-red-800">
                                             Rs{" "}
-                                            {filteredInvoiceTotals.BalanceAmount.toLocaleString()}
+                                            {filteredInvoiceTotals.BalanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td></td>
                                     </tr>

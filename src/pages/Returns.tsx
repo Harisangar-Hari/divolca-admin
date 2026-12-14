@@ -184,8 +184,8 @@ export default function Returns() {
         <div className="space-y-5">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-bold text-[#14181C]">Returns</h1>
-                <p className="text-[13px] text-black/40 mt-0.5">
+                <h1 className="text-2xl font-bold text-[#0F1B33]">Returns</h1>
+                <p className="text-[13px] text-[#64719A] mt-0.5">
                     Track returned items, customers, and refund amounts
                 </p>
             </div>
@@ -193,7 +193,7 @@ export default function Returns() {
             {/* Summary cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Total Returns
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono">
@@ -201,7 +201,7 @@ export default function Returns() {
                     </p>
                 </div>
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Items Returned
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono">
@@ -209,15 +209,15 @@ export default function Returns() {
                     </p>
                 </div>
                 <div className="bg-red-50 border border-red-200 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Total Refunded
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono text-red-600">
-                        Rs {summary.totalRefund.toLocaleString()}
+                        Rs {summary.totalRefund.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Customers Affected
                     </p>
                     <p className="text-2xl font-bold mt-1 font-mono">
@@ -239,8 +239,8 @@ export default function Returns() {
                         key={key}
                         onClick={() => setTab(key)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === key
-                                ? "bg-[#14181C] text-white"
-                                : "text-black/50 hover:text-black/70"
+                                ? "bg-[#2F5BE8] text-white"
+                                : "text-[#55628A] hover:text-[#33405F]"
                             }`}
                     >
                         {label}
@@ -252,29 +252,29 @@ export default function Returns() {
             <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div>
-                        <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                        <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                             Start Date
                         </label>
                         <input
                             type="date"
                             value={startDate}
                             onChange={(e) => setStartDate(e.target.value)}
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div>
-                        <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                        <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                             End Date
                         </label>
                         <input
                             type="date"
                             value={endDate}
                             onChange={(e) => setEndDate(e.target.value)}
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div className="md:col-span-2">
-                        <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                        <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                             Search
                         </label>
                         <input
@@ -282,20 +282,20 @@ export default function Returns() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Invoice, customer, product, barcode…"
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                 </div>
                 <div className="flex gap-2 justify-end">
                     <button
                         onClick={resetFilters}
-                        className="px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                        className="px-4 py-2 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[13px] transition"
                     >
                         Reset
                     </button>
                     <button
                         onClick={applyFilters}
-                        className="px-4 py-2 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[13px] transition"
+                        className="px-4 py-2 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[13px] transition"
                     >
                         Apply Filters
                     </button>
@@ -329,7 +329,7 @@ export default function Returns() {
                                                             `/sales/${r.SaleId}`
                                                         )
                                                     }
-                                                    className="font-mono font-semibold text-[14px] text-[#4338CA] hover:underline cursor-pointer"
+                                                    className="font-mono font-semibold text-[14px] text-[#3A5CEB] hover:underline cursor-pointer"
                                                 >
                                                     {r.InvoiceNumber || "—"}
                                                 </button>
@@ -337,12 +337,12 @@ export default function Returns() {
                                                     Return
                                                 </span>
                                             </div>
-                                            <p className="text-[12px] text-black/50 mt-0.5">
+                                            <p className="text-[12px] text-[#55628A] mt-0.5">
                                                 {r.CustomerName}
                                                 {r.CustomerPhone &&
                                                     ` • ${r.CustomerPhone}`}
                                             </p>
-                                            <p className="text-[11px] text-black/40 mt-0.5">
+                                            <p className="text-[11px] text-[#64719A] mt-0.5">
                                                 {new Date(
                                                     r.ReturnedAt
                                                 ).toLocaleString("en-GB", {
@@ -359,9 +359,9 @@ export default function Returns() {
                                     <div className="text-right shrink-0">
                                         <p className="font-mono font-bold text-lg text-red-600">
                                             -Rs{" "}
-                                            {r.ReturnAmount.toLocaleString()}
+                                            {r.ReturnAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </p>
-                                        <p className="text-[11px] text-black/40">
+                                        <p className="text-[11px] text-[#64719A]">
                                             {r.Items.length} product
                                             {r.Items.length === 1 ? "" : "s"}
                                         </p>
@@ -390,7 +390,7 @@ export default function Returns() {
                                                     {it.ProductName}
                                                 </p>
                                                 {it.ProductBarcode && (
-                                                    <p className="text-[11px] text-black/40 font-mono">
+                                                    <p className="text-[11px] text-[#64719A] font-mono">
                                                         #{it.ProductBarcode}
                                                     </p>
                                                 )}
@@ -398,11 +398,11 @@ export default function Returns() {
                                             <div className="text-right shrink-0">
                                                 <p className="font-mono">
                                                     {it.Quantity} × Rs{" "}
-                                                    {it.UnitPrice.toLocaleString()}
+                                                    {it.UnitPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </p>
                                                 <p className="text-[11px] font-mono text-red-600">
                                                     -Rs{" "}
-                                                    {it.LineTotal.toLocaleString()}
+                                                    {it.LineTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </p>
                                             </div>
                                         </div>
@@ -426,19 +426,19 @@ export default function Returns() {
                             <table className="w-full text-[13px]">
                                 <thead className="bg-gray-50 border-b border-black/5">
                                     <tr>
-                                        <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Customer
                                         </th>
-                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Returns
                                         </th>
-                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Items
                                         </th>
-                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Refunded
                                         </th>
-                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Last Return
                                         </th>
                                     </tr>
@@ -447,11 +447,11 @@ export default function Returns() {
                                     {customerGroups.map((c) => (
                                         <tr
                                             key={c.customerId || "walkin"}
-                                            className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                            className="border-b border-black/5 last:border-0 hover:bg-[#F4F7FF] transition"
                                         >
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-xs shrink-0">
+                                                    <div className="w-8 h-8 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#3A5CEB] font-semibold text-xs shrink-0">
                                                         {c.customerName
                                                             .charAt(0)
                                                             .toUpperCase()}
@@ -461,7 +461,7 @@ export default function Returns() {
                                                             {c.customerName}
                                                         </p>
                                                         {c.customerPhone && (
-                                                            <p className="text-[11px] font-mono text-black/40">
+                                                            <p className="text-[11px] font-mono text-[#64719A]">
                                                                 {c.customerPhone}
                                                             </p>
                                                         )}
@@ -476,9 +476,9 @@ export default function Returns() {
                                             </td>
                                             <td className="px-4 py-3 text-right font-mono font-semibold text-red-600">
                                                 Rs{" "}
-                                                {c.totalRefund.toLocaleString()}
+                                                {c.totalRefund.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
-                                            <td className="px-4 py-3 text-right text-[12px] text-black/50">
+                                            <td className="px-4 py-3 text-right text-[12px] text-[#55628A]">
                                                 {new Date(
                                                     c.lastReturnAt
                                                 ).toLocaleDateString("en-GB", {
@@ -508,19 +508,19 @@ export default function Returns() {
                             <table className="w-full text-[13px]">
                                 <thead className="bg-gray-50 border-b border-black/5">
                                     <tr>
-                                        <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Product
                                         </th>
-                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Times Returned
                                         </th>
-                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Total Qty
                                         </th>
-                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Total Refund
                                         </th>
-                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                        <th className="px-4 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                             Last Return
                                         </th>
                                     </tr>
@@ -529,14 +529,14 @@ export default function Returns() {
                                     {itemGroups.map((it) => (
                                         <tr
                                             key={it.productId}
-                                            className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                            className="border-b border-black/5 last:border-0 hover:bg-[#F4F7FF] transition"
                                         >
                                             <td className="px-4 py-3">
                                                 <p className="font-medium text-[13px]">
                                                     {it.productName}
                                                 </p>
                                                 {it.productBarcode && (
-                                                    <p className="text-[11px] font-mono text-black/40">
+                                                    <p className="text-[11px] font-mono text-[#64719A]">
                                                         #{it.productBarcode}
                                                     </p>
                                                 )}
@@ -549,9 +549,9 @@ export default function Returns() {
                                             </td>
                                             <td className="px-4 py-3 text-right font-mono font-semibold text-red-600">
                                                 Rs{" "}
-                                                {it.totalRefund.toLocaleString()}
+                                                {it.totalRefund.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
-                                            <td className="px-4 py-3 text-right text-[12px] text-black/50">
+                                            <td className="px-4 py-3 text-right text-[12px] text-[#55628A]">
                                                 {new Date(
                                                     it.lastReturnAt
                                                 ).toLocaleDateString("en-GB", {
@@ -577,7 +577,7 @@ export default function Returns() {
 // ============================================
 function EmptyState({ message }: { message: string }) {
     return (
-        <div className="bg-white border border-black/5 rounded-2xl py-14 text-center text-black/30 text-sm">
+        <div className="bg-white border border-black/5 rounded-2xl py-14 text-center text-[#8A97B8] text-sm">
             {message}
         </div>
     );

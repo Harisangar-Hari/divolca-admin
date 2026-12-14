@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 //src/pages/Sales.tsx
 import { useEffect, useState } from "react";
 import { getSales } from "../api/salesApi";
@@ -81,9 +82,9 @@ export default function Sales() {
   const statusColor = (s: any) => {
     if (isCancelled(s.status)) return "bg-gray-100 text-gray-600"; // Cancelled
     if (isReturned(s.status)) return "bg-red-50 text-red-600"; // Returned
-    if (isCompleted(s.status)) return "bg-emerald-50 text-[#0B6E4F]"; // Completed
+    if (isCompleted(s.status)) return "bg-emerald-50 text-[#2F5BE8]"; // Completed
     if (s.status === 1 || (s.balanceAmount > 0 && s.paidAmount > 0)) return "bg-amber-50 text-amber-700"; // Partial
-    if (s.balanceAmount === 0) return "bg-emerald-50 text-[#0B6E4F]"; // Paid
+    if (s.balanceAmount === 0) return "bg-emerald-50 text-[#2F5BE8]"; // Paid
     return "bg-red-50 text-red-600"; // Unpaid
   };
 
@@ -99,7 +100,7 @@ export default function Sales() {
 
   if (loading) {
     return (
-      <div className="p-4 md:p-6 space-y-3 bg-[#EEF1EF] min-h-screen">
+      <div className="p-4 md:p-6 space-y-3 bg-[#E4EBFF] min-h-screen">
         {[...Array(6)].map((_, i) => (
           <div
             key={i}
@@ -111,12 +112,12 @@ export default function Sales() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+    <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
       <div className="max-w-4xl mx-auto space-y-5">
 
         <div>
           <h1 className="text-2xl font-bold">Sales</h1>
-          <p className="text-[13px] text-black/40 mt-0.5">
+          <p className="text-[13px] text-[#64719A] mt-0.5">
             {filteredSales.length} of {sales.length} invoices
           </p>
         </div>
@@ -125,22 +126,22 @@ export default function Sales() {
         <div className="flex flex-col md:flex-row gap-2">
 
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A97B8]" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Invoice, customer, or product name…"
-              className="w-full border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+              className="w-full border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition shadow-sm"
             />
           </div>
 
           <div className="relative">
-            <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+            <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A97B8]" />
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm cursor-pointer"
+              className="border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition shadow-sm cursor-pointer"
             />
           </div>
 
@@ -149,7 +150,7 @@ export default function Sales() {
               setSearch("");
               setDate("");
             }}
-            className="flex items-center gap-1.5 bg-white hover:bg-[#F3F6F4] border border-black/10 text-black/60 px-4 rounded-xl text-[14px] font-medium cursor-pointer transition shadow-sm shrink-0"
+            className="flex items-center gap-1.5 bg-white hover:bg-[#EDF2FF] border border-black/10 text-[#47547A] px-4 rounded-xl text-[14px] font-medium cursor-pointer transition shadow-sm shrink-0"
           >
             <X className="w-4 h-4" />
             Reset
@@ -161,7 +162,7 @@ export default function Sales() {
         <div className="grid gap-3">
 
           {filteredSales.length === 0 && (
-            <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-black/30 text-sm">
+            <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-[#8A97B8] text-sm">
               No sales match these filters
             </div>
           )}
@@ -190,10 +191,10 @@ export default function Sales() {
                     )} */}
                   </p>
 
-                  <p className="text-[13px] text-black/40 mt-1">
+                  <p className="text-[13px] text-[#64719A] mt-1">
                     {new Date(s.createdAt).toLocaleString()}
                   </p>
-                  <p className="text-[13px] text-black/40 mt-1">
+                  <p className="text-[13px] text-[#64719A] mt-1">
                     <span>{s.customer?.name || "Walk-in customer"}</span>
                   </p>
 
@@ -233,13 +234,13 @@ export default function Sales() {
 
                 <div className="flex items-center gap-3 shrink-0">
                   <div className="text-right">
-                    <p className="font-mono font-bold text-[15px]">Rs {s.totalAmount}</p>
-                    <p className="text-[13px] text-black/40">
+                    <p className="font-mono font-bold text-[15px]">Rs {money(s.totalAmount)}</p>
+                    <p className="text-[13px] text-[#64719A]">
                       {s.itemsCount} items
                     </p>
                     {s.balanceAmount > 0 && s.balanceAmount !== s.totalAmount && (
                       <p className="text-[11px] text-red-500 font-mono">
-                        Balance: Rs {s.balanceAmount}
+                        Balance: Rs {money(s.balanceAmount)}
                       </p>
                     )}
                   </div>

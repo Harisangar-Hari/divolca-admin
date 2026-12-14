@@ -318,7 +318,7 @@ export function buildA4ReceiptHtml(data: ReceiptData): string {
     }
 
     .payment-mode .value.cash {
-      color: #0B6E4F;
+      color: #2F5BE8;
     }
     .payment-mode .value.card {
       color: #2563EB;

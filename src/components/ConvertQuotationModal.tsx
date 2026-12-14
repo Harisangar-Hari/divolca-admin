@@ -237,7 +237,7 @@ export default function ConvertQuotationModal({
     if (loading) {
         return (
             <Backdrop onClose={onClose}>
-                <div className="p-10 text-center text-black/40">
+                <div className="p-10 text-center text-[#64719A]">
                     Loading quotation…
                 </div>
             </Backdrop>
@@ -247,7 +247,7 @@ export default function ConvertQuotationModal({
     if (!quotation) {
         return (
             <Backdrop onClose={onClose}>
-                <div className="p-10 text-center text-black/40">
+                <div className="p-10 text-center text-[#64719A]">
                     Quotation not found
                 </div>
             </Backdrop>
@@ -262,16 +262,16 @@ export default function ConvertQuotationModal({
         <Backdrop onClose={onClose}>
             <div className="p-5 border-b border-black/5 flex items-center justify-between">
                 <div>
-                    <h2 className="text-lg font-semibold text-[#14181C]">
+                    <h2 className="text-lg font-semibold text-[#0F1B33]">
                         Convert to Sale
                     </h2>
-                    <p className="text-[12px] text-black/40 mt-0.5 font-mono">
+                    <p className="text-[12px] text-[#64719A] mt-0.5 font-mono">
                         {quotation.QuotationNumber}
                     </p>
                 </div>
                 <button
                     onClick={onClose}
-                    className="text-black/30 hover:text-black/60 text-lg leading-none"
+                    className="text-[#8A97B8] hover:text-[#47547A] text-lg leading-none"
                 >
                     ✕
                 </button>
@@ -286,26 +286,26 @@ export default function ConvertQuotationModal({
                 )}
 
                 <div>
-                    <p className="text-[11px] font-semibold tracking-widest text-black/50 uppercase mb-2">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#55628A] uppercase mb-2">
                         Items
                     </p>
-                    <div className="border border-black/10 rounded-xl overflow-hidden">
+                    <div className="border border-black/10 rounded-xl overflow-x-auto">
                         <table className="w-full text-[13px]">
                             <thead className="bg-gray-50 border-b border-black/5">
                                 <tr>
-                                    <th className="px-3 py-2 text-left font-semibold text-[10px] uppercase tracking-widest text-black/40">
+                                    <th className="px-3 py-2 text-left font-semibold text-[10px] uppercase tracking-widest text-[#64719A]">
                                         Product
                                     </th>
-                                    <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-black/40 w-20">
+                                    <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-20">
                                         Quoted
                                     </th>
-                                    <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-black/40 w-20">
+                                    <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-20">
                                         Stock
                                     </th>
-                                    <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-black/40 w-24">
+                                    <th className="px-2 py-2 text-center font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-24">
                                         Qty
                                     </th>
-                                    <th className="px-3 py-2 text-right font-semibold text-[10px] uppercase tracking-widest text-black/40 w-24">
+                                    <th className="px-3 py-2 text-right font-semibold text-[10px] uppercase tracking-widest text-[#64719A] w-24">
                                         Line
                                     </th>
                                     <th className="w-10"></th>
@@ -316,7 +316,7 @@ export default function ConvertQuotationModal({
                                     <tr>
                                         <td
                                             colSpan={6}
-                                            className="p-6 text-center text-black/30 text-sm"
+                                            className="p-6 text-center text-[#8A97B8] text-sm"
                                         >
                                             All items removed
                                         </td>
@@ -342,7 +342,7 @@ export default function ConvertQuotationModal({
                                                 <td className="px-3 py-2 font-medium">
                                                     {l.name}
                                                 </td>
-                                                <td className="px-2 py-2 text-center font-mono text-black/60">
+                                                <td className="px-2 py-2 text-center font-mono text-[#47547A]">
                                                     {l.originalQty}
                                                 </td>
                                                 <td
@@ -356,7 +356,7 @@ export default function ConvertQuotationModal({
                                                 </td>
                                                 <td className="px-2 py-2">
                                                     <input
-                                                        type="number"
+                                                        type="number" step="0.01"
                                                         min={1}
                                                         max={l.currentStock}
                                                         value={l.qty}
@@ -387,7 +387,7 @@ export default function ConvertQuotationModal({
                                                 </td>
                                                 <td className="px-3 py-2 text-right font-mono font-semibold">
                                                     Rs{" "}
-                                                    {lineTotal.toLocaleString()}
+                                                    {lineTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </td>
                                                 <td className="pr-2">
                                                     {isOut ? (
@@ -425,7 +425,7 @@ export default function ConvertQuotationModal({
 
                 {/* Customer */}
                 <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 space-y-2">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/50 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#55628A] uppercase">
                         Customer{paymentMode === "credit" && " *"}
                     </p>
 
@@ -433,13 +433,13 @@ export default function ConvertQuotationModal({
                         value={customerSearch}
                         onChange={(e) => setCustomerSearch(e.target.value)}
                         placeholder="Search existing customer…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                     />
 
                     {customerSearch && (
                         <div className="max-h-40 overflow-y-auto border border-black/10 rounded-xl bg-white">
                             {filteredCustomers.length === 0 ? (
-                                <p className="p-3 text-center text-xs text-black/40">
+                                <p className="p-3 text-center text-xs text-[#64719A]">
                                     No matches
                                 </p>
                             ) : (
@@ -461,7 +461,7 @@ export default function ConvertQuotationModal({
                                         <p className="font-medium">
                                             {c.name}
                                         </p>
-                                        <p className="text-[11px] font-mono text-black/40">
+                                        <p className="text-[11px] font-mono text-[#64719A]">
                                             {c.phone}
                                         </p>
                                     </button>
@@ -495,13 +495,13 @@ export default function ConvertQuotationModal({
                                 value={freeName}
                                 onChange={(e) => setFreeName(e.target.value)}
                                 placeholder="Name (optional for cash)"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             />
                             <input
                                 value={freePhone}
                                 onChange={(e) => setFreePhone(e.target.value)}
                                 placeholder="Phone"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             />
                         </div>
                     )}
@@ -509,10 +509,10 @@ export default function ConvertQuotationModal({
 
                 {/* Payment */}
                 <div>
-                    <p className="text-[11px] font-semibold tracking-widest text-black/50 uppercase mb-2">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#55628A] uppercase mb-2">
                         Payment
                     </p>
-                    <div className="flex border border-black/10 rounded-xl overflow-hidden">
+                    <div className="flex border border-black/10 rounded-xl overflow-x-auto">
                         {(
                             [
                                 ["cash", "Cash"],
@@ -527,7 +527,7 @@ export default function ConvertQuotationModal({
                                     paymentMode === key
                                         ? key === "credit"
                                             ? "bg-purple-600 text-white"
-                                            : "bg-[#0B6E4F] text-white"
+                                            : "bg-[#2F5BE8] text-white"
                                         : "text-gray-600 hover:bg-gray-100"
                                 }`}
                             >
@@ -537,30 +537,30 @@ export default function ConvertQuotationModal({
                     </div>
 
                     <div className="mt-3">
-                        <label className="text-[12px] text-black/60 font-medium block mb-1">
+                        <label className="text-[12px] text-[#47547A] font-medium block mb-1">
                             {paymentMode === "credit"
                                 ? "Initial Payment"
                                 : "Amount Received"}
                         </label>
                         <input
-                            type="number"
+                            type="number" step="0.01"
                             value={paidAmount || ""}
                             onChange={(e) =>
                                 setPaidAmount(Number(e.target.value))
                             }
                             placeholder="0.00"
-                            className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 font-mono text-lg font-bold outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 font-mono text-lg font-bold outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                         <div className="flex justify-between items-center mt-1">
                             <button
                                 type="button"
                                 onClick={() => setPaidAmount(totalAmount)}
-                                className="text-[11px] text-[#0B6E4F] font-medium hover:underline"
+                                className="text-[11px] text-[#2F5BE8] font-medium hover:underline"
                             >
                                 Pay full amount
                             </button>
                             {paymentMode === "cash" && paidAmount > 0 && (
-                                <span className="text-[12px] text-black/60">
+                                <span className="text-[12px] text-[#47547A]">
                                     Change:{" "}
                                     <span className="font-mono font-semibold">
                                         Rs {change.toFixed(2)}
@@ -568,7 +568,7 @@ export default function ConvertQuotationModal({
                                 </span>
                             )}
                             {paymentMode === "credit" && (
-                                <span className="text-[12px] text-black/60">
+                                <span className="text-[12px] text-[#47547A]">
                                     Balance:{" "}
                                     <span className="font-mono font-semibold text-red-600">
                                         Rs {balance.toFixed(2)}
@@ -580,11 +580,11 @@ export default function ConvertQuotationModal({
                 </div>
 
                 {/* Total summary */}
-                <div className="bg-[#12171A] rounded-2xl p-4 space-y-2 text-white">
+                <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4 space-y-2 text-white">
                     <div className="flex justify-between text-sm">
-                        <span className="text-white/50">Sub Total</span>
+                        <span className="text-white/75">Sub Total</span>
                         <span className="font-mono">
-                            Rs {subTotal.toLocaleString()}
+                            Rs {subTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </div>
                     {invoiceDiscountAmount > 0 && (
@@ -601,11 +601,11 @@ export default function ConvertQuotationModal({
                     )}
                     <div className="h-px bg-white/10 my-1" />
                     <div className="flex justify-between items-baseline">
-                        <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                        <span className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Total
                         </span>
-                        <span className="font-mono text-3xl font-bold text-[#4ADE9A]">
-                            Rs {totalAmount.toLocaleString()}
+                        <span className="font-mono text-3xl font-bold text-white">
+                            Rs {totalAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </div>
                 </div>
@@ -615,14 +615,14 @@ export default function ConvertQuotationModal({
                 <button
                     onClick={onClose}
                     disabled={submitting}
-                    className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
+                    className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] transition disabled:opacity-50"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleSubmit}
                     disabled={submitting || !allLinesOk || activeLines.length === 0}
-                    className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {submitting ? "Converting…" : "Convert to Sale"}
                 </button>

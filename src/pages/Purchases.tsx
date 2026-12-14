@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 //src/pages/Purchases.tsx
 import { useEffect, useState } from "react";
 import { getProducts } from "../api/productsApi";
@@ -326,13 +327,13 @@ export default function Purchases() {
     };
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
 
                 {/* LEFT: PRODUCTS */}
                 <div className="lg:col-span-2 bg-white p-4 rounded-2xl shadow-sm border border-black/5">
                     <div className="flex justify-between items-center mb-3">
-                        <h2 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <h2 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Products 
                         </h2>
                         <button
@@ -340,13 +341,13 @@ export default function Purchases() {
                                 resetProductForm();
                                 setShowProductModal(true);
                             }}
-                            className="text-[#0B6E4F] text-[13px] font-medium hover:underline cursor-pointer"
+                            className="text-[#2F5BE8] text-[13px] font-medium hover:underline cursor-pointer"
                         >
                             + Add Product
                         </button>
                     </div>
 
-                    <div className="flex items-center gap-2 rounded-xl border border-black/10 bg-[#FAFAF8] mb-3 focus-within:ring-2 focus-within:ring-[#0B6E4F]/30 focus-within:border-[#0B6E4F] transition">
+                    <div className="flex items-center gap-2 rounded-xl border border-black/10 bg-[#F4F7FF] mb-3 focus-within:ring-2 focus-within:ring-[#2F5BE8]/30 focus-within:border-[#2F5BE8] transition">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="ml-3 shrink-0 text-black/35">
                             <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
                             <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -355,12 +356,12 @@ export default function Purchases() {
                             value={productSearch}
                             onChange={(e) => setProductSearch(e.target.value)}
                             placeholder="Search products..."
-                            className="w-full py-2.5 pr-3 bg-transparent text-[14px] cursor-text outline-none placeholder:text-black/30"
+                            className="w-full py-2.5 pr-3 bg-transparent text-[14px] cursor-text outline-none placeholder:text-[#8A97B8]"
                         />
                     </div>
 
                     {filteredProducts.length === 0 ? (
-                        <div className="py-12 text-center text-black/30 text-sm">
+                        <div className="py-12 text-center text-[#8A97B8] text-sm">
                             {products.length === 0 ? "No products found" : "No products match your search"}
                         </div>
                     ) : (
@@ -369,14 +370,14 @@ export default function Purchases() {
                                 <div
                                     key={p.id}
                                     onClick={() => addToCart(p)}
-                                    className="border border-black/10 p-3 rounded-xl cursor-pointer hover:border-[#0B6E4F]/40 hover:bg-[#F3F6F4] transition"
+                                    className="border border-black/10 p-3 rounded-xl cursor-pointer hover:border-[#2F5BE8]/40 hover:bg-[#EDF2FF] transition"
                                 >
                                     <p className="font-medium text-[14px]">{p.name}</p>
-                                    <p className="text-[12px] text-black/40 mt-1">
+                                    <p className="text-[12px] text-[#64719A] mt-1">
                                         Stock: <span className="font-mono">{p.stockQty}</span>
                                     </p>
-                                    <p className="text-[12px] text-[#0B6E4F] font-mono font-semibold mt-0.5">
-                                        Rs {p.costPrice}
+                                    <p className="text-[12px] text-[#2F5BE8] font-mono font-semibold mt-0.5">
+                                        Rs {money(p.costPrice)}
                                     </p>
                                 </div>
                             ))}
@@ -388,7 +389,7 @@ export default function Purchases() {
                 <div className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 space-y-3">
                     {/* ✅ PURCHASE NUMBER - Manual Input */}
                     <div>
-                        <label className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <label className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Purchase Number *
                         </label>
                         <input
@@ -396,32 +397,32 @@ export default function Purchases() {
                             value={purchaseNumber}
                             onChange={(e) => setPurchaseNumber(e.target.value)}
                             placeholder="Enter Purchase Number (e.g., 11098)"
-                            className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                            className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                         />
-                        <p className="text-[10px] text-black/30 mt-1">Enter the Purchase Number provided by the company</p>
+                        <p className="text-[10px] text-[#8A97B8] mt-1">Enter the Purchase Number provided by the company</p>
                     </div>
 
                     {/* PURCHASE DATE */}
                     <div>
-                        <label className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <label className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Purchase Date
                         </label>
                         <input
                             type="date"
                             value={purchaseDate}
                             onChange={(e) => setPurchaseDate(e.target.value)}
-                            className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                            className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                         />
                     </div>
 
                     <div className="flex justify-between items-center">
-                        <h3 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <h3 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Supplier
                         </h3>
 
                         <button
                             onClick={() => setShowSupplierModal(true)}
-                            className="text-[#4338CA] text-[13px] font-medium hover:underline cursor-pointer"
+                            className="text-[#3A5CEB] text-[13px] font-medium hover:underline cursor-pointer"
                         >
                             + Add supplier
                         </button>
@@ -429,7 +430,7 @@ export default function Purchases() {
 
                     {/* SUPPLIER SELECT */}
                     <select
-                        className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-pointer text-[14px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                        className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl cursor-pointer text-[14px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                         value={selectedSupplierId}
                         onChange={(e) => setSelectedSupplierId(e.target.value)}
                     >
@@ -442,17 +443,17 @@ export default function Purchases() {
                     </select>
 
                     {/* TOP TOTAL */}
-                    <div className="bg-[#12171A] rounded-2xl p-3 flex items-center justify-between">
-                        <p className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                    <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-3 flex items-center justify-between">
+                        <p className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Total
                         </p>
-                        <p className="font-mono text-xl font-semibold tabular-nums text-[#4ADE9A] [text-shadow:0_0_18px_rgba(74,222,154,0.35)]">
-                            Rs {total}
+                        <p className="font-mono text-xl font-semibold tabular-nums text-white [text-shadow:0_0_18px_rgba(255,255,255,0.35)]">
+                            Rs {money(total)}
                         </p>
                     </div>
 
                     {cart.length === 0 ? (
-                        <div className="py-8 text-center text-black/30 text-sm">
+                        <div className="py-8 text-center text-[#8A97B8] text-sm">
                             Tap a product to add it to this purchase
                         </div>
                     ) : (
@@ -476,11 +477,11 @@ export default function Purchases() {
                                     <div className="grid grid-cols-2 gap-2">
                                         {/* COST PRICE */}
                                         <div>
-                                            <label className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                                            <label className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                                 Cost price
                                             </label>
                                             <input
-                                                type="number"
+                                                type="number" step="0.01"
                                                 value={i.costPrice}
                                                 onChange={(e) =>
                                                     updateCostPrice(
@@ -488,22 +489,22 @@ export default function Purchases() {
                                                         Number(e.target.value)
                                                     )
                                                 }
-                                                className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-2 rounded-lg font-mono text-[13px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                                className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-2 rounded-lg font-mono text-[13px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                             />
                                         </div>
 
                                         {/* QUANTITY */}
                                         <div>
-                                            <label className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                                            <label className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                                 Quantity
                                             </label>
                                             <input
-                                                type="number"
+                                                type="number" step="0.01"
                                                 value={i.quantity}
                                                 onChange={(e) =>
                                                     updateQty(i.productId, Number(e.target.value))
                                                 }
-                                                className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-2 rounded-lg font-mono text-[13px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                                className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-2 rounded-lg font-mono text-[13px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                             />
                                         </div>
                                     </div>
@@ -513,18 +514,18 @@ export default function Purchases() {
                     )}
 
                     {/* TOTAL */}
-                    <div className="bg-[#12171A] rounded-2xl p-4">
-                        <p className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                    <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4">
+                        <p className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Total
                         </p>
-                        <p className="mt-1 font-mono text-3xl font-semibold tabular-nums text-[#4ADE9A] [text-shadow:0_0_18px_rgba(74,222,154,0.35)]">
-                            Rs {total}
+                        <p className="mt-1 font-mono text-3xl font-semibold tabular-nums text-white [text-shadow:0_0_18px_rgba(255,255,255,0.35)]">
+                            Rs {money(total)}
                         </p>
                     </div>
 
                     <button
                         onClick={submitPurchase}
-                        className="w-full bg-[#0B6E4F] hover:bg-[#0A5F44] text-white p-3.5 rounded-2xl font-semibold tracking-wide cursor-pointer transition shadow-sm"
+                        className="w-full bg-[#2F5BE8] hover:bg-[#2447C7] text-white p-3.5 rounded-2xl font-semibold tracking-wide cursor-pointer transition shadow-sm"
                     >
                         Save purchase
                     </button>
@@ -543,21 +544,21 @@ export default function Purchases() {
                             placeholder="Name"
                             value={newSupplierName}
                             onChange={(e) => setNewSupplierName(e.target.value)}
-                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                         />
 
                         <input
                             placeholder="Phone"
                             value={newSupplierPhone}
                             onChange={(e) => setNewSupplierPhone(e.target.value)}
-                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                         />
 
                         <input
                             placeholder="Email"
                             value={newSupplierEmail}
                             onChange={(e) => setNewSupplierEmail(e.target.value)}
-                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                         />
 
                         <textarea
@@ -565,20 +566,20 @@ export default function Purchases() {
                             value={newSupplierAddress}
                             onChange={(e) => setNewSupplierAddress(e.target.value)}
                             rows={3}
-                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition resize-none"
+                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition resize-none"
                         />
 
                         <div className="flex gap-2 pt-1">
                             <button
                                 onClick={handleAddSupplier}
-                                className="flex-1 bg-[#4338CA] hover:bg-[#372FA6] text-white p-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition"
+                                className="flex-1 bg-[#3A5CEB] hover:bg-[#2B44C4] text-white p-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition"
                             >
                                 Save
                             </button>
 
                             <button
                                 onClick={() => setShowSupplierModal(false)}
-                                className="flex-1 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 p-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition"
+                                className="flex-1 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] p-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition"
                             >
                                 Cancel
                             </button>
@@ -593,7 +594,7 @@ export default function Purchases() {
                 <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] shadow-xl flex flex-col">
                         <div className="p-6 border-b border-black/5">
-                            <h2 className="text-lg font-semibold text-[#14181C]">
+                            <h2 className="text-lg font-semibold text-[#0F1B33]">
                                 {isEditingProduct ? "Edit product" : "Add product"}
                             </h2>
                         </div>
@@ -616,14 +617,14 @@ export default function Purchases() {
                                     resetProductForm();
                                     setShowProductModal(false);
                                 }}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px]"
+                                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px]"
                             >
                                 Cancel
                             </button>
 
                             <button
                                 onClick={handleAddProduct}
-                                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px]"
+                                className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px]"
                             >
                                 Save
                             </button>

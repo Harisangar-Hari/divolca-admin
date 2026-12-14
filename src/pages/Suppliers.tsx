@@ -32,12 +32,12 @@ export default function Suppliers() {
     );
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-3xl mx-auto space-y-4">
 
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-bold">Suppliers</h1>
-                    <span className="text-[11px] font-mono text-black/40">
+                    <span className="text-[11px] font-mono text-[#64719A]">
                         {suppliers.length} {suppliers.length === 1 ? "supplier" : "suppliers"}
                     </span>
                 </div>
@@ -52,13 +52,13 @@ export default function Suppliers() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search supplier..."
-                        className="w-full py-3 pr-3 bg-transparent text-[15px] cursor-text outline-none placeholder:text-black/30"
+                        className="w-full py-3 pr-3 bg-transparent text-[15px] cursor-text outline-none placeholder:text-[#8A97B8]"
                     />
                 </div>
 
                 {/* LIST */}
                 {filtered.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-black/30 text-sm">
+                    <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-[#8A97B8] text-sm">
                         {suppliers.length === 0 ? "No suppliers yet" : "No suppliers match your search"}
                     </div>
                 ) : (
@@ -67,11 +67,11 @@ export default function Suppliers() {
                             <div
                                 key={s.id}
                                 onClick={() => navigate(`/suppliers/${s.id}`)}
-                                className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 cursor-pointer hover:border-[#4338CA]/30 hover:bg-[#F3F6F4] transition flex items-center justify-between"
+                                className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 cursor-pointer hover:border-[#3A5CEB]/30 hover:bg-[#EDF2FF] transition flex items-center justify-between"
                             >
                                 <div>
                                     <p className="font-semibold text-[14px]">{s.name}</p>
-                                    <p className="text-[13px] text-black/40 font-mono mt-0.5">{s.phone}</p>
+                                    <p className="text-[13px] text-[#64719A] font-mono mt-0.5">{s.phone}</p>
                                 </div>
 
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-black/25 shrink-0">

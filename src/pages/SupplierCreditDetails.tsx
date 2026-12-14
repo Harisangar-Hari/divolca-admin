@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 //src/pages/SupplierCreditDetails.tsx
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -78,14 +79,14 @@ export default function SupplierCreditDetails() {
                 <p className="text-gray-500">{supplier?.phone}</p>
 
                 <p className="text-red-600 font-semibold mt-2">
-                    Total Outstanding: Rs {totalBalance}
+                    Total Outstanding: Rs {money(totalBalance)}
                 </p>
             </div>
 
             {/* PAY SECTION */}
             <div className="bg-white p-4 rounded-xl shadow space-y-2">
                 <input
-                    type="number"
+                    type="number" step="0.01"
                     value={amount}
                     onChange={(e) => setAmount(Number(e.target.value))}
                     placeholder="Enter payment amount"
@@ -119,10 +120,10 @@ export default function SupplierCreditDetails() {
                             </div>
 
                             <div className="text-right">
-                                <p>Total: Rs {p.grandTotal}</p>
-                                <p>Paid: Rs {p.paidAmount || 0}</p>
+                                <p>Total: Rs {money(p.grandTotal)}</p>
+                                <p>Paid: Rs {money(p.paidAmount || 0)}</p>
                                 <p className="text-red-600 font-bold">
-                                    Balance: Rs {p.balanceAmount}
+                                    Balance: Rs {money(p.balanceAmount)}
                                 </p>
                             </div>
 

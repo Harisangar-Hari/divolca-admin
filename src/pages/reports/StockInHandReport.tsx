@@ -93,7 +93,7 @@ export default function StockInHandReport() {
     if (loading) {
         return (
             <div className="space-y-4">
-                <div className="grid grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {[...Array(4)].map((_, i) => (
                         <div key={i} className="h-24 rounded-xl bg-black/5 animate-pulse" />
                     ))}
@@ -112,19 +112,19 @@ export default function StockInHandReport() {
             {/* Summary Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Items</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Total Items</p>
                     <p className="text-2xl font-bold mt-1">{totalItems}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Quantity</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Total Quantity</p>
                     <p className="text-2xl font-bold mt-1">{totalQuantity}</p>
                 </div>
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#2F5BE8] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Total Value</p>
                     <p className="text-2xl font-bold mt-1 text-white">LKR {totalValue.toFixed(2)}</p>
                 </div>
                 <div className={`rounded-2xl p-4 shadow-sm ${lowStockItems > 0 ? "bg-red-50 border border-red-200" : "bg-white border border-black/5"}`}>
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Low Stock</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Low Stock</p>
                     <p className={`text-2xl font-bold mt-1 ${lowStockItems > 0 ? "text-red-600" : "text-black"}`}>
                         {lowStockItems}
                     </p>
@@ -139,13 +139,13 @@ export default function StockInHandReport() {
                         value={searchTerm}
                         onChange={(e) => handleSearch(e.target.value)}
                         placeholder="Search by name, barcode, or SKU..."
-                        className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                     />
                 </div>
                 <div className="flex gap-2">
                     <button
                         onClick={handleExportExcel}
-                        className="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
+                        className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -194,7 +194,7 @@ export default function StockInHandReport() {
                                         <td className="px-4 py-3 text-right font-mono">
                                             LKR {typeof item.CostPrice === 'number' ? item.CostPrice.toFixed(2) : Number(item.CostPrice).toFixed(2)}
                                         </td>
-                                        <td className="px-4 py-3 text-right font-mono font-semibold text-[#0B6E4F]">
+                                        <td className="px-4 py-3 text-right font-mono font-semibold text-[#2F5BE8]">
                                             LKR {typeof item.Amount === 'number' ? item.Amount.toFixed(2) : Number(item.Amount).toFixed(2)}
                                         </td>
                                         <td className="px-4 py-3 text-center">

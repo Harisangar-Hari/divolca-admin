@@ -77,19 +77,19 @@ export default function ProfitLossReport() {
             {/* Summary Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Sales</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Total Sales</p>
                     <p className="text-2xl font-bold mt-1">{summary.totalSales}</p>
                 </div>
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#2F5BE8] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Revenue</p>
                     <p className="text-2xl font-bold mt-1 text-white">LKR {summary.totalRevenue.toFixed(2)}</p>
                 </div>
                 <div className="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Cost</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Cost</p>
                     <p className="text-2xl font-bold mt-1 text-red-600">LKR {summary.totalCost.toFixed(2)}</p>
                 </div>
                 <div className={`rounded-2xl p-4 shadow-sm ${summary.totalProfit > 0 ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Profit</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">Profit</p>
                     <p className={`text-2xl font-bold mt-1 ${summary.totalProfit > 0 ? "text-green-600" : "text-red-600"}`}>
                         LKR {summary.totalProfit.toFixed(2)}
                     </p>
@@ -100,15 +100,15 @@ export default function ProfitLossReport() {
             {/* Additional Stats */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 text-center">
-                    <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">Cash Sales</p>
+                    <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">Cash Sales</p>
                     <p className="text-lg font-bold mt-0.5">{summary.totalCashSales}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 text-center">
-                    <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">Credit Sales</p>
+                    <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">Credit Sales</p>
                     <p className="text-lg font-bold mt-0.5">{summary.totalCreditSales}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 text-center">
-                    <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">Avg. Sale Value</p>
+                    <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">Avg. Sale Value</p>
                     <p className="text-lg font-bold mt-0.5">
                         LKR {summary.totalSales > 0 ? (summary.totalRevenue / summary.totalSales).toFixed(2) : "0.00"}
                     </p>
@@ -124,7 +124,7 @@ export default function ProfitLossReport() {
                             type="date"
                             value={filters.startDate}
                             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div>
@@ -133,13 +133,13 @@ export default function ProfitLossReport() {
                             type="date"
                             value={filters.endDate}
                             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
                     <div className="flex items-end gap-2">
                         <button
                             onClick={applyFilters}
-                            className="flex-1 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
+                            className="flex-1 bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
                         >
                             Apply
                         </button>

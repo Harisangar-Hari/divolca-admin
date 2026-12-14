@@ -159,7 +159,7 @@ export default function PurchaseList() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 space-y-3">
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 space-y-3">
                 <div className="h-10 w-64 rounded-xl bg-black/5 animate-pulse" />
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {[...Array(4)].map((_, i) => (
@@ -180,7 +180,7 @@ export default function PurchaseList() {
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-5xl mx-auto space-y-5">
                 {/* HEADER */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -188,7 +188,7 @@ export default function PurchaseList() {
                         <h1 className="text-2xl font-bold">
                             Purchase Invoices
                         </h1>
-                        <p className="text-[13px] text-black/40 mt-0.5">
+                        <p className="text-[13px] text-[#64719A] mt-0.5">
                             {filtered.length} of {purchases.length} invoices
                             {hasActiveFilters && " (filtered)"}
                         </p>
@@ -197,7 +197,7 @@ export default function PurchaseList() {
                     {hasActiveFilters && (
                         <button
                             onClick={resetFilters}
-                            className="text-[13px] font-medium text-[#4338CA] hover:underline cursor-pointer"
+                            className="text-[13px] font-medium text-[#3A5CEB] hover:underline cursor-pointer"
                         >
                             Clear all filters
                         </button>
@@ -207,41 +207,41 @@ export default function PurchaseList() {
                 {/* SUMMARY CARDS */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Invoices
                         </p>
                         <p className="text-2xl font-bold mt-1 font-mono">
                             {filtered.length}
                         </p>
-                        <p className="text-[11px] text-black/40 mt-0.5">
+                        <p className="text-[11px] text-[#64719A] mt-0.5">
                             {totals.items} items total
                         </p>
                     </div>
 
-                    <div className="bg-[#12171A] rounded-2xl p-4 shadow-sm">
-                        <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
+                    <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4 shadow-sm">
+                        <p className="text-[11px] font-semibold tracking-widest text-white/70 uppercase">
                             Total Value
                         </p>
-                        <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-[#4ADE9A]">
-                            Rs {totals.grand.toLocaleString()}
+                        <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-white">
+                            Rs {totals.grand.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
 
                     <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Total Paid
                         </p>
                         <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-emerald-600">
-                            Rs {totals.paid.toLocaleString()}
+                            Rs {totals.paid.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
 
                     <div className="bg-red-50 border border-red-200 rounded-2xl p-4 shadow-sm">
-                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Outstanding
                         </p>
                         <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-red-600">
-                            Rs {totals.balance.toLocaleString()}
+                            Rs {totals.balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
                 </div>
@@ -251,7 +251,7 @@ export default function PurchaseList() {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                         {/* Search */}
                         <div className="md:col-span-2">
-                            <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                            <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                 Search
                             </label>
                             <div className="relative">
@@ -260,7 +260,7 @@ export default function PurchaseList() {
                                     height="15"
                                     viewBox="0 0 24 24"
                                     fill="none"
-                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-black/30"
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8A97B8]"
                                 >
                                     <circle
                                         cx="11"
@@ -283,14 +283,14 @@ export default function PurchaseList() {
                                         setSearch(e.target.value)
                                     }
                                     placeholder="Invoice, purchase #, supplier name/phone…"
-                                    className="w-full border border-black/10 bg-white rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-white rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
                         </div>
 
                         {/* Status */}
                         <div>
-                            <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                            <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                 Status
                             </label>
                             <select
@@ -300,7 +300,7 @@ export default function PurchaseList() {
                                         e.target.value as StatusFilter
                                     )
                                 }
-                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             >
                                 <option value="all">All</option>
                                 <option value="pending">
@@ -313,7 +313,7 @@ export default function PurchaseList() {
 
                         {/* Supplier */}
                         <div>
-                            <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                            <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                 Supplier
                             </label>
                             <select
@@ -321,7 +321,7 @@ export default function PurchaseList() {
                                 onChange={(e) =>
                                     setSupplierFilter(e.target.value)
                                 }
-                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             >
                                 <option value="all">All Suppliers</option>
                                 {suppliers.map((s) => (
@@ -334,7 +334,7 @@ export default function PurchaseList() {
 
                         {/* Date range */}
                         <div className="md:col-span-2">
-                            <label className="text-[11px] font-semibold text-black/50 uppercase tracking-widest block mb-1">
+                            <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                 Date Range
                             </label>
                             <div className="flex items-center gap-2">
@@ -344,16 +344,16 @@ export default function PurchaseList() {
                                     onChange={(e) =>
                                         setStartDate(e.target.value)
                                     }
-                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
-                                <span className="text-black/30 text-sm">→</span>
+                                <span className="text-[#8A97B8] text-sm">→</span>
                                 <input
                                     type="date"
                                     value={endDate}
                                     onChange={(e) =>
                                         setEndDate(e.target.value)
                                     }
-                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
                         </div>
@@ -372,7 +372,7 @@ export default function PurchaseList() {
                                         today.toISOString().split("T")[0]
                                     );
                                 }}
-                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl transition"
+                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl transition"
                             >
                                 Last 7 days
                             </button>
@@ -391,7 +391,7 @@ export default function PurchaseList() {
                                         today.toISOString().split("T")[0]
                                     );
                                 }}
-                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl transition"
+                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl transition"
                             >
                                 This month
                             </button>
@@ -408,7 +408,7 @@ export default function PurchaseList() {
                 {/* LIST */}
                 <div className="space-y-3">
                     {filtered.length === 0 ? (
-                        <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-black/30 text-sm">
+                        <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-[#8A97B8] text-sm">
                             {purchases.length === 0
                                 ? "No purchase invoices yet"
                                 : "No invoices match your filters"}
@@ -425,7 +425,7 @@ export default function PurchaseList() {
                                     onClick={() =>
                                         navigate(`/purchases/${p.id}`)
                                     }
-                                    className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 cursor-pointer hover:border-[#0B6E4F]/40 hover:bg-[#FAFAF8] transition"
+                                    className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 cursor-pointer hover:border-[#2F5BE8]/40 hover:bg-[#F4F7FF] transition"
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                                         {/* Left — invoice + supplier */}
@@ -442,13 +442,13 @@ export default function PurchaseList() {
                                                 </span>
                                             </div>
 
-                                            <p className="text-[13px] text-black/60 mt-1 truncate">
+                                            <p className="text-[13px] text-[#47547A] mt-1 truncate">
                                                 {p.supplier?.name ||
                                                     p.supplierName ||
                                                     "Unknown supplier"}
                                             </p>
 
-                                            <p className="text-[12px] text-black/40 mt-0.5">
+                                            <p className="text-[12px] text-[#64719A] mt-0.5">
                                                 {new Date(
                                                     p.purchaseDate
                                                 ).toLocaleDateString("en-GB", {
@@ -467,31 +467,31 @@ export default function PurchaseList() {
                                         {/* Right — amounts */}
                                         <div className="text-right shrink-0 grid grid-cols-3 gap-4 md:gap-6">
                                             <div>
-                                                <p className="text-[10px] text-black/40 uppercase tracking-wider font-semibold">
+                                                <p className="text-[10px] text-[#64719A] uppercase tracking-wider font-semibold">
                                                     Total
                                                 </p>
                                                 <p className="font-mono font-semibold text-[14px] text-black">
                                                     Rs{" "}
                                                     {Number(
                                                         p.grandTotal || 0
-                                                    ).toLocaleString()}
+                                                    ).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p className="text-[10px] text-black/40 uppercase tracking-wider font-semibold">
+                                                <p className="text-[10px] text-[#64719A] uppercase tracking-wider font-semibold">
                                                     Paid
                                                 </p>
                                                 <p className="font-mono font-semibold text-[14px] text-emerald-600">
                                                     Rs{" "}
                                                     {Number(
                                                         p.paidAmount || 0
-                                                    ).toLocaleString()}
+                                                    ).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p className="text-[10px] text-black/40 uppercase tracking-wider font-semibold">
+                                                <p className="text-[10px] text-[#64719A] uppercase tracking-wider font-semibold">
                                                     Balance
                                                 </p>
                                                 <p
@@ -500,13 +500,13 @@ export default function PurchaseList() {
                                                         0
                                                     ) > 0
                                                             ? "text-red-600"
-                                                            : "text-black/30"
+                                                            : "text-[#8A97B8]"
                                                         }`}
                                                 >
                                                     Rs{" "}
                                                     {Number(
                                                         p.balanceAmount || 0
-                                                    ).toLocaleString()}
+                                                    ).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </p>
                                             </div>
                                         </div>

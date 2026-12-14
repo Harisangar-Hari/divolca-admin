@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 //src/pages/PurchaseInvoices.tsx
 import { useEffect, useState } from "react";
 import { api } from "../api/axios";
@@ -24,15 +25,15 @@ export default function PurchaseInvoices() {
     };
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-5xl mx-auto space-y-5">
 
                 {/* HEADER */}
                 <div>
-                    <h1 className="text-2xl font-bold text-[#14181C]">
+                    <h1 className="text-2xl font-bold text-[#0F1B33]">
                         Purchase invoices
                     </h1>
-                    <p className="text-[13px] text-black/40 mt-0.5">
+                    <p className="text-[13px] text-[#64719A] mt-0.5">
                         {data.length} {data.length === 1 ? "invoice" : "invoices"} recorded
                     </p>
                 </div>
@@ -41,7 +42,7 @@ export default function PurchaseInvoices() {
                 <div className="md:hidden space-y-3">
 
                     {data.length === 0 && (
-                        <div className="bg-white rounded-2xl border border-black/5 py-12 text-center text-black/30 text-sm">
+                        <div className="bg-white rounded-2xl border border-black/5 py-12 text-center text-[#8A97B8] text-sm">
                             No purchase invoices yet
                         </div>
                     )}
@@ -52,25 +53,25 @@ export default function PurchaseInvoices() {
                             className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 space-y-2.5"
                         >
                             <div className="flex items-start justify-between gap-2">
-                                <div className="font-semibold text-[#14181C] text-[15px] font-mono">
+                                <div className="font-semibold text-[#0F1B33] text-[15px] font-mono">
                                     {p.invoiceNumber}
                                 </div>
-                                <span className="text-[11px] text-black/40 shrink-0">
+                                <span className="text-[11px] text-[#64719A] shrink-0">
                                     {new Date(p.purchaseDate).toLocaleDateString()}
                                 </span>
                             </div>
 
-                            <div className="text-[13px] text-black/60">
+                            <div className="text-[13px] text-[#47547A]">
                                 {p.supplierName}
                             </div>
 
                             <div className="flex justify-between text-sm pt-1">
-                                <span className="text-black/40 text-[12px] uppercase tracking-wide font-semibold">Total</span>
-                                <span className="font-mono font-semibold text-[#0B6E4F]">Rs {p.grandTotal}</span>
+                                <span className="text-[#64719A] text-[12px] uppercase tracking-wide font-semibold">Total</span>
+                                <span className="font-mono font-semibold text-[#2F5BE8]">Rs {money(p.grandTotal)}</span>
                             </div>
 
                             <div className="flex justify-between text-sm">
-                                <span className="text-black/40 text-[12px] uppercase tracking-wide font-semibold">Items</span>
+                                <span className="text-[#64719A] text-[12px] uppercase tracking-wide font-semibold">Items</span>
                                 <span className="font-mono font-semibold">{p.itemsCount}</span>
                             </div>
                         </div>
@@ -83,7 +84,7 @@ export default function PurchaseInvoices() {
 
                     <table className="w-full text-[13px]">
 
-                        <thead className="text-left text-black/40">
+                        <thead className="text-left text-[#64719A]">
                             <tr className="border-b border-black/5">
                                 <th className="p-4 font-semibold text-[11px] uppercase tracking-widest">Invoice</th>
                                 <th className="font-semibold text-[11px] uppercase tracking-widest">Supplier</th>
@@ -96,7 +97,7 @@ export default function PurchaseInvoices() {
                         <tbody>
                             {data.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="p-10 text-center text-black/30">
+                                    <td colSpan={5} className="p-10 text-center text-[#8A97B8]">
                                         No purchase invoices yet
                                     </td>
                                 </tr>
@@ -105,21 +106,21 @@ export default function PurchaseInvoices() {
                             {data.map(p => (
                                 <tr
                                     key={p.id}
-                                    className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                    className="border-b border-black/5 last:border-0 hover:bg-[#F4F7FF] transition"
                                 >
-                                    <td className="p-4 font-mono font-medium text-[#14181C]">
+                                    <td className="p-4 font-mono font-medium text-[#0F1B33]">
                                         {p.invoiceNumber}
                                     </td>
 
-                                    <td className="text-black/60">{p.supplierName}</td>
+                                    <td className="text-[#47547A]">{p.supplierName}</td>
 
-                                    <td className="font-mono font-semibold text-[#0B6E4F]">
-                                        Rs {p.grandTotal}
+                                    <td className="font-mono font-semibold text-[#2F5BE8]">
+                                        Rs {money(p.grandTotal)}
                                     </td>
 
                                     <td className="font-mono">{p.itemsCount}</td>
 
-                                    <td className="text-right pr-4 text-black/50">
+                                    <td className="text-right pr-4 text-[#55628A]">
                                         {new Date(p.purchaseDate).toLocaleDateString()}
                                     </td>
                                 </tr>

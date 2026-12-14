@@ -1,3 +1,4 @@
+import { money } from "../../utils/money";
 //src/pages/purchases/PurchaseDetails.tsx
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -69,7 +70,7 @@ export default function PurchaseDetails() {
 
     const getStatusColor = () => {
         if (isCancelled()) return "bg-gray-100 text-gray-600";
-        if (isCompleted()) return "bg-emerald-50 text-[#0B6E4F]";
+        if (isCompleted()) return "bg-emerald-50 text-[#2F5BE8]";
         if (isPartial()) return "bg-amber-50 text-amber-700";
         return "bg-yellow-50 text-yellow-700";
     };
@@ -98,7 +99,7 @@ export default function PurchaseDetails() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans">
                 <div className="max-w-3xl mx-auto space-y-3">
                     <div className="h-24 rounded-2xl bg-black/5 animate-pulse" />
                     <div className="h-14 rounded-2xl bg-black/5 animate-pulse" />
@@ -111,12 +112,12 @@ export default function PurchaseDetails() {
 
     if (!data) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans">
                 <div className="max-w-3xl mx-auto text-center py-12">
-                    <p className="text-black/40 text-sm">Purchase not found</p>
+                    <p className="text-[#64719A] text-sm">Purchase not found</p>
                     <button
                         onClick={() => navigate(-1)}
-                        className="mt-3 text-[#4338CA] text-sm font-medium hover:underline cursor-pointer"
+                        className="mt-3 text-[#3A5CEB] text-sm font-medium hover:underline cursor-pointer"
                     >
                         Go back
                     </button>
@@ -126,16 +127,16 @@ export default function PurchaseDetails() {
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-3xl mx-auto space-y-5">
 
                 {/* HEADER */}
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-5 relative overflow-hidden">
-                    <div className="absolute left-0 top-0 h-full w-1 bg-[#4338CA]" />
+                    <div className="absolute left-0 top-0 h-full w-1 bg-[#3A5CEB]" />
 
                     <div className="flex justify-between items-start">
                         <div>
-                            <p className="text-[11px] font-semibold tracking-widest text-[#4338CA] uppercase">
+                            <p className="text-[11px] font-semibold tracking-widest text-[#3A5CEB] uppercase">
                                 Purchase invoice
                             </p>
                             <h2 className="text-xl font-bold font-mono mt-1">
@@ -156,7 +157,7 @@ export default function PurchaseDetails() {
 
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
                         <div>
-                            <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                            <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                 Supplier
                             </p>
                             <p className="mt-0.5 font-medium">
@@ -165,7 +166,7 @@ export default function PurchaseDetails() {
                         </div>
 
                         <div>
-                            <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                            <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                 Phone
                             </p>
                             <p className="mt-0.5 font-mono">
@@ -174,7 +175,7 @@ export default function PurchaseDetails() {
                         </div>
 
                         <div>
-                            <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                            <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                 Date
                             </p>
                             <p className="mt-0.5">
@@ -209,7 +210,7 @@ export default function PurchaseDetails() {
 
                         <button
                             onClick={() => navigate(-1)}
-                            className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-white border border-black/10 text-black/60 hover:bg-[#F3F6F4] cursor-pointer transition shadow-sm"
+                            className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-white border border-black/10 text-[#47547A] hover:bg-[#EDF2FF] cursor-pointer transition shadow-sm"
                         >
                             Back
                         </button>
@@ -218,12 +219,12 @@ export default function PurchaseDetails() {
 
                 {/* ITEMS */}
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-5">
-                    <h3 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase mb-2">
+                    <h3 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase mb-2">
                         Items
                     </h3>
 
                     {!data.items?.length ? (
-                        <div className="py-10 text-center text-black/30 text-sm">
+                        <div className="py-10 text-center text-[#8A97B8] text-sm">
                             No items on this invoice
                         </div>
                     ) : (
@@ -238,13 +239,13 @@ export default function PurchaseDetails() {
                                             {i.productName}
                                         </p>
 
-                                        <p className="text-[12px] text-black/40 font-mono mt-0.5">
-                                            {i.quantity} × Rs {i.costPrice}
+                                        <p className="text-[12px] text-[#64719A] font-mono mt-0.5">
+                                            {i.quantity} × Rs {money(i.costPrice)}
                                         </p>
                                     </div>
 
                                     <div className="font-mono font-semibold text-[15px]">
-                                        Rs {i.lineTotal}
+                                        Rs {money(i.lineTotal)}
                                     </div>
                                 </div>
                             ))}
@@ -253,36 +254,36 @@ export default function PurchaseDetails() {
                 </div>
 
                 {/* TOTAL */}
-                <div className="bg-[#12171A] rounded-2xl p-5 shadow-sm space-y-2">
+                <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-5 shadow-sm space-y-2">
                     <div className="flex items-center justify-between">
-                        <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                        <span className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Paid
                         </span>
                         <span className="font-mono text-[15px] tabular-nums text-white/70">
-                            Rs {data.paidAmount}
+                            Rs {money(data.paidAmount)}
                         </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                        <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                        <span className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Balance
                         </span>
                         <span
                             className={`font-mono text-[15px] tabular-nums ${data.balanceAmount > 0 ? "text-[#F87171]" : "text-white/70"
                                 }`}
                         >
-                            Rs {data.balanceAmount}
+                            Rs {money(data.balanceAmount)}
                         </span>
                     </div>
 
                     <div className="h-px bg-white/10" />
 
                     <div className="flex items-center justify-between">
-                        <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                        <span className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Grand total
                         </span>
-                        <span className="font-mono text-2xl font-semibold tabular-nums text-[#4ADE9A] [text-shadow:0_0_18px_rgba(74,222,154,0.35)]">
-                            Rs {data.grandTotal}
+                        <span className="font-mono text-2xl font-semibold tabular-nums text-white [text-shadow:0_0_18px_rgba(255,255,255,0.35)]">
+                            Rs {money(data.grandTotal)}
                         </span>
                     </div>
                 </div>

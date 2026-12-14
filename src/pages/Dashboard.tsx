@@ -63,7 +63,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+      <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans">
         <div className="max-w-6xl mx-auto space-y-4">
           <div className="h-8 w-56 rounded-lg bg-black/5 animate-pulse" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -79,14 +79,14 @@ export default function Dashboard() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans flex items-center justify-center">
-        <p className="text-black/40 text-sm">Failed to load dashboard</p>
+      <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans flex items-center justify-center">
+        <p className="text-[#64719A] text-sm">Failed to load dashboard</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+    <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
       <div className="max-w-6xl mx-auto space-y-5">
 
         {/* HEADER */}
@@ -111,7 +111,7 @@ export default function Dashboard() {
 
         {/* CHART */}
         <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-black/5">
-          <h2 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase mb-4">
+          <h2 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase mb-4">
             Sales trend (weekly)
           </h2>
 
@@ -131,9 +131,9 @@ export default function Dashboard() {
               <Line
                 type="monotone"
                 dataKey="sales"
-                stroke="#0B6E4F"
+                stroke="#2F5BE8"
                 strokeWidth={2.5}
-                dot={{ r: 3, fill: "#0B6E4F" }}
+                dot={{ r: 3, fill: "#2F5BE8" }}
                 activeDot={{ r: 5 }}
               />
             </LineChart>
@@ -142,12 +142,12 @@ export default function Dashboard() {
 
         {/* TOP PRODUCTS */}
         <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-black/5">
-          <h2 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase mb-2">
+          <h2 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase mb-2">
             Top selling products
           </h2>
 
           {topProducts.length === 0 ? (
-            <div className="py-8 text-center text-black/30 text-sm">
+            <div className="py-8 text-center text-[#8A97B8] text-sm">
               No sales data yet
             </div>
           ) : (
@@ -155,12 +155,12 @@ export default function Dashboard() {
               {topProducts.map((p, i) => (
                 <div key={i} className="flex items-center justify-between py-2.5">
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#F3F6F4] text-[11px] font-mono font-semibold text-black/50 shrink-0">
+                    <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#EDF2FF] text-[11px] font-mono font-semibold text-[#55628A] shrink-0">
                       {i + 1}
                     </span>
                     <span className="text-[14px]">{p.name}</span>
                   </div>
-                  <span className="font-mono font-semibold text-[13px] text-[#0B6E4F]">
+                  <span className="font-mono font-semibold text-[13px] text-[#2F5BE8]">
                     {p.quantity} sold
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export default function Dashboard() {
           </h2>
 
           {lowStock.length === 0 ? (
-            <div className="py-8 text-center text-black/30 text-sm">
+            <div className="py-8 text-center text-[#8A97B8] text-sm">
               Nothing running low right now
             </div>
           ) : (
@@ -201,10 +201,10 @@ export default function Dashboard() {
 
 /* ================= CARD ================= */
 const TONES: Record<string, { bg: string; text: string }> = {
-  neutral: { bg: "bg-black/5", text: "text-black/60" },
-  green: { bg: "bg-[#0B6E4F]/10", text: "text-[#0B6E4F]" },
+  neutral: { bg: "bg-black/5", text: "text-[#47547A]" },
+  green: { bg: "bg-[#2F5BE8]/10", text: "text-[#2F5BE8]" },
   red: { bg: "bg-red-50", text: "text-red-600" },
-  indigo: { bg: "bg-[#4338CA]/10", text: "text-[#4338CA]" },
+  indigo: { bg: "bg-[#3A5CEB]/10", text: "text-[#3A5CEB]" },
 };
 
 function Card({
@@ -226,7 +226,7 @@ function Card({
         {icon}
       </div>
 
-      <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase mt-3">
+      <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase mt-3">
         {title}
       </p>
 

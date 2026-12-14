@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 // src/pages/SupplierDetails.tsx
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -212,7 +213,7 @@ export default function SupplierDetails() {
     // ============================
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans">
                 <div className="max-w-3xl mx-auto space-y-3">
                     <div className="h-28 rounded-2xl bg-black/5 animate-pulse" />
                     <div className="h-10 rounded-xl bg-black/5 animate-pulse w-64" />
@@ -224,8 +225,8 @@ export default function SupplierDetails() {
 
     if (!data) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans flex items-center justify-center">
-                <p className="text-black/40 text-sm">Supplier not found</p>
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans flex items-center justify-center">
+                <p className="text-[#64719A] text-sm">Supplier not found</p>
             </div>
         );
     }
@@ -234,27 +235,27 @@ export default function SupplierDetails() {
     // RENDER
     // ============================
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-3xl mx-auto space-y-5">
                 {/* HEADER */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-black/5">
                     <div>
                         <h2 className="text-xl font-bold">{data.name}</h2>
-                        <p className="text-black/40 font-mono text-[13px] mt-0.5">
+                        <p className="text-[#64719A] font-mono text-[13px] mt-0.5">
                             {data.phone}
                         </p>
 
                         <div className="mt-3 inline-flex flex-col">
-                            <span className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                            <span className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                 Outstanding
                             </span>
                             <span
                                 className={`font-mono font-bold text-2xl tabular-nums ${totalOutstanding > 0
                                     ? "text-red-600"
-                                    : "text-[#0B6E4F]"
+                                    : "text-[#2F5BE8]"
                                     }`}
                             >
-                                Rs {totalOutstanding.toLocaleString()}
+                                Rs {totalOutstanding.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </span>
                         </div>
                     </div>
@@ -263,7 +264,7 @@ export default function SupplierDetails() {
                         onClick={() =>
                             navigate(`/suppliers/${data.id}/ledger`)
                         }
-                        className="bg-[#14181C] hover:bg-black text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shrink-0"
+                        className="bg-[#0F1B33] hover:bg-black text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shrink-0"
                     >
                         View ledger
                     </button>
@@ -274,11 +275,11 @@ export default function SupplierDetails() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {data.advanceBalance > 0 && (
                             <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
-                                <p className="text-[10px] tracking-widest uppercase text-black/50 font-semibold">
+                                <p className="text-[10px] tracking-widest uppercase text-[#55628A] font-semibold">
                                     Available Advance
                                 </p>
                                 <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
-                                    Rs {data.advanceBalance.toLocaleString()}
+                                    Rs {data.advanceBalance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                                 <p className="text-[11px] text-emerald-600 mt-0.5">
                                     Supplier owes you this amount
@@ -288,11 +289,11 @@ export default function SupplierDetails() {
 
                         {data.pendingAdvance > 0 && (
                             <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
-                                <p className="text-[10px] tracking-widest uppercase text-black/50 font-semibold">
+                                <p className="text-[10px] tracking-widest uppercase text-[#55628A] font-semibold">
                                     Pending Advance
                                 </p>
                                 <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-amber-700">
-                                    Rs {data.pendingAdvance.toLocaleString()}
+                                    Rs {data.pendingAdvance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                                 <p className="text-[11px] text-amber-600 mt-0.5">
                                     Awaiting cheque clearance
@@ -307,8 +308,8 @@ export default function SupplierDetails() {
                     <button
                         onClick={() => setTab("overview")}
                         className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "overview"
-                            ? "bg-[#14181C] text-white"
-                            : "text-black/50 hover:text-black/70"
+                            ? "bg-[#2F5BE8] text-white"
+                            : "text-[#55628A] hover:text-[#33405F]"
                             }`}
                     >
                         Overview
@@ -317,8 +318,8 @@ export default function SupplierDetails() {
                     <button
                         onClick={() => setTab("invoices")}
                         className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "invoices"
-                            ? "bg-[#14181C] text-white"
-                            : "text-black/50 hover:text-black/70"
+                            ? "bg-[#2F5BE8] text-white"
+                            : "text-[#55628A] hover:text-[#33405F]"
                             }`}
                     >
                         Invoices
@@ -327,8 +328,8 @@ export default function SupplierDetails() {
                     <button
                         onClick={() => setTab("payments")}
                         className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "payments"
-                            ? "bg-[#0B6E4F] text-white"
-                            : "text-black/50 hover:text-black/70"
+                            ? "bg-[#2F5BE8] text-white"
+                            : "text-[#55628A] hover:text-[#33405F]"
                             }`}
                     >
                         Pay
@@ -340,7 +341,7 @@ export default function SupplierDetails() {
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-black/5 space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                                <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                                     Total purchases
                                 </p>
                                 <p className="font-mono text-2xl font-semibold mt-1">
@@ -349,7 +350,7 @@ export default function SupplierDetails() {
                             </div>
 
                             <div>
-                                <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                                <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                                     Pending
                                 </p>
                                 <p className="font-mono text-2xl font-semibold mt-1 text-red-600">
@@ -363,21 +364,21 @@ export default function SupplierDetails() {
                             <div className="pt-4 border-t border-black/5 grid grid-cols-2 gap-4">
                                 {data.advanceBalance > 0 && (
                                     <div>
-                                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                                             Available Advance
                                         </p>
                                         <p className="font-mono text-xl font-semibold mt-1 text-emerald-700">
-                                            Rs {data.advanceBalance.toLocaleString()}
+                                            Rs {data.advanceBalance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </p>
                                     </div>
                                 )}
                                 {data.pendingAdvance > 0 && (
                                     <div>
-                                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                                             Pending Advance
                                         </p>
                                         <p className="font-mono text-xl font-semibold mt-1 text-amber-700">
-                                            Rs {data.pendingAdvance.toLocaleString()}
+                                            Rs {data.pendingAdvance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </p>
                                     </div>
                                 )}
@@ -390,7 +391,7 @@ export default function SupplierDetails() {
                 {tab === "invoices" && (
                     <div className="space-y-2.5">
                         {data.purchases.length === 0 ? (
-                            <div className="bg-white rounded-2xl border border-black/5 py-12 text-center text-black/30 text-sm">
+                            <div className="bg-white rounded-2xl border border-black/5 py-12 text-center text-[#8A97B8] text-sm">
                                 No invoices for this supplier
                             </div>
                         ) : (
@@ -403,7 +404,7 @@ export default function SupplierDetails() {
                                         <p className="font-medium text-[14px] font-mono">
                                             {p.invoiceNumber}
                                         </p>
-                                        <p className="text-[12px] text-black/40 mt-0.5">
+                                        <p className="text-[12px] text-[#64719A] mt-0.5">
                                             {new Date(
                                                 p.purchaseDate
                                             ).toLocaleDateString()}
@@ -411,20 +412,20 @@ export default function SupplierDetails() {
                                     </div>
 
                                     <div className="text-right shrink-0">
-                                        <p className="text-[12px] text-black/40">
+                                        <p className="text-[12px] text-[#64719A]">
                                             Total{" "}
-                                            <span className="font-mono text-black/70">
-                                                Rs {p.grandTotal}
+                                            <span className="font-mono text-[#33405F]">
+                                                Rs {money(p.grandTotal)}
                                             </span>
                                         </p>
-                                        <p className="text-[12px] text-black/40">
+                                        <p className="text-[12px] text-[#64719A]">
                                             Paid{" "}
-                                            <span className="font-mono text-black/70">
-                                                Rs {p.paidAmount}
+                                            <span className="font-mono text-[#33405F]">
+                                                Rs {money(p.paidAmount)}
                                             </span>
                                         </p>
                                         <p className="font-mono font-bold text-[14px] text-red-600 mt-0.5">
-                                            Rs {p.balanceAmount}
+                                            Rs {money(p.balanceAmount)}
                                         </p>
                                     </div>
                                 </div>
@@ -436,7 +437,7 @@ export default function SupplierDetails() {
                 {/* PAY */}
                 {tab === "payments" && (
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-black/5 space-y-4">
-                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Pay supplier
                         </p>
 
@@ -446,7 +447,7 @@ export default function SupplierDetails() {
                                 type="button"
                                 onClick={() => setPayMode("auto")}
                                 className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${payMode === "auto"
-                                    ? "bg-[#4338CA] text-white"
+                                    ? "bg-[#3A5CEB] text-white"
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -457,7 +458,7 @@ export default function SupplierDetails() {
                                 type="button"
                                 onClick={() => setPayMode("select")}
                                 className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${payMode === "select"
-                                    ? "bg-[#4338CA] text-white"
+                                    ? "bg-[#3A5CEB] text-white"
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -469,7 +470,7 @@ export default function SupplierDetails() {
                         {payMode === "select" && (
                             <div>
                                 <div className="flex justify-between items-center mb-1.5">
-                                    <label className="text-[13px] text-black/60 font-medium">
+                                    <label className="text-[13px] text-[#47547A] font-medium">
                                         Select Invoices
                                     </label>
                                     <button
@@ -486,7 +487,7 @@ export default function SupplierDetails() {
                                                     )
                                             );
                                         }}
-                                        className="text-xs text-[#4338CA] font-medium hover:underline"
+                                        className="text-xs text-[#3A5CEB] font-medium hover:underline"
                                     >
                                         {selectedPurchaseIds.length ===
                                             unpaidPurchases.length
@@ -495,9 +496,9 @@ export default function SupplierDetails() {
                                     </button>
                                 </div>
 
-                                <div className="border border-black/10 rounded-xl max-h-56 overflow-y-auto bg-[#FAFAF8]">
+                                <div className="border border-black/10 rounded-xl max-h-56 overflow-y-auto bg-[#F4F7FF]">
                                     {unpaidPurchases.length === 0 ? (
-                                        <p className="p-4 text-center text-sm text-black/40">
+                                        <p className="p-4 text-center text-sm text-[#64719A]">
                                             No unpaid invoices
                                         </p>
                                     ) : (
@@ -545,13 +546,13 @@ export default function SupplierDetails() {
                                                                 );
                                                             }
                                                         }}
-                                                        className="w-4 h-4 accent-[#4338CA]"
+                                                        className="w-4 h-4 accent-[#3A5CEB]"
                                                     />
                                                     <div className="flex-1 min-w-0">
                                                         <p className="font-mono text-[13px] font-medium truncate">
                                                             {p.invoiceNumber}
                                                         </p>
-                                                        <p className="text-[11px] text-black/40">
+                                                        <p className="text-[11px] text-[#64719A]">
                                                             {new Date(
                                                                 p.purchaseDate
                                                             ).toLocaleDateString(
@@ -566,7 +567,7 @@ export default function SupplierDetails() {
                                                     </div>
                                                     <span className="font-mono font-semibold text-red-600 text-[13px] shrink-0">
                                                         Rs{" "}
-                                                        {p.balanceAmount.toLocaleString()}
+                                                        {p.balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                     </span>
                                                 </label>
                                             );
@@ -578,7 +579,7 @@ export default function SupplierDetails() {
 
                         {/* Amount */}
                         <div>
-                            <label className="text-[13px] text-black/60 font-medium block mb-1">
+                            <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                 {paymentMethod === "Cash"
                                     ? "Cash Amount *"
                                     : "Cheque Amount *"}
@@ -594,7 +595,7 @@ export default function SupplierDetails() {
                                     )
                                 }
                                 placeholder="Enter amount"
-                                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                             />
                             <button
                                 type="button"
@@ -605,7 +606,7 @@ export default function SupplierDetails() {
                                             : totalUnpaid
                                     )
                                 }
-                                className="mt-1 text-xs text-[#4338CA] font-medium hover:underline"
+                                className="mt-1 text-xs text-[#3A5CEB] font-medium hover:underline"
                             >
                                 Set to{" "}
                                 {payMode === "select"
@@ -615,7 +616,7 @@ export default function SupplierDetails() {
                                 {(payMode === "select"
                                     ? selectedTotal
                                     : totalUnpaid
-                                ).toLocaleString()}
+                                ).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 )
                             </button>
                         </div>
@@ -639,7 +640,7 @@ export default function SupplierDetails() {
                                             </span>
                                             <span className="font-mono">
                                                 Rs{" "}
-                                                {r.amount.toLocaleString()}
+                                                {r.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                         </div>
                                     ))}
@@ -648,7 +649,7 @@ export default function SupplierDetails() {
                                             <span>→ Advance (pending)</span>
                                             <span className="font-mono">
                                                 Rs{" "}
-                                                {allocationPreview.advance.toLocaleString()}
+                                                {allocationPreview.advance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                         </div>
                                     )}
@@ -657,7 +658,7 @@ export default function SupplierDetails() {
 
                         {/* Payment method */}
                         <div>
-                            <label className="text-[13px] text-black/60 font-medium block mb-1">
+                            <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                 Payment Method
                             </label>
                             <select
@@ -667,7 +668,7 @@ export default function SupplierDetails() {
                                         e.target.value as "Cash" | "Cheque"
                                     )
                                 }
-                                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-pointer text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl cursor-pointer text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             >
                                 <option value="Cash">Cash</option>
                                 <option value="Cheque">Cheque</option>
@@ -679,7 +680,7 @@ export default function SupplierDetails() {
                             <>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                        <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                             Cheque Number *
                                         </label>
                                         <input
@@ -691,11 +692,11 @@ export default function SupplierDetails() {
                                                 )
                                             }
                                             placeholder="e.g. 123456"
-                                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl font-mono text-sm outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                        <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                             Cheque Date *
                                         </label>
                                         <input
@@ -704,7 +705,7 @@ export default function SupplierDetails() {
                                             onChange={(e) =>
                                                 setChequeDate(e.target.value)
                                             }
-                                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                                         />
                                     </div>
                                 </div>
@@ -720,7 +721,7 @@ export default function SupplierDetails() {
 
                         {/* Notes */}
                         <div>
-                            <label className="text-[13px] text-black/60 font-medium block mb-1">
+                            <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                 Notes (optional)
                             </label>
                             <input
@@ -728,7 +729,7 @@ export default function SupplierDetails() {
                                 value={payNotes}
                                 onChange={(e) => setPayNotes(e.target.value)}
                                 placeholder="Any remarks…"
-                                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                             />
                         </div>
 
@@ -745,13 +746,13 @@ export default function SupplierDetails() {
                                 (paymentMethod === "Cheque" &&
                                     (!chequeNumber.trim() || !chequeDate))
                             }
-                            className="w-full bg-[#0B6E4F] hover:bg-[#0A5F44] text-white p-3.5 rounded-2xl font-semibold tracking-wide cursor-pointer transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full bg-[#2F5BE8] hover:bg-[#2447C7] text-white p-3.5 rounded-2xl font-semibold tracking-wide cursor-pointer transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {submitting
                                 ? "Processing…"
                                 : paymentMethod === "Cash"
-                                    ? `Pay Rs ${payAmountInput.toLocaleString()} (Cash)`
-                                    : `Record Cheque — Rs ${payAmountInput.toLocaleString()}`}
+                                    ? `Pay Rs ${payAmountInput.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (Cash)`
+                                    : `Record Cheque — Rs ${payAmountInput.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                         </button>
                     </div>
                 )}

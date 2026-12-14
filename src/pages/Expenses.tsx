@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 //src/pages/Expenses.tsx
 import { useEffect, useState } from "react";
 import { createExpense, getExpenses } from "../api/expenseApi";
@@ -49,7 +50,7 @@ export default function Expenses() {
     const total = expenses.reduce((sum, e) => sum + e.amount, 0);
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
 
                 {/* LEFT: FORM */}
@@ -61,44 +62,44 @@ export default function Expenses() {
                     </h2>
 
                     <div>
-                        <label className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <label className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Title
                         </label>
                         <input
                             placeholder="e.g. Fuel for delivery van"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
+                            className="w-full mt-1.5 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
                         />
                     </div>
 
                     <div>
-                        <label className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <label className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Amount
                         </label>
                         <input
                             placeholder="0"
-                            type="number"
+                            type="number" step="0.01"
                             value={amount}
                             onChange={(e) => setAmount(Number(e.target.value))}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text font-mono text-[15px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
+                            className="w-full mt-1.5 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl cursor-text font-mono text-[15px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
                         />
                     </div>
 
                     <div>
-                        <label className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <label className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Category
                         </label>
                         <input
                             placeholder="Fuel, Salary, Rent…"
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
+                            className="w-full mt-1.5 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
                         />
                     </div>
 
                     <div>
-                        <label className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <label className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Notes
                         </label>
                         <textarea
@@ -106,7 +107,7 @@ export default function Expenses() {
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
                             rows={3}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition resize-none"
+                            className="w-full mt-1.5 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition resize-none"
                         />
                     </div>
 
@@ -123,16 +124,16 @@ export default function Expenses() {
                 <div className="lg:col-span-2 bg-white p-4 rounded-2xl shadow-sm border border-black/5">
 
                     <div className="flex items-center justify-between mb-2">
-                        <h2 className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <h2 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Expense list
                         </h2>
-                        <span className="text-[11px] font-mono text-black/40">
+                        <span className="text-[11px] font-mono text-[#64719A]">
                             {expenses.length} {expenses.length === 1 ? "entry" : "entries"}
                         </span>
                     </div>
 
                     {expenses.length === 0 ? (
-                        <div className="py-12 text-center text-black/30 text-sm">
+                        <div className="py-12 text-center text-[#8A97B8] text-sm">
                             No expenses recorded yet
                         </div>
                     ) : (
@@ -144,14 +145,14 @@ export default function Expenses() {
                                 >
                                     <div>
                                         <p className="font-medium text-[14px]">{e.title}</p>
-                                        <p className="text-[12px] text-black/40 mt-0.5">
+                                        <p className="text-[12px] text-[#64719A] mt-0.5">
                                             {e.category}
                                         </p>
                                     </div>
 
                                     <div className="text-right">
                                         <p className="font-mono font-bold text-[15px] text-red-600">
-                                            − Rs {e.amount}
+                                            − Rs {money(e.amount)}
                                         </p>
                                     </div>
                                 </div>
@@ -160,12 +161,12 @@ export default function Expenses() {
                     )}
 
                     {/* TOTAL */}
-                    <div className="mt-4 bg-[#12171A] rounded-2xl p-4 flex items-center justify-between">
-                        <p className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
+                    <div className="mt-4 bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4 flex items-center justify-between">
+                        <p className="text-[11px] tracking-widest uppercase text-white/70 font-semibold">
                             Total expenses
                         </p>
                         <p className="font-mono text-2xl font-semibold tabular-nums text-[#F87171] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]">
-                            Rs {total}
+                            Rs {money(total)}
                         </p>
                     </div>
 

@@ -37,8 +37,8 @@ export default function Sidebar({ close }: { close?: () => void }) {
     `group relative flex items-center gap-3 px-4 py-3 rounded-xl
          transition-all duration-300 ease-out transform
          ${isActive
-      ? "bg-[#0B6E4F] text-white shadow-sm"
-      : "text-white/40 hover:text-white/90 hover:bg-white/5 hover:translate-x-1"
+      ? "bg-white text-[#2447C7] shadow-lg shadow-[#0B1B4D]/25"
+      : "text-white/75 hover:text-white hover:bg-white/15 hover:translate-x-1"
     }`;
 
   const handleLogout = async () => {
@@ -156,12 +156,12 @@ export default function Sidebar({ close }: { close?: () => void }) {
   const visibleItems = navItems.filter((item) => can(item.permission));
 
   return (
-    <div className="flex flex-col h-full justify-between bg-[#12171A] text-white overflow-scroll scrollbar-none">
+    <div className="flex flex-col h-full justify-between bg-gradient-to-b from-[#3A63F5] via-[#2F5BE8] to-[#1B39A8] text-white overflow-scroll scrollbar-none">
       {/* TOP SECTION */}
       <div>
         {/* BRAND */}
         <div className="m-3 mb-6">
-          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.03] px-4 py-4 border border-white/5 transition-all duration-300 hover:border-white/10">
+          <div className="flex items-center gap-3 rounded-2xl bg-white/10 backdrop-blur px-4 py-4 border border-white/15 transition-all duration-300 hover:border-white/30">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white transition-transform duration-300 group-hover:scale-105">
               <img
                 src={logo}
@@ -174,7 +174,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
               <h2 className="text-sm font-semibold tracking-wide text-white">
                 KARRALI
               </h2>
-              <p className="text-[11px] font-mono text-white/40">
+              <p className="text-[11px] font-mono text-white/70">
                 KARRALI-DIVOLCA
               </p>
             </div>
@@ -204,8 +204,8 @@ export default function Sidebar({ close }: { close?: () => void }) {
         {/* BOTTOM: USER CARD + LOGOUT */}
         <div className="px-2 pb-4 space-y-2 mt-5">
           {user && (
-            <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-white/[0.03] border border-white/5">
-              <div className="w-9 h-9 rounded-full bg-[#0B6E4F] flex items-center justify-center text-white font-semibold text-sm shrink-0">
+            <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-white/10 border border-white/15">
+              <div className="w-9 h-9 rounded-full bg-white/20 ring-1 ring-white/30 flex items-center justify-center text-white font-semibold text-sm shrink-0">
                 {(user.fullName || user.username || "?")
                   .charAt(0)
                   .toUpperCase()}
@@ -215,7 +215,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
                 <p className="text-[13px] font-medium text-white truncate">
                   {user.fullName || user.username}
                 </p>
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#4ADE9A]">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#DCE6FF]">
                   {user.role}
                 </p>
               </div>
@@ -224,8 +224,8 @@ export default function Sidebar({ close }: { close?: () => void }) {
 
           <button
             onClick={handleLogout}
-            className="group flex items-center gap-3 px-4 py-3 w-full rounded-xl text-red-400
-                               hover:text-red-300 hover:bg-red-500/10
+            className="group flex items-center gap-3 px-4 py-3 w-full rounded-xl text-white/75
+                               hover:text-white hover:bg-white/15
                                transition-all duration-300 ease-out hover:translate-x-1"
           >
             <LogOut

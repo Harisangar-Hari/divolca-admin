@@ -11,7 +11,9 @@ export default function Login() {
 
     const navigate = useNavigate();
 
-    const handleLogin = async () => {
+    const handleLogin = async (e?: React.FormEvent) => {
+        e?.preventDefault();
+        if (loading) return;
         if (!username || !password) return;
 
         try {
@@ -34,14 +36,14 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gray-950">
+        <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-[#3155E8] via-[#2F5BE8] to-[#1B39A8]">
 
             {/* 🌈 BACKGROUND BLUR ORBS */}
-            <div className="absolute w-72 h-72 bg-purple-500 rounded-full blur-3xl opacity-30 top-10 left-10 animate-pulse"></div>
-            <div className="absolute w-72 h-72 bg-blue-500 rounded-full blur-3xl opacity-30 bottom-10 right-10 animate-pulse"></div>
+            <div className="absolute w-72 h-72 bg-[#8FB4FF] rounded-full blur-3xl opacity-30 top-10 left-10 animate-pulse"></div>
+            <div className="absolute w-72 h-72 bg-[#5B7CFF] rounded-full blur-3xl opacity-30 bottom-10 right-10 animate-pulse"></div>
 
             {/* 🧊 LOGIN CARD */}
-            <div className="backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl rounded-2xl w-full max-w-md p-8 text-white animate-fadeIn">
+            <div className="backdrop-blur-xl bg-white/95 border border-white/40 shadow-2xl shadow-[#0B1B4D]/40 rounded-3xl w-full max-w-md p-8 text-[#0F1B33] animate-fadeIn">
 
                 {/* HEADER */}
                 <div className="text-center mb-6">
@@ -61,29 +63,29 @@ export default function Login() {
                         Karrali
                     </h1>
 
-                    <p className="text-sm text-gray-300 mt-1">
+                    <p className="text-sm text-[#64719A] mt-1">
                         Admin Control Panel
                     </p>
                 </div>
 
                 {/* INPUTS */}
-                <div className="space-y-4">
+                <form className="space-y-4" onSubmit={handleLogin}>
 
                     <div>
-                        <label className="text-xs text-gray-300">Username</label>
+                        <label className="text-xs font-medium text-[#55628A]">Username</label>
                         <input
                             type="text"
-                            className="w-full mt-1 p-3 rounded-lg bg-white/10 border border-white/20 outline-none focus:ring-2 focus:ring-blue-400 transition"
+                            className="w-full mt-1 p-3 rounded-xl bg-[#F4F7FF] border border-[#DEE7FF] outline-none focus:ring-2 focus:ring-[#2F5BE8]/40 focus:border-[#2F5BE8] transition"
                             placeholder="Enter username"
                             onChange={(e) => setUsername(e.target.value)}
                         />
                     </div>
 
                     <div>
-                        <label className="text-xs text-gray-300">Password</label>
+                        <label className="text-xs font-medium text-[#55628A]">Password</label>
                         <input
                             type="password"
-                            className="w-full mt-1 p-3 rounded-lg bg-white/10 border border-white/20 outline-none focus:ring-2 focus:ring-blue-400 transition"
+                            className="w-full mt-1 p-3 rounded-xl bg-[#F4F7FF] border border-[#DEE7FF] outline-none focus:ring-2 focus:ring-[#2F5BE8]/40 focus:border-[#2F5BE8] transition"
                             placeholder="Enter password"
                             onChange={(e) => setPassword(e.target.value)}
                         />
@@ -91,17 +93,17 @@ export default function Login() {
 
                     {/* BUTTON */}
                     <button
-                        onClick={handleLogin}
+                        type="submit"
                         disabled={loading}
-                        className="w-full mt-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:opacity-90 transition py-3 rounded-lg font-semibold shadow-lg"
+                        className="w-full mt-2 bg-gradient-to-r from-[#2F5BE8] to-[#5B7CFF] hover:from-[#2447C7] hover:to-[#4A69F0] text-white transition py-3 rounded-xl font-semibold shadow-lg shadow-[#2F5BE8]/30"
                     >
                         {loading ? "Logging in..." : "Login"}
                     </button>
 
-                </div>
+                </form>
 
                 {/* FOOTER */}
-                <p className="text-center text-xs text-gray-400 mt-6">
+                <p className="text-center text-xs text-[#8A97B8] mt-6">
                     Secure Admin Access Only
                 </p>
 

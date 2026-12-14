@@ -134,10 +134,10 @@ export default function CustomerCheques() {
         <div className="space-y-5">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-bold text-[#14181C]">
+                <h1 className="text-2xl font-bold text-[#0F1B33]">
                     Customer Cheques
                 </h1>
-                <p className="text-[13px] text-black/40 mt-0.5">
+                <p className="text-[13px] text-[#64719A] mt-0.5">
                     Incoming cheques from customers paying off credit
                 </p>
             </div>
@@ -145,15 +145,15 @@ export default function CustomerCheques() {
             {/* Summary cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Pending Value
                     </p>
                     <p className="text-2xl font-bold mt-1 text-amber-700 font-mono">
-                        Rs {totals.pendingTotal.toLocaleString()}
+                        Rs {totals.pendingTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Pending Cheques
                     </p>
                     <p className="text-2xl font-bold mt-1">
@@ -161,15 +161,15 @@ export default function CustomerCheques() {
                     </p>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Cleared
                     </p>
-                    <p className="text-2xl font-bold mt-1 text-[#0B6E4F]">
+                    <p className="text-2xl font-bold mt-1 text-[#2F5BE8]">
                         {totals.clearedCount}
                     </p>
                 </div>
                 <div className="bg-red-50 border border-red-200 rounded-2xl p-4 shadow-sm">
-                    <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Bounced
                     </p>
                     <p className="text-2xl font-bold mt-1 text-red-600">
@@ -185,8 +185,8 @@ export default function CustomerCheques() {
                         key={t}
                         onClick={() => setTab(t)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium capitalize cursor-pointer transition ${tab === t
-                                ? "bg-[#14181C] text-white"
-                                : "text-black/50 hover:text-black/70"
+                                ? "bg-[#2F5BE8] text-white"
+                                : "text-[#55628A] hover:text-[#33405F]"
                             }`}
                     >
                         {t}
@@ -201,7 +201,7 @@ export default function CustomerCheques() {
                     height="17"
                     viewBox="0 0 24 24"
                     fill="none"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-black/30"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A97B8]"
                 >
                     <circle
                         cx="11"
@@ -221,13 +221,13 @@ export default function CustomerCheques() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search cheque #, customer, or invoice…"
-                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition shadow-sm"
                 />
             </div>
 
             {/* List */}
             {filtered.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-black/30 text-sm">
+                <div className="bg-white rounded-2xl border border-black/5 py-14 text-center text-[#8A97B8] text-sm">
                     {search
                         ? "No cheques match your search"
                         : `No ${tab} cheques`}
@@ -246,7 +246,7 @@ export default function CustomerCheques() {
                                         className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0 ${group.status === "pending"
                                                 ? "bg-amber-500"
                                                 : group.status === "cleared"
-                                                    ? "bg-[#0B6E4F]"
+                                                    ? "bg-[#2F5BE8]"
                                                     : "bg-red-600"
                                             }`}
                                     >
@@ -256,12 +256,12 @@ export default function CustomerCheques() {
                                         <p className="font-mono font-semibold text-[15px]">
                                             Cheque {group.reference}
                                         </p>
-                                        <p className="text-[12px] text-black/50 mt-0.5">
+                                        <p className="text-[12px] text-[#55628A] mt-0.5">
                                             {group.customerName}
                                             {group.customerPhone &&
                                                 ` • ${group.customerPhone}`}
                                         </p>
-                                        <p className="text-[11px] text-black/40 mt-0.5">
+                                        <p className="text-[11px] text-[#64719A] mt-0.5">
                                             Cheque date:{" "}
                                             {group.chequeDate
                                                 ? new Date(
@@ -273,7 +273,7 @@ export default function CustomerCheques() {
                                                     group.clearedAt
                                                 ).toLocaleDateString()}`}
                                         </p>
-                                        <p className="text-[11px] text-black/40 mt-0.5">
+                                        <p className="text-[11px] text-[#64719A] mt-0.5">
                                             Created:{" "}
                                             {group.paidAt
                                                 ? new Date(
@@ -294,9 +294,9 @@ export default function CustomerCheques() {
                                     <div className="text-right">
                                         <p className="font-mono font-bold text-lg">
                                             Rs{" "}
-                                            {group.total.toLocaleString()}
+                                            {group.total.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </p>
-                                        <p className="text-[11px] text-black/40">
+                                        <p className="text-[11px] text-[#64719A]">
                                             {group.rows.length} invoice
                                             {group.rows.length === 1 ? "" : "s"}
                                         </p>
@@ -316,7 +316,7 @@ export default function CustomerCheques() {
                                                         actionRef ===
                                                         group.reference
                                                     }
-                                                    className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
+                                                    className="px-3 py-1.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
                                                 >
                                                     {actionRef ===
                                                     group.reference
@@ -351,11 +351,11 @@ export default function CustomerCheques() {
                                         key={r.Id}
                                         className="flex justify-between items-center px-4 py-2.5 text-[13px]"
                                     >
-                                        <span className="font-mono text-black/70">
+                                        <span className="font-mono text-[#33405F]">
                                             {r.InvoiceNumber}
                                         </span>
                                         <span className="font-mono font-medium">
-                                            Rs {r.Amount.toLocaleString()}
+                                            Rs {r.Amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </span>
                                     </div>
                                 ))}
@@ -363,7 +363,7 @@ export default function CustomerCheques() {
 
                             {/* Note */}
                             {group.rows[0].Note && (
-                                <div className="px-4 py-2 bg-gray-50 border-t border-black/5 text-[12px] text-black/50 italic">
+                                <div className="px-4 py-2 bg-gray-50 border-t border-black/5 text-[12px] text-[#55628A] italic">
                                     {group.rows[0].Note}
                                 </div>
                             )}

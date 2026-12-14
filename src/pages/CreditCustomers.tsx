@@ -390,10 +390,10 @@ export default function CreditCustomers() {
             {/* HEADER */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#14181C]">
+                    <h1 className="text-xl sm:text-2xl font-bold text-[#0F1B33]">
                         Credit customers
                     </h1>
-                    <p className="text-[12px] sm:text-[13px] text-black/40 mt-0.5">
+                    <p className="text-[12px] sm:text-[13px] text-[#64719A] mt-0.5">
                         Manage customer credit balances and profiles
                     </p>
                 </div>
@@ -401,7 +401,7 @@ export default function CreditCustomers() {
                 <div className="flex gap-2 flex-wrap">
                     <button
                         onClick={() => setShowFilterModal(true)}
-                        className="bg-white border border-black/10 hover:bg-black/5 text-black/70 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium text-[13px] sm:text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center flex-1 sm:flex-none"
+                        className="bg-white border border-black/10 hover:bg-black/5 text-[#33405F] px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium text-[13px] sm:text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center flex-1 sm:flex-none"
                     >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                             <path d="M3 6h18M5 12h14M8 18h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -411,7 +411,7 @@ export default function CreditCustomers() {
 
                     <button
                         onClick={openCreateModal}
-                        className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium text-[13px] sm:text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center flex-1 sm:flex-none"
+                        className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium text-[13px] sm:text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center flex-1 sm:flex-none"
                     >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                             <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -426,8 +426,8 @@ export default function CreditCustomers() {
                 <button
                     onClick={() => setView("all")}
                     className={`flex-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[12px] sm:text-[14px] font-medium cursor-pointer transition whitespace-nowrap ${view === "all"
-                        ? "bg-[#14181C] text-white shadow-sm"
-                        : "text-black/50 hover:text-black/70"
+                        ? "bg-[#2F5BE8] text-white shadow-sm"
+                        : "text-[#55628A] hover:text-[#33405F]"
                         }`}
                 >
                     All ({totalCustomers})
@@ -437,7 +437,7 @@ export default function CreditCustomers() {
                     onClick={() => setView("credit")}
                     className={`flex-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[12px] sm:text-[14px] font-medium cursor-pointer transition whitespace-nowrap ${view === "credit"
                         ? "bg-red-600 text-white shadow-sm"
-                        : "text-black/50 hover:text-black/70"
+                        : "text-[#55628A] hover:text-[#33405F]"
                         }`}
                 >
                     On credit ({customersWithOutstanding})
@@ -447,7 +447,7 @@ export default function CreditCustomers() {
                     onClick={() => setView("blocked")}
                     className={`flex-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[12px] sm:text-[14px] font-medium cursor-pointer transition whitespace-nowrap ${view === "blocked"
                         ? "bg-gray-800 text-white shadow-sm"
-                        : "text-black/50 hover:text-black/70"
+                        : "text-[#55628A] hover:text-[#33405F]"
                         }`}
                 >
                     Blocked ({blockedCustomers})
@@ -457,37 +457,37 @@ export default function CreditCustomers() {
             {/* SUMMARY CARDS */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 sm:p-4">
-                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         {view === "credit" ? "Outstanding" : "Total customers"}
                     </p>
                     <p className="text-xl sm:text-2xl font-bold mt-1 font-mono tabular-nums">
                         {view === "credit" ? customersWithOutstanding : totalCustomers}
                     </p>
-                    <p className="text-[10px] sm:text-[11px] text-black/30 mt-1">
+                    <p className="text-[10px] sm:text-[11px] text-[#8A97B8] mt-1">
                         {activeCustomers} active
                     </p>
                 </div>
 
-                <div className="bg-[#12171A] rounded-2xl p-3 sm:p-4 shadow-sm">
-                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-white/40 uppercase">
+                <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-white/70 uppercase">
                         Outstanding balance
                     </p>
                     <p className="text-xl sm:text-2xl font-bold mt-1 font-mono tabular-nums text-[#F87171] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]">
-                        Rs {totalOutstanding.toLocaleString()}
+                        Rs {totalOutstanding.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
 
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 sm:p-4">
-                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Total credit limit
                     </p>
-                    <p className="text-xl sm:text-2xl font-bold mt-1 font-mono tabular-nums text-[#0B6E4F]">
-                        Rs {totalCreditLimit.toLocaleString()}
+                    <p className="text-xl sm:text-2xl font-bold mt-1 font-mono tabular-nums text-[#2F5BE8]">
+                        Rs {totalCreditLimit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
 
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 sm:p-4">
-                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                         Avg. credit usage
                     </p>
                     <p className="text-xl sm:text-2xl font-bold mt-1 font-mono tabular-nums">
@@ -500,7 +500,7 @@ export default function CreditCustomers() {
 
             {/* SEARCH */}
             <div className="relative">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-black/30">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-[#8A97B8]">
                     <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
                     <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
@@ -508,12 +508,12 @@ export default function CreditCustomers() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by name, phone, email, or company…"
-                    className="w-full border border-black/10 bg-white rounded-xl p-2.5 sm:p-3 pl-9 sm:pl-11 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+                    className="w-full border border-black/10 bg-white rounded-xl p-2.5 sm:p-3 pl-9 sm:pl-11 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition shadow-sm"
                 />
                 {search && (
                     <button
                         onClick={() => setSearch("")}
-                        className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-black/30 hover:text-black/60"
+                        className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#8A97B8] hover:text-[#47547A]"
                     >
                         ✕
                     </button>
@@ -523,7 +523,7 @@ export default function CreditCustomers() {
             {/* LIST */}
             <div className="grid gap-3">
                 {filteredCustomers.length === 0 && (
-                    <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-8 sm:p-10 text-center text-black/30 text-sm">
+                    <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-8 sm:p-10 text-center text-[#8A97B8] text-sm">
                         {search ? "No customers match your search" : "No customers found"}
                     </div>
                 )}
@@ -541,12 +541,12 @@ export default function CreditCustomers() {
                                 className="flex-1 flex items-center gap-3 min-w-0 cursor-pointer"
                                 onClick={() => navigate(`/credit-customers/${c.id}`)}
                             >
-                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-xs sm:text-sm shrink-0">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#3A5CEB] font-semibold text-xs sm:text-sm shrink-0">
                                     {(c.name || "?").charAt(0).toUpperCase()}
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                                        <p className="font-semibold text-[14px] sm:text-[15px] text-[#14181C] truncate max-w-[120px] sm:max-w-[160px] md:max-w-[200px]">
+                                        <p className="font-semibold text-[14px] sm:text-[15px] text-[#0F1B33] truncate max-w-[120px] sm:max-w-[160px] md:max-w-[200px]">
                                             {c.name}
                                         </p>
                                         <span className={`text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full font-medium ${getCustomerTypeBadgeColor(c.customerType)}`}>
@@ -563,7 +563,7 @@ export default function CreditCustomers() {
                                             </span>
                                         )}
                                     </div>
-                                    <div className="flex flex-wrap gap-1 sm:gap-2 text-[11px] sm:text-[12px] text-black/40 mt-0.5">
+                                    <div className="flex flex-wrap gap-1 sm:gap-2 text-[11px] sm:text-[12px] text-[#64719A] mt-0.5">
                                         <span className="font-mono">{c.phone}</span>
                                         {c.email && <span className="hidden xs:inline">• {c.email}</span>}
                                         {c.companyName && <span className="hidden sm:inline">• {c.companyName}</span>}
@@ -575,38 +575,38 @@ export default function CreditCustomers() {
                             {/* CREDIT INFO */}
                             <div className="flex items-center justify-between lg:justify-end gap-3 sm:gap-4 md:gap-6 flex-wrap w-full lg:w-auto border-t lg:border-t-0 pt-2 lg:pt-0">
                                 <div className="text-right flex-1 lg:flex-none">
-                                    <p className="text-[9px] sm:text-[10px] text-black/30 uppercase tracking-wider font-semibold">
+                                    <p className="text-[9px] sm:text-[10px] text-[#8A97B8] uppercase tracking-wider font-semibold">
                                         Balance
                                     </p>
-                                    <p className={`text-sm sm:text-base font-bold font-mono tabular-nums ${c.totalBalance > 0 ? "text-red-600" : "text-[#0B6E4F]"
+                                    <p className={`text-sm sm:text-base font-bold font-mono tabular-nums ${c.totalBalance > 0 ? "text-red-600" : "text-[#2F5BE8]"
                                         }`}>
-                                        Rs {c.totalBalance.toLocaleString()}
+                                        Rs {c.totalBalance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </p>
                                 </div>
 
                                 <div className="text-right flex-1 lg:flex-none">
-                                    <p className="text-[9px] sm:text-[10px] text-black/30 uppercase tracking-wider font-semibold">
+                                    <p className="text-[9px] sm:text-[10px] text-[#8A97B8] uppercase tracking-wider font-semibold">
                                         Credit Limit
                                     </p>
-                                    <p className="text-xs sm:text-sm font-mono tabular-nums text-black/70">
-                                        Rs {c.creditLimit.toLocaleString()}
+                                    <p className="text-xs sm:text-sm font-mono tabular-nums text-[#33405F]">
+                                        Rs {c.creditLimit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </p>
                                 </div>
 
                                 <div className="text-right flex-1 lg:flex-none">
-                                    <p className="text-[9px] sm:text-[10px] text-black/30 uppercase tracking-wider font-semibold">
+                                    <p className="text-[9px] sm:text-[10px] text-[#8A97B8] uppercase tracking-wider font-semibold">
                                         Invoices
                                     </p>
-                                    <p className="text-xs sm:text-sm font-mono tabular-nums text-black/70">
+                                    <p className="text-xs sm:text-sm font-mono tabular-nums text-[#33405F]">
                                         {c.activeCreditSales} active
                                     </p>
                                 </div>
 
                                 <div className="text-right flex-1 lg:flex-none">
-                                    <p className="text-[9px] sm:text-[10px] text-black/30 uppercase tracking-wider font-semibold">
+                                    <p className="text-[9px] sm:text-[10px] text-[#8A97B8] uppercase tracking-wider font-semibold">
                                         Loyalty
                                     </p>
-                                    <p className="text-xs sm:text-sm font-mono tabular-nums text-black/70">
+                                    <p className="text-xs sm:text-sm font-mono tabular-nums text-[#33405F]">
                                         {c.loyaltyPoints} pts
                                     </p>
                                 </div>
@@ -639,12 +639,12 @@ export default function CreditCustomers() {
                     <div className="bg-white rounded-2xl p-4 sm:p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto space-y-4 shadow-xl">
 
                         <div className="flex items-center justify-between">
-                            <h2 className="text-lg font-semibold text-[#14181C]">
+                            <h2 className="text-lg font-semibold text-[#0F1B33]">
                                 {editingCustomer ? "Edit customer" : "Create customer"}
                             </h2>
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="text-black/30 hover:text-black/60"
+                                className="text-[#8A97B8] hover:text-[#47547A]"
                             >
                                 ✕
                             </button>
@@ -653,11 +653,11 @@ export default function CreditCustomers() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             {/* Personal Info */}
                             <div className="space-y-3 sm:col-span-2">
-                                <h3 className="text-sm font-semibold text-black/60">Personal Information</h3>
+                                <h3 className="text-sm font-semibold text-[#47547A]">Personal Information</h3>
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Customer name *
                                 </label>
                                 <input
@@ -665,12 +665,12 @@ export default function CreditCustomers() {
                                     value={formData.name}
                                     onChange={handleInputChange}
                                     placeholder="e.g. John Doe"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Phone number *
                                 </label>
                                 <input
@@ -678,12 +678,12 @@ export default function CreditCustomers() {
                                     value={formData.phone}
                                     onChange={handleInputChange}
                                     placeholder="+8801712345678"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Email
                                 </label>
                                 <input
@@ -691,12 +691,12 @@ export default function CreditCustomers() {
                                     value={formData.email}
                                     onChange={handleInputChange}
                                     placeholder="john@example.com"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Alternative phone
                                 </label>
                                 <input
@@ -704,12 +704,12 @@ export default function CreditCustomers() {
                                     value={formData.alternativePhone}
                                     onChange={handleInputChange}
                                     placeholder="+8801812345678"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Company name
                                 </label>
                                 <input
@@ -717,17 +717,17 @@ export default function CreditCustomers() {
                                     value={formData.companyName}
                                     onChange={handleInputChange}
                                     placeholder="ABC Corporation"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             {/* Address */}
                             <div className="space-y-3 sm:col-span-2">
-                                <h3 className="text-sm font-semibold text-black/60">Address Information</h3>
+                                <h3 className="text-sm font-semibold text-[#47547A]">Address Information</h3>
                             </div>
 
                             <div className="flex flex-col gap-1.5 sm:col-span-2">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Address
                                 </label>
                                 <input
@@ -735,12 +735,12 @@ export default function CreditCustomers() {
                                     value={formData.address}
                                     onChange={handleInputChange}
                                     placeholder="123 Main Street"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     City
                                 </label>
                                 <input
@@ -748,12 +748,12 @@ export default function CreditCustomers() {
                                     value={formData.city}
                                     onChange={handleInputChange}
                                     placeholder="jaffna"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     State
                                 </label>
                                 <input
@@ -761,12 +761,12 @@ export default function CreditCustomers() {
                                     value={formData.state}
                                     onChange={handleInputChange}
                                     placeholder="jaffna"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Postal code
                                 </label>
                                 <input
@@ -774,12 +774,12 @@ export default function CreditCustomers() {
                                     value={formData.postalCode}
                                     onChange={handleInputChange}
                                     placeholder="1212"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Country
                                 </label>
                                 <input
@@ -787,24 +787,24 @@ export default function CreditCustomers() {
                                     value={formData.country}
                                     onChange={handleInputChange}
                                     placeholder="Srilanka"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             {/* Business Info */}
                             <div className="space-y-3 sm:col-span-2">
-                                <h3 className="text-sm font-semibold text-black/60">Business Information</h3>
+                                <h3 className="text-sm font-semibold text-[#47547A]">Business Information</h3>
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Customer type
                                 </label>
                                 <select
                                     name="customerType"
                                     value={formData.customerType}
                                     onChange={handleInputChange}
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 >
                                     <option value="RETAIL">Retail</option>
                                     <option value="WHOLESALE">Wholesale</option>
@@ -816,7 +816,7 @@ export default function CreditCustomers() {
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Tax number (VAT/GST/TIN)
                                 </label>
                                 <input
@@ -824,12 +824,12 @@ export default function CreditCustomers() {
                                     value={formData.taxNumber}
                                     onChange={handleInputChange}
                                     placeholder="123456789012"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Credit limit
                                 </label>
                                 <input
@@ -847,12 +847,12 @@ export default function CreditCustomers() {
                                         }));
                                     }}
                                     placeholder="0.00"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Payment terms
                                 </label>
                                 <input
@@ -860,12 +860,12 @@ export default function CreditCustomers() {
                                     value={formData.paymentTerms}
                                     onChange={handleInputChange}
                                     placeholder="Net 30 days"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-1.5 sm:col-span-2">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Notes
                                 </label>
                                 <textarea
@@ -874,7 +874,7 @@ export default function CreditCustomers() {
                                     onChange={handleInputChange}
                                     placeholder="Additional notes about the customer..."
                                     rows={2}
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition resize-none"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition resize-none"
                                 />
                             </div>
                         </div>
@@ -882,14 +882,14 @@ export default function CreditCustomers() {
                         <div className="flex flex-col sm:flex-row justify-end gap-2 pt-1 border-t border-black/5">
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition order-2 sm:order-1"
+                                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] cursor-pointer transition order-2 sm:order-1"
                             >
                                 Cancel
                             </button>
 
                             <button
                                 onClick={handleSaveCustomer}
-                                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm order-1 sm:order-2"
+                                className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm order-1 sm:order-2"
                             >
                                 {editingCustomer ? "Update customer" : "Create customer"}
                             </button>
@@ -903,19 +903,19 @@ export default function CreditCustomers() {
             {showFilterModal && (
                 <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4 z-50">
                     <div className="bg-white rounded-2xl p-5 sm:p-6 w-full max-w-md space-y-4 shadow-xl">
-                        <h2 className="text-lg font-semibold text-[#14181C]">
+                        <h2 className="text-lg font-semibold text-[#0F1B33]">
                             Filter customers
                         </h2>
 
                         <div className="space-y-3">
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Customer type
                                 </label>
                                 <select
                                     value={customerTypeFilter}
                                     onChange={(e) => setCustomerTypeFilter(e.target.value)}
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 >
                                     <option value="ALL">All types</option>
                                     <option value="RETAIL">Retail</option>
@@ -928,16 +928,16 @@ export default function CreditCustomers() {
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[13px] text-black/60 font-medium">
+                                <label className="text-[13px] text-[#47547A] font-medium">
                                     Minimum credit limit
                                 </label>
                                 <input
-                                    type="number"
+                                    type="number" step="0.01"
                                     min="0"
                                     value={minCreditLimit}
                                     onChange={(e) => setMinCreditLimit(parseFloat(e.target.value) || 0)}
                                     placeholder="0"
-                                    className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] font-mono outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
                         </div>
@@ -948,14 +948,14 @@ export default function CreditCustomers() {
                                     setCustomerTypeFilter("ALL");
                                     setMinCreditLimit(0);
                                 }}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition"
+                                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] cursor-pointer transition"
                             >
                                 Reset
                             </button>
 
                             <button
                                 onClick={() => setShowFilterModal(false)}
-                                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm"
+                                className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm"
                             >
                                 Apply filters
                             </button>
@@ -975,10 +975,10 @@ export default function CreditCustomers() {
                                 ⚠️
                             </div>
                             <div className="flex-1">
-                                <h2 className="text-lg font-semibold text-[#14181C]">
+                                <h2 className="text-lg font-semibold text-[#0F1B33]">
                                     Delete Customer
                                 </h2>
-                                <p className="text-[12px] text-black/50 mt-0.5">
+                                <p className="text-[12px] text-[#55628A] mt-0.5">
                                     This action cannot be undone
                                 </p>
                             </div>
@@ -988,7 +988,7 @@ export default function CreditCustomers() {
                                     setDeleteConfirmText("");
                                 }}
                                 disabled={deleting}
-                                className="text-black/30 hover:text-black/60 disabled:opacity-40"
+                                className="text-[#8A97B8] hover:text-[#47547A] disabled:opacity-40"
                             >
                                 ✕
                             </button>
@@ -998,13 +998,13 @@ export default function CreditCustomers() {
                         <div className="px-5 space-y-4">
                             {/* Customer card */}
                             <div className="bg-gray-50 border border-gray-200 rounded-xl p-3">
-                                <p className="text-[11px] font-semibold text-black/40 uppercase tracking-widest">
+                                <p className="text-[11px] font-semibold text-[#64719A] uppercase tracking-widest">
                                     Customer
                                 </p>
                                 <p className="font-medium text-[14px] mt-0.5">
                                     {deleteTarget.name}
                                 </p>
-                                <p className="text-[12px] font-mono text-black/50">
+                                <p className="text-[12px] font-mono text-[#55628A]">
                                     {deleteTarget.phone}
                                 </p>
                             </div>
@@ -1044,7 +1044,7 @@ export default function CreditCustomers() {
 
                             {/* Type-to-confirm */}
                             <div>
-                                <label className="text-[12px] font-medium text-black/70 block mb-1.5">
+                                <label className="text-[12px] font-medium text-[#33405F] block mb-1.5">
                                     Type the customer name{" "}
                                     <span className="font-mono font-bold text-red-600">
                                         {deleteTarget.name}
@@ -1071,7 +1071,7 @@ export default function CreditCustomers() {
                                     setDeleteConfirmText("");
                                 }}
                                 disabled={deleting}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
+                                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] transition disabled:opacity-50"
                             >
                                 Cancel
                             </button>

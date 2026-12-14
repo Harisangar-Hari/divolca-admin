@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 // src/pages/Products.tsx
 import { useEffect, useState, useMemo } from "react";
 import {
@@ -364,10 +365,10 @@ export default function Products() {
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#14181C]">
+          <h1 className="text-2xl font-bold text-[#0F1B33]">
             Products
           </h1>
-          <p className="text-[13px] text-black/40 mt-0.5">
+          <p className="text-[13px] text-[#64719A] mt-0.5">
             {products.length} {products.length === 1 ? "product" : "products"} in catalog
           </p>
         </div>
@@ -376,7 +377,7 @@ export default function Products() {
           {/* ✅ Import Excel Button */}
           <button
             onClick={() => setIsImportModalOpen(true)}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+            className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -388,7 +389,7 @@ export default function Products() {
 
           <button
             onClick={openCreate}
-            className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+            className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -411,7 +412,7 @@ export default function Products() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, barcode, SKU, category, or brand..."
-            className="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition bg-white"
+            className="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition bg-white"
           />
           {searchTerm && (
             <button
@@ -438,7 +439,7 @@ export default function Products() {
       {/* ================= MOBILE VIEW ================= */}
       <div className="md:hidden space-y-3">
         {filteredProducts.length === 0 && (
-          <div className="bg-white rounded-2xl border border-black/5 py-12 text-center text-black/30 text-sm">
+          <div className="bg-white rounded-2xl border border-black/5 py-12 text-center text-[#8A97B8] text-sm">
             {searchTerm ? "No products match your search" : "No products yet — add your first one"}
           </div>
         )}
@@ -453,7 +454,7 @@ export default function Products() {
               className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 space-y-2.5"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="font-semibold text-[#14181C] text-[15px]">
+                <div className="font-semibold text-[#0F1B33] text-[15px]">
                   {p.name}
                 </div>
                 {lowStock && (
@@ -463,31 +464,31 @@ export default function Products() {
                 )}
               </div>
 
-              <div className="text-[12px] text-black/40 font-mono">
+              <div className="text-[12px] text-[#64719A] font-mono">
                 {p.barcode}
               </div>
 
               <div className="flex justify-between text-sm pt-1">
-                <span className="text-black/40 text-[12px] uppercase tracking-wide font-semibold">Price</span>
-                <span className="font-mono font-semibold">Rs {p.price}</span>
+                <span className="text-[#64719A] text-[12px] uppercase tracking-wide font-semibold">Price</span>
+                <span className="font-mono font-semibold">Rs {money(p.price)}</span>
               </div>
 
               <div className="flex justify-between text-sm">
-                <span className="text-black/40 text-[12px] uppercase tracking-wide font-semibold">Stock</span>
+                <span className="text-[#64719A] text-[12px] uppercase tracking-wide font-semibold">Stock</span>
                 <span className={`font-mono font-semibold ${lowStock ? "text-red-600" : ""}`}>
                   {p.stockQty}
                 </span>
               </div>
 
               <div className="flex justify-between text-sm">
-                <span className="text-black/40 text-[12px] uppercase tracking-wide font-semibold">Category</span>
+                <span className="text-[#64719A] text-[12px] uppercase tracking-wide font-semibold">Category</span>
                 <span>{category ? category.name : "—"}</span>
               </div>
 
               <div className="flex gap-2 pt-2">
                 <button
                   onClick={() => openEdit(p)}
-                  className="flex-1 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 py-2 rounded-xl font-medium text-[13px] cursor-pointer transition"
+                  className="flex-1 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] py-2 rounded-xl font-medium text-[13px] cursor-pointer transition"
                 >
                   Edit
                 </button>
@@ -507,7 +508,7 @@ export default function Products() {
       {/* ================= DESKTOP TABLE ================= */}
       <div className="hidden md:block bg-white rounded-2xl shadow-sm border border-black/5 overflow-x-auto">
         <table className="w-full text-[13px]">
-          <thead className="text-left text-black/40">
+          <thead className="text-left text-[#64719A]">
             <tr className="border-b border-black/5">
               <th className="p-4 font-semibold text-[11px] uppercase tracking-widest">Image</th>
               <th className="p-4 font-semibold text-[11px] uppercase tracking-widest">Name</th>
@@ -524,7 +525,7 @@ export default function Products() {
           <tbody>
             {filteredProducts.length === 0 && (
               <tr>
-                <td colSpan={9} className="p-10 text-center text-black/30">
+                <td colSpan={9} className="p-10 text-center text-[#8A97B8]">
                   {searchTerm ? "No products match your search" : "No products yet — add your first one"}
                 </td>
               </tr>
@@ -537,7 +538,7 @@ export default function Products() {
               return (
                 <tr
                   key={p.id}
-                  className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                  className="border-b border-black/5 last:border-0 hover:bg-[#F4F7FF] transition"
                 >
                   <td className="p-4">
                     {p.imageUrl ? (
@@ -547,19 +548,19 @@ export default function Products() {
                         className="w-10 h-10 rounded-lg object-cover border border-black/10"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-lg bg-[#F3F6F4] flex items-center justify-center text-black/30 text-xs">
+                      <div className="w-10 h-10 rounded-lg bg-[#EDF2FF] flex items-center justify-center text-[#8A97B8] text-xs">
                         —
                       </div>
                     )}
                   </td>
-                  <td className="p-4 font-medium text-[#14181C]">
+                  <td className="p-4 font-medium text-[#0F1B33]">
                     {p.name}
                   </td>
 
-                  <td className="font-mono text-black/50">{p.barcode}</td>
-                  <td className="font-mono text-black/50">{p.brand?.name || "—"}</td>
-                  <td className="font-mono font-semibold">Rs {p.price}</td>
-                  <td className="font-mono font-semibold">Rs {p.discount}</td>
+                  <td className="font-mono text-[#55628A]">{p.barcode}</td>
+                  <td className="font-mono text-[#55628A]">{p.brand?.name || "—"}</td>
+                  <td className="font-mono font-semibold">Rs {money(p.price)}</td>
+                  <td className="font-mono font-semibold">Rs {money(p.discount)}</td>
 
                   <td>
                     <span className={`font-mono font-semibold ${lowStock ? "text-red-600" : ""}`}>
@@ -572,7 +573,7 @@ export default function Products() {
                     )}
                   </td>
 
-                  <td className="text-black/60">
+                  <td className="text-[#47547A]">
                     {category ? category.name : "—"}
                   </td>
 
@@ -580,7 +581,7 @@ export default function Products() {
                     <div className="flex gap-2 justify-end">
                       <button
                         onClick={() => openEdit(p)}
-                        className="px-3 py-1.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-lg font-medium cursor-pointer transition"
+                        className="px-3 py-1.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-lg font-medium cursor-pointer transition"
                       >
                         Edit
                       </button>
@@ -606,7 +607,7 @@ export default function Products() {
           <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] shadow-xl flex flex-col">
             {/* HEADER */}
             <div className="p-6 border-b border-black/5">
-              <h2 className="text-lg font-semibold text-[#14181C]">
+              <h2 className="text-lg font-semibold text-[#0F1B33]">
                 {editId ? "Edit product" : "Add product"}
               </h2>
             </div>
@@ -628,14 +629,14 @@ export default function Products() {
             <div className="flex justify-end gap-2 p-6 border-t border-black/5">
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px]"
+                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px]"
               >
                 Cancel
               </button>
 
               <button
                 onClick={handleSubmit}
-                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px]"
+                className="px-4 py-2.5 bg-[#2F5BE8] hover:bg-[#2447C7] text-white rounded-xl font-medium text-[14px]"
               >
                 Save
               </button>

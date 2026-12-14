@@ -1,3 +1,4 @@
+import { money } from "../utils/money";
 //src/pages/CustomerCreditDetails.tsx
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -125,7 +126,7 @@ export default function CustomerCreditDetails() {
         if (value === null || value === undefined) return "0";
         const num = typeof value === 'string' ? parseFloat(value) : Number(value);
         if (isNaN(num)) return "0";
-        return num.toLocaleString();
+        return num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
     // Helper function to safely get number value
@@ -304,7 +305,7 @@ export default function CustomerCreditDetails() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6">
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6">
                 <div className="max-w-2xl mx-auto space-y-3">
                     {[...Array(4)].map((_, i) => (
                         <div key={i} className="h-16 rounded-2xl bg-black/5 animate-pulse" />
@@ -316,27 +317,27 @@ export default function CustomerCreditDetails() {
 
     if (!customer) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 flex items-center justify-center">
+            <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 flex items-center justify-center">
                 <div className="bg-white p-10 rounded-2xl shadow-sm text-center">
-                    <p className="text-black/40">Customer not found</p>
+                    <p className="text-[#64719A]">Customer not found</p>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#E4EBFF] p-4 md:p-6 font-sans text-[#0F1B33]">
             <div className="max-w-2xl mx-auto space-y-5">
 
                 {/* CUSTOMER HEADER */}
                 <div className="bg-white p-4 rounded-2xl shadow-sm border border-black/5">
                     <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-base shrink-0">
+                        <div className="w-11 h-11 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#3A5CEB] font-semibold text-base shrink-0">
                             {(customer.name || "?").charAt(0).toUpperCase()}
                         </div>
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                                <h2 className="text-lg font-bold text-[#14181C]">
+                                <h2 className="text-lg font-bold text-[#0F1B33]">
                                     {customer.name}
                                 </h2>
                                 <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${getCustomerTypeBadgeColor(customer.customerType)}`}>
@@ -353,7 +354,7 @@ export default function CustomerCreditDetails() {
                                     </span>
                                 )}
                             </div>
-                            <div className="flex flex-wrap gap-2 text-[13px] text-black/40">
+                            <div className="flex flex-wrap gap-2 text-[13px] text-[#64719A]">
                                 <span className="font-mono">{customer.phone}</span>
                                 {customer.email && <span>• {customer.email}</span>}
                                 {customer.companyName && <span>• {customer.companyName}</span>}
@@ -361,7 +362,7 @@ export default function CustomerCreditDetails() {
                         </div>
                         <button
                             onClick={() => setShowCustomerDetails(!showCustomerDetails)}
-                            className="text-black/30 hover:text-black/60 transition"
+                            className="text-[#8A97B8] hover:text-[#47547A] transition"
                         >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                                 <path d="M19 9l-7 7-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -369,7 +370,7 @@ export default function CustomerCreditDetails() {
                         </button>
                         <button
                             onClick={openLedger}
-                            className=" bg-white border border-black/10 hover:bg-[#F3F6F4] text-[#14181C] p-3 rounded-2xl shadow-sm font-medium text-[14px] transition flex items-center justify-center gap-2"
+                            className=" bg-white border border-black/10 hover:bg-[#EDF2FF] text-[#0F1B33] p-3 rounded-2xl shadow-sm font-medium text-[14px] transition flex items-center justify-center gap-2"
                         >
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -384,37 +385,37 @@ export default function CustomerCreditDetails() {
                         <div className="mt-4 pt-4 border-t border-black/5 grid grid-cols-2 gap-3 text-[13px]">
                             {customer.email && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Email</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Email</p>
                                     <p className="font-medium">{customer.email}</p>
                                 </div>
                             )}
                             {customer.phone && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Phone</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Phone</p>
                                     <p className="font-medium">{customer.phone}</p>
                                 </div>
                             )}
                             {customer.alternativePhone && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Alternative Phone</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Alternative Phone</p>
                                     <p className="font-medium">{customer.alternativePhone}</p>
                                 </div>
                             )}
                             {customer.companyName && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Company</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Company</p>
                                     <p className="font-medium">{customer.companyName}</p>
                                 </div>
                             )}
                             {customer.taxNumber && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Tax Number</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Tax Number</p>
                                     <p className="font-medium">{customer.taxNumber}</p>
                                 </div>
                             )}
                             {customer.address && (
                                 <div className="col-span-2">
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Address</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Address</p>
                                     <p className="font-medium">
                                         {customer.address}
                                         {customer.city && `, ${customer.city}`}
@@ -426,31 +427,31 @@ export default function CustomerCreditDetails() {
                             )}
                             {customer.paymentTerms && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Payment Terms</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Payment Terms</p>
                                     <p className="font-medium">{customer.paymentTerms}</p>
                                 </div>
                             )}
                             {customer.loyaltyTier && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Loyalty Tier</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Loyalty Tier</p>
                                     <p className="font-medium">{customer.loyaltyTier} ({customer.loyaltyPoints} pts)</p>
                                 </div>
                             )}
                             {customer.totalSpent > 0 && (
                                 <div>
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Total Spent</p>
-                                    <p className="font-medium">Rs {formatNumber(customer.totalSpent)}</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Total Spent</p>
+                                    <p className="font-medium">Rs {money(formatNumber(customer.totalSpent))}</p>
                                 </div>
                             )}
                             {customer.notes && (
                                 <div className="col-span-2">
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Notes</p>
-                                    <p className="font-medium text-black/60">{customer.notes}</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Notes</p>
+                                    <p className="font-medium text-[#47547A]">{customer.notes}</p>
                                 </div>
                             )}
                             {customer.isBlocked && customer.blockReason && (
                                 <div className="col-span-2">
-                                    <p className="text-black/30 text-[10px] uppercase tracking-wider font-semibold">Block Reason</p>
+                                    <p className="text-[#8A97B8] text-[10px] uppercase tracking-wider font-semibold">Block Reason</p>
                                     <p className="font-medium text-red-600">{customer.blockReason}</p>
                                 </div>
                             )}
@@ -460,25 +461,25 @@ export default function CustomerCreditDetails() {
 
                 {/* CREDIT SUMMARY CARDS */}
                 <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-[#12171A] rounded-2xl p-4 shadow-sm">
-                        <p className="text-[10px] tracking-widest uppercase text-white/40 font-semibold">
+                    <div className="bg-gradient-to-br from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] border border-white/15 rounded-2xl p-4 shadow-sm">
+                        <p className="text-[10px] tracking-widest uppercase text-white/70 font-semibold">
                             Outstanding
                         </p>
                         <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#F87171]">
-                            Rs {formatNumber(totalBalance)}
+                            Rs {money(formatNumber(totalBalance))}
                         </p>
                     </div>
 
                     <div className="bg-white rounded-2xl p-4 shadow-sm border border-black/5">
-                        <p className="text-[10px] tracking-widest uppercase text-black/40 font-semibold">
+                        <p className="text-[10px] tracking-widest uppercase text-[#64719A] font-semibold">
                             Credit Limit
                         </p>
-                        <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#0B6E4F]">
-                            Rs {formatNumber(customer.creditLimit)}
+                        <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#2F5BE8]">
+                            Rs {money(formatNumber(customer.creditLimit))}
                         </p>
                         {customer.availableCredit !== undefined && customer.availableCredit !== null && (
-                            <p className="text-[11px] text-black/30 mt-0.5">
-                                Available: Rs {formatNumber(customer.availableCredit)}
+                            <p className="text-[11px] text-[#8A97B8] mt-0.5">
+                                Available: Rs {money(formatNumber(customer.availableCredit))}
                             </p>
                         )}
                     </div>
@@ -488,11 +489,11 @@ export default function CustomerCreditDetails() {
                     <div className="grid grid-cols-2 gap-3">
                         {customer.advanceBalance > 0 && (
                             <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
-                                <p className="text-[10px] tracking-widest uppercase text-black/50 font-semibold">
+                                <p className="text-[10px] tracking-widest uppercase text-[#55628A] font-semibold">
                                     Available Advance
                                 </p>
                                 <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
-                                    Rs {formatNumber(customer.advanceBalance)}
+                                    Rs {money(formatNumber(customer.advanceBalance))}
                                 </p>
                                 <p className="text-[10px] text-emerald-600 mt-0.5">
                                     Ready to apply
@@ -502,11 +503,11 @@ export default function CustomerCreditDetails() {
 
                         {customer.pendingAdvance > 0 && (
                             <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
-                                <p className="text-[10px] tracking-widest uppercase text-black/50 font-semibold">
+                                <p className="text-[10px] tracking-widest uppercase text-[#55628A] font-semibold">
                                     Pending Advance
                                 </p>
                                 <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-amber-700">
-                                    Rs {formatNumber(customer.pendingAdvance)}
+                                    Rs {money(formatNumber(customer.pendingAdvance))}
                                 </p>
                                 <p className="text-[10px] text-amber-600 mt-0.5">
                                     Awaiting cheque clearance
@@ -517,19 +518,19 @@ export default function CustomerCreditDetails() {
                 )}
 
                 {/* Additional Stats */}
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="bg-white rounded-xl p-3 shadow-sm border border-black/5 text-center">
-                        <p className="text-[9px] text-black/30 uppercase tracking-wider font-semibold">Invoices</p>
+                        <p className="text-[9px] text-[#8A97B8] uppercase tracking-wider font-semibold">Invoices</p>
                         <p className="text-lg font-bold">{invoices.length}</p>
                     </div>
                     <div className="bg-white rounded-xl p-3 shadow-sm border border-black/5 text-center">
-                        <p className="text-[9px] text-black/30 uppercase tracking-wider font-semibold">Active Credit</p>
+                        <p className="text-[9px] text-[#8A97B8] uppercase tracking-wider font-semibold">Active Credit</p>
                         <p className="text-lg font-bold">
                             {invoices.filter(i => getNumber(i.BalanceAmount) > 0).length}
                         </p>
                     </div>
                     <div className="bg-white rounded-xl p-3 shadow-sm border border-black/5 text-center">
-                        <p className="text-[9px] text-black/30 uppercase tracking-wider font-semibold">Loyalty</p>
+                        <p className="text-[9px] text-[#8A97B8] uppercase tracking-wider font-semibold">Loyalty</p>
                         <p className="text-lg font-bold">{customer.loyaltyPoints}</p>
                     </div>
                 </div>
@@ -537,13 +538,13 @@ export default function CustomerCreditDetails() {
                 {/* PAYMENT SECTION */}
                 <div className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 space-y-3">
                     <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Record a payment
                         </p>
                         {totalBalance > 0 && (
                             <button
                                 onClick={() => setShowPaymentModal(true)}
-                                className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2 rounded-xl font-medium text-[13px] cursor-pointer transition shadow-sm"
+                                className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2 rounded-xl font-medium text-[13px] cursor-pointer transition shadow-sm"
                             >
                                 Pay Now
                             </button>
@@ -551,7 +552,7 @@ export default function CustomerCreditDetails() {
                     </div>
 
                     {totalBalance === 0 && (
-                        <div className="text-center py-4 text-black/40 text-sm">
+                        <div className="text-center py-4 text-[#64719A] text-sm">
                             No outstanding balance
                         </div>
                     )}
@@ -560,16 +561,16 @@ export default function CustomerCreditDetails() {
                 {/* INVOICE LIST */}
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
+                        <p className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
                             Invoices ({invoices.length})
                         </p>
-                        <span className="text-[11px] text-black/30">
+                        <span className="text-[11px] text-[#8A97B8]">
                             {invoices.filter(i => getNumber(i.BalanceAmount) > 0).length} with balance
                         </span>
                     </div>
 
                     {invoices.length === 0 && (
-                        <div className="bg-white p-10 rounded-2xl shadow-sm border border-black/5 text-center text-black/30 text-sm">
+                        <div className="bg-white p-10 rounded-2xl shadow-sm border border-black/5 text-center text-[#8A97B8] text-sm">
                             No invoices found
                         </div>
                     )}
@@ -585,7 +586,7 @@ export default function CustomerCreditDetails() {
                             <div
                                 key={inv.Id}
                                 onClick={() => navigate(`/sales/${inv.Id}`)}
-                                className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 hover:shadow-md hover:border-[#0B6E4F]/30 cursor-pointer transition"
+                                className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 hover:shadow-md hover:border-[#2F5BE8]/30 cursor-pointer transition"
                             >
                                 <div className="flex justify-between gap-3">
                                     <div className="min-w-0">
@@ -602,7 +603,7 @@ export default function CustomerCreditDetails() {
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="text-[12px] text-black/40 mt-0.5">
+                                        <p className="text-[12px] text-[#64719A] mt-0.5">
                                             {new Date(inv.CreatedAt).toLocaleDateString('en-US', {
                                                 year: 'numeric',
                                                 month: 'short',
@@ -614,14 +615,14 @@ export default function CustomerCreditDetails() {
                                     </div>
 
                                     <div className="text-right space-y-0.5 shrink-0">
-                                        <p className="text-[12px] text-black/50">
-                                            Total <span className="font-mono text-[#14181C] ml-1">Rs {formatNumber(totalAmount)}</span>
+                                        <p className="text-[12px] text-[#55628A]">
+                                            Total <span className="font-mono text-[#0F1B33] ml-1">Rs {money(formatNumber(totalAmount))}</span>
                                         </p>
-                                        <p className="text-[12px] text-black/50">
-                                            Paid <span className="font-mono text-[#0B6E4F] ml-1">Rs {formatNumber(paidAmount)}</span>
+                                        <p className="text-[12px] text-[#55628A]">
+                                            Paid <span className="font-mono text-[#2F5BE8] ml-1">Rs {money(formatNumber(paidAmount))}</span>
                                         </p>
-                                        <p className={`text-[15px] font-bold font-mono ${balanceAmount > 0 ? "text-red-600" : "text-[#0B6E4F]"}`}>
-                                            Rs {formatNumber(balanceAmount)}
+                                        <p className={`text-[15px] font-bold font-mono ${balanceAmount > 0 ? "text-red-600" : "text-[#2F5BE8]"}`}>
+                                            Rs {money(formatNumber(balanceAmount))}
                                         </p>
                                     </div>
                                 </div>
@@ -638,7 +639,7 @@ export default function CustomerCreditDetails() {
                 <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 z-50 overflow-y-auto">
                     <div className="bg-white rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-4 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <h2 className="text-lg font-semibold text-[#14181C]">
+                            <h2 className="text-lg font-semibold text-[#0F1B33]">
                                 Record Payment
                             </h2>
                             <button
@@ -646,7 +647,7 @@ export default function CustomerCreditDetails() {
                                     setShowPaymentModal(false);
                                     resetPaymentModal();
                                 }}
-                                className="text-black/30 hover:text-black/60"
+                                className="text-[#8A97B8] hover:text-[#47547A]"
                             >
                                 ✕
                             </button>
@@ -655,13 +656,13 @@ export default function CustomerCreditDetails() {
                         {/* Customer info */}
                         <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm space-y-1">
                             <div className="flex justify-between">
-                                <span className="text-black/60">Customer</span>
+                                <span className="text-[#47547A]">Customer</span>
                                 <span className="font-medium">{customer.name}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-black/60">Outstanding</span>
+                                <span className="text-[#47547A]">Outstanding</span>
                                 <span className="font-bold text-red-600">
-                                    Rs {formatNumber(totalBalance)}
+                                    Rs {money(formatNumber(totalBalance))}
                                 </span>
                             </div>
                         </div>
@@ -671,7 +672,7 @@ export default function CustomerCreditDetails() {
                             <button
                                 onClick={() => setPaymentMethod("cash")}
                                 className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${paymentMethod === "cash"
-                                    ? "bg-[#0B6E4F] text-white"
+                                    ? "bg-[#2F5BE8] text-white"
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -681,7 +682,7 @@ export default function CustomerCreditDetails() {
                             <button
                                 onClick={() => setPaymentMethod("cheque")}
                                 className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${paymentMethod === "cheque"
-                                    ? "bg-[#4338CA] text-white"
+                                    ? "bg-[#3A5CEB] text-white"
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -693,7 +694,7 @@ export default function CustomerCreditDetails() {
                         {paymentMethod === "cash" && (
                             <div className="space-y-3">
                                 <div>
-                                    <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                    <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                         Payment Amount
                                     </label>
                                     <input
@@ -703,20 +704,20 @@ export default function CustomerCreditDetails() {
                                         value={amount}
                                         onChange={(e) => setAmount(e.target.value)}
                                         placeholder="Enter amount"
-                                        className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                     />
                                     <button
                                         type="button"
                                         onClick={() => setAmount(totalBalance)}
-                                        className="mt-1 text-xs text-[#0B6E4F] font-medium hover:underline"
+                                        className="mt-1 text-xs text-[#2F5BE8] font-medium hover:underline"
                                     >
-                                        Pay full balance (Rs {formatNumber(totalBalance)})
+                                        Pay full balance (Rs {money(formatNumber(totalBalance))})
                                     </button>
                                 </div>
 
                                 <button
                                     onClick={handlePayCredit}
-                                    className="w-full bg-[#0B6E4F] hover:bg-[#0A5F44] text-white p-3 rounded-xl font-semibold transition"
+                                    className="w-full bg-[#2F5BE8] hover:bg-[#2447C7] text-white p-3 rounded-xl font-semibold transition"
                                 >
                                     Record Cash Payment
                                 </button>
@@ -732,7 +733,7 @@ export default function CustomerCreditDetails() {
                                         type="button"
                                         onClick={() => setChequeMode("auto")}
                                         className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${chequeMode === "auto"
-                                            ? "bg-[#4338CA] text-white"
+                                            ? "bg-[#3A5CEB] text-white"
                                             : "text-gray-600 hover:bg-gray-100"
                                             }`}
                                     >
@@ -743,7 +744,7 @@ export default function CustomerCreditDetails() {
                                         type="button"
                                         onClick={() => setChequeMode("select")}
                                         className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${chequeMode === "select"
-                                            ? "bg-[#4338CA] text-white"
+                                            ? "bg-[#3A5CEB] text-white"
                                             : "text-gray-600 hover:bg-gray-100"
                                             }`}
                                     >
@@ -755,7 +756,7 @@ export default function CustomerCreditDetails() {
                                 {chequeMode === "select" && (
                                     <div>
                                         <div className="flex justify-between items-center mb-1">
-                                            <label className="text-[13px] text-black/60 font-medium">
+                                            <label className="text-[13px] text-[#47547A] font-medium">
                                                 Select Invoices
                                             </label>
                                             <button
@@ -770,7 +771,7 @@ export default function CustomerCreditDetails() {
                                                         allSelected ? [] : unpaid.map((i) => i.Id)
                                                     );
                                                 }}
-                                                className="text-xs text-[#4338CA] font-medium hover:underline"
+                                                className="text-xs text-[#3A5CEB] font-medium hover:underline"
                                             >
                                                 {selectedInvoiceIds.length ===
                                                     invoices.filter((i) => getNumber(i.BalanceAmount) > 0)
@@ -780,10 +781,10 @@ export default function CustomerCreditDetails() {
                                             </button>
                                         </div>
 
-                                        <div className="border border-black/10 rounded-xl max-h-56 overflow-y-auto bg-[#FAFAF8]">
+                                        <div className="border border-black/10 rounded-xl max-h-56 overflow-y-auto bg-[#F4F7FF]">
                                             {invoices.filter((i) => getNumber(i.BalanceAmount) > 0)
                                                 .length === 0 ? (
-                                                <p className="p-4 text-center text-sm text-black/40">
+                                                <p className="p-4 text-center text-sm text-[#64719A]">
                                                     No unpaid invoices
                                                 </p>
                                             ) : (
@@ -821,20 +822,20 @@ export default function CustomerCreditDetails() {
                                                                             );
                                                                         }
                                                                     }}
-                                                                    className="w-4 h-4 accent-[#4338CA]"
+                                                                    className="w-4 h-4 accent-[#3A5CEB]"
                                                                 />
                                                                 <div className="flex-1">
                                                                     <p className="font-mono text-sm font-medium">
                                                                         {inv.InvoiceNumber}
                                                                     </p>
-                                                                    <p className="text-xs text-black/40">
+                                                                    <p className="text-xs text-[#64719A]">
                                                                         {new Date(
                                                                             inv.CreatedAt
                                                                         ).toLocaleDateString()}
                                                                     </p>
                                                                 </div>
                                                                 <span className="font-mono font-semibold text-red-600 text-sm">
-                                                                    Rs {formatNumber(balance)}
+                                                                    Rs {money(formatNumber(balance))}
                                                                 </span>
                                                             </label>
                                                         );
@@ -846,7 +847,7 @@ export default function CustomerCreditDetails() {
 
                                 {/* Amount */}
                                 <div>
-                                    <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                    <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                         Cheque Amount *
                                     </label>
                                     <input
@@ -858,22 +859,22 @@ export default function CustomerCreditDetails() {
                                             setChequeAmountInput(Number(e.target.value))
                                         }
                                         placeholder="Enter cheque amount"
-                                        className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                        className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                                     />
                                     {chequeMode === "select" && selectedInvoiceIds.length > 0 && (
                                         <button
                                             type="button"
                                             onClick={() => setChequeAmountInput(chequeTotal)}
-                                            className="mt-1 text-xs text-[#4338CA] font-medium hover:underline"
+                                            className="mt-1 text-xs text-[#3A5CEB] font-medium hover:underline"
                                         >
-                                            Set to selected total (Rs {formatNumber(chequeTotal)})
+                                            Set to selected total (Rs {money(formatNumber(chequeTotal))})
                                         </button>
                                     )}
                                     {chequeMode === "auto" && (
                                         <button
                                             type="button"
                                             onClick={() => setChequeAmountInput(totalBalance)}
-                                            className="mt-1 text-xs text-[#4338CA] font-medium hover:underline"
+                                            className="mt-1 text-xs text-[#3A5CEB] font-medium hover:underline"
                                         >
                                             Set to full outstanding (Rs{" "}
                                             {formatNumber(totalBalance)})
@@ -933,7 +934,7 @@ export default function CustomerCreditDetails() {
                                                                     {r.invoice}
                                                                 </span>
                                                                 <span className="font-mono">
-                                                                    Rs {formatNumber(r.alloc)}
+                                                                    Rs {money(formatNumber(r.alloc))}
                                                                 </span>
                                                             </div>
                                                         ))}
@@ -941,7 +942,7 @@ export default function CustomerCreditDetails() {
                                                             <div className="flex justify-between text-[12px] text-amber-700 font-semibold border-t border-blue-200 pt-1 mt-1">
                                                                 <span>→ Advance (pending)</span>
                                                                 <span className="font-mono">
-                                                                    Rs {formatNumber(advance)}
+                                                                    Rs {money(formatNumber(advance))}
                                                                 </span>
                                                             </div>
                                                         )}
@@ -954,7 +955,7 @@ export default function CustomerCreditDetails() {
                                 {/* Cheque fields */}
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                        <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                             Cheque Number *
                                         </label>
                                         <input
@@ -962,24 +963,24 @@ export default function CustomerCreditDetails() {
                                             value={chequeNumber}
                                             onChange={(e) => setChequeNumber(e.target.value)}
                                             placeholder="e.g. 123456"
-                                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl font-mono text-sm outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                        <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                             Cheque Date *
                                         </label>
                                         <input
                                             type="date"
                                             value={chequeDate}
                                             onChange={(e) => setChequeDate(e.target.value)}
-                                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                            className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="text-[13px] text-black/60 font-medium block mb-1">
+                                    <label className="text-[13px] text-[#47547A] font-medium block mb-1">
                                         Note (optional)
                                     </label>
                                     <input
@@ -987,7 +988,7 @@ export default function CustomerCreditDetails() {
                                         value={chequeNote}
                                         onChange={(e) => setChequeNote(e.target.value)}
                                         placeholder="Any remarks…"
-                                        className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                        className="w-full border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#3A5CEB]/30 focus:border-[#3A5CEB] transition"
                                     />
                                 </div>
 
@@ -999,7 +1000,7 @@ export default function CustomerCreditDetails() {
                                         !chequeNumber.trim() ||
                                         !chequeDate
                                     }
-                                    className="w-full bg-[#4338CA] hover:bg-[#372FA6] text-white p-3 rounded-xl font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full bg-[#3A5CEB] hover:bg-[#2B44C4] text-white p-3 rounded-xl font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {chequeSubmitting
                                         ? "Recording..."
@@ -1019,16 +1020,16 @@ export default function CustomerCreditDetails() {
                         {/* Header */}
                         <div className="p-4 sm:p-5 border-b border-black/5 flex items-center justify-between">
                             <div>
-                                <h2 className="text-lg font-semibold text-[#14181C]">
+                                <h2 className="text-lg font-semibold text-[#0F1B33]">
                                     Customer Ledger
                                 </h2>
-                                <p className="text-[12px] text-black/40 mt-0.5">
+                                <p className="text-[12px] text-[#64719A] mt-0.5">
                                     {customer.name} • {customer.phone}
                                 </p>
                             </div>
                             <button
                                 onClick={() => setShowLedgerModal(false)}
-                                className="text-black/30 hover:text-black/60 transition text-lg leading-none"
+                                className="text-[#8A97B8] hover:text-[#47547A] transition text-lg leading-none"
                             >
                                 ✕
                             </button>
@@ -1047,21 +1048,21 @@ export default function CustomerCreditDetails() {
                             {!ledgerLoading && ledger && (
                                 <>
                                     {/* Summary cards */}
-                                    <div className="grid grid-cols-3 gap-3">
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div className="bg-orange-50 border border-orange-200 rounded-xl p-3">
-                                            <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                                            <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                                 Total Invoiced
                                             </p>
                                             <p className="font-mono font-bold text-[15px] text-orange-700 mt-1">
-                                                Rs {ledger.summary.totalCredit.toLocaleString()}
+                                                Rs {ledger.summary.totalCredit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                         <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-                                            <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                                            <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                                 Total Paid
                                             </p>
                                             <p className="font-mono font-bold text-[15px] text-emerald-700 mt-1">
-                                                Rs {ledger.summary.totalDebit.toLocaleString()}
+                                                Rs {ledger.summary.totalDebit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                         <div
@@ -1070,7 +1071,7 @@ export default function CustomerCreditDetails() {
                                                 : "bg-emerald-50 border-emerald-200"
                                                 }`}
                                         >
-                                            <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
+                                            <p className="text-[10px] font-semibold tracking-widest text-[#64719A] uppercase">
                                                 Balance
                                             </p>
                                             <p
@@ -1079,14 +1080,14 @@ export default function CustomerCreditDetails() {
                                                     : "text-emerald-700"
                                                     }`}
                                             >
-                                                Rs {ledger.summary.balance.toLocaleString()}
+                                                Rs {ledger.summary.balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                     </div>
 
                                     {/* Ledger table */}
                                     {ledger.entries.length === 0 ? (
-                                        <div className="py-10 text-center text-black/30 text-sm">
+                                        <div className="py-10 text-center text-[#8A97B8] text-sm">
                                             No ledger entries yet
                                         </div>
                                     ) : (
@@ -1095,19 +1096,19 @@ export default function CustomerCreditDetails() {
                                                 <table className="w-full text-[13px]">
                                                     <thead className="bg-gray-50 border-b border-black/5">
                                                         <tr>
-                                                            <th className="px-3 py-2.5 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                                            <th className="px-3 py-2.5 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Date
                                                             </th>
-                                                            <th className="px-3 py-2.5 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                                            <th className="px-3 py-2.5 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Type
                                                             </th>
-                                                            <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                                            <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Debit
                                                             </th>
-                                                            <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                                            <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Credit
                                                             </th>
-                                                            <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-black/40">
+                                                            <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Balance
                                                             </th>
                                                         </tr>
@@ -1121,9 +1122,9 @@ export default function CustomerCreditDetails() {
                                                                 return (
                                                                     <tr
                                                                         key={e.id}
-                                                                        className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                                                        className="border-b border-black/5 last:border-0 hover:bg-[#F4F7FF] transition"
                                                                     >
-                                                                        <td className="px-3 py-2.5 text-black/60 whitespace-nowrap">
+                                                                        <td className="px-3 py-2.5 text-[#47547A] whitespace-nowrap">
                                                                             {new Date(e.date).toLocaleDateString("en-GB", {
                                                                                 day: "2-digit",
                                                                                 month: "short",
@@ -1139,21 +1140,21 @@ export default function CustomerCreditDetails() {
                                                                         </td>
                                                                         <td className="px-3 py-2.5 text-right font-mono text-emerald-600">
                                                                             {e.debit > 0
-                                                                                ? `Rs ${e.debit.toLocaleString()}`
+                                                                                ? `Rs ${e.debit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                                                                                 : "—"}
                                                                         </td>
                                                                         <td className="px-3 py-2.5 text-right font-mono text-orange-600">
                                                                             {e.credit > 0
-                                                                                ? `Rs ${e.credit.toLocaleString()}`
+                                                                                ? `Rs ${e.credit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                                                                                 : "—"}
                                                                         </td>
                                                                         <td
                                                                             className={`px-3 py-2.5 text-right font-mono font-semibold ${running > 0
                                                                                 ? "text-red-600"
-                                                                                : "text-black/60"
+                                                                                : "text-[#47547A]"
                                                                                 }`}
                                                                         >
-                                                                            Rs {running.toLocaleString()}
+                                                                            Rs {running.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                                         </td>
                                                                     </tr>
                                                                 );
@@ -1165,7 +1166,7 @@ export default function CustomerCreditDetails() {
                                         </div>
                                     )}
 
-                                    <p className="text-[11px] text-black/40 text-center italic">
+                                    <p className="text-[11px] text-[#64719A] text-center italic">
                                         Credit increases what the customer owes • Debit reduces it
                                     </p>
                                 </>
@@ -1176,7 +1177,7 @@ export default function CustomerCreditDetails() {
                         <div className="p-4 border-t border-black/5 flex justify-end">
                             <button
                                 onClick={() => setShowLedgerModal(false)}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition"
+                                className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] transition"
                             >
                                 Close
                             </button>
