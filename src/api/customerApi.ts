@@ -310,6 +310,8 @@ export interface LedgerEntry {
     credit: number;
     saleId: string | null;
     saleReturnId: string | null;
+    invoiceNumber: string | null;
+    description: string;
 }
 
 export interface CustomerLedger {
@@ -350,6 +352,44 @@ export const getCustomerLedger = async (
             credit: Number(e.Credit || 0),
             saleId: e.SaleId || null,
             saleReturnId: e.SaleReturnId || null,
+            invoiceNumber: e.InvoiceNumber || null,
+            description: e.Description || e.Type || "",
         })),
     };
 };
+
+// Download the customer ledger as Excel or PDF.
+const downloadLedgerFile = async (
+    customerId: string,
+    format: "excel" | "pdf",
+    fallbackName: string,
+) => {
+    const res = await api.post(`/customer-ledger/${customerId}/export/${format}`, null, {
+        responseType: "blob",
+    });
+
+    const blob = new Blob([res.data], {
+        type:
+            format === "pdf"
+                ? "application/pdf"
+                : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+
+    const disposition = (res.headers["content-disposition"] as string) || "";
+    const match = disposition.match(/filename="?([^"]+)"?/);
+    link.download = match ? match[1] : fallbackName;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => window.URL.revokeObjectURL(url), 5000);
+};
+
+export const exportCustomerLedgerToExcel = (customerId: string) =>
+    downloadLedgerFile(customerId, "excel", "customer_ledger.xlsx");
+
+export const exportCustomerLedgerToPDF = (customerId: string) =>
+    downloadLedgerFile(customerId, "pdf", "customer_ledger.pdf");

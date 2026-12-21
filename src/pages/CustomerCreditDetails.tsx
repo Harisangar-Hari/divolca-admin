@@ -3,7 +3,7 @@ import { money } from "../utils/money";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useToast } from "../store/toastStore";
-import { getCustomerById, getCustomerInvoices, getCustomerLedger, payCustomerCredit, type CustomerLedger } from "../api/customerApi";
+import { getCustomerById, getCustomerInvoices, getCustomerLedger, payCustomerCredit, exportCustomerLedgerToExcel, exportCustomerLedgerToPDF, type CustomerLedger } from "../api/customerApi";
 import {  recordChequeWithAmount } from "../api/creditChequeApi";
 import { useNavigate } from "react-router-dom";
 
@@ -85,6 +85,7 @@ export default function CustomerCreditDetails() {
     const [showLedgerModal, setShowLedgerModal] = useState(false);
     const [ledger, setLedger] = useState<CustomerLedger | null>(null);
     const [ledgerLoading, setLedgerLoading] = useState(false);
+    const [ledgerExporting, setLedgerExporting] = useState<"excel" | "pdf" | null>(null);
 
 
     const navigate = useNavigate();
@@ -108,6 +109,22 @@ export default function CustomerCreditDetails() {
         }
     };
 
+    const handleLedgerExport = async (format: "excel" | "pdf") => {
+        if (!id) return;
+        try {
+            setLedgerExporting(format);
+            if (format === "excel") {
+                await exportCustomerLedgerToExcel(id);
+            } else {
+                await exportCustomerLedgerToPDF(id);
+            }
+        } catch (error: any) {
+            showToast("Failed to export ledger", "error");
+        } finally {
+            setLedgerExporting(null);
+        }
+    };
+
     const getLedgerTypeBadge = (type: string) => {
         const map: Record<string, { label: string; color: string }> = {
             SALE: { label: "Sale", color: "bg-orange-100 text-orange-700" },
@@ -118,8 +135,12 @@ export default function CustomerCreditDetails() {
             CHEQUE_PENDING: { label: "Cheque (Pending)", color: "bg-amber-100 text-amber-700" },
             CHEQUE_BOUNCED: { label: "Cheque (Bounced)", color: "bg-red-100 text-red-700" },
             CHEQUE_CLEARED: { label: "Cheque Cleared", color: "bg-emerald-100 text-emerald-800" },
+            CHEQUE_ADVANCE_CLEARED: { label: "Advance Cleared", color: "bg-emerald-100 text-emerald-800" },
+            CHEQUE_ADVANCE_BOUNCED: { label: "Advance Bounced", color: "bg-red-100 text-red-700" },
+            EDIT_ADJUSTMENT: { label: "Adjustment", color: "bg-gray-100 text-gray-700" },
         };
-        return map[type] || { label: type, color: "bg-gray-100 text-gray-600" };
+        const base = (type || "").split(/[\s(]/)[0];
+        return map[base] || { label: type, color: "bg-gray-100 text-gray-600" };
     };
 
     const formatNumber = (value: any): string => {
@@ -1102,6 +1123,9 @@ export default function CustomerCreditDetails() {
                                                             <th className="px-3 py-2.5 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Type
                                                             </th>
+                                                            <th className="px-3 py-2.5 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
+                                                                Description
+                                                            </th>
                                                             <th className="px-3 py-2.5 text-right font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                                                 Debit
                                                             </th>
@@ -1137,6 +1161,9 @@ export default function CustomerCreditDetails() {
                                                                             >
                                                                                 {badge.label}
                                                                             </span>
+                                                                        </td>
+                                                                        <td className="px-3 py-2.5 text-[#33405F] min-w-[180px]">
+                                                                            {e.description}
                                                                         </td>
                                                                         <td className="px-3 py-2.5 text-right font-mono text-emerald-600">
                                                                             {e.debit > 0
@@ -1174,7 +1201,23 @@ export default function CustomerCreditDetails() {
                         </div>
 
                         {/* Footer */}
-                        <div className="p-4 border-t border-black/5 flex justify-end">
+                        <div className="p-4 border-t border-black/5 flex items-center justify-between gap-3 flex-wrap">
+                            <div className="flex items-center gap-2">
+                                <button
+                                    onClick={() => handleLedgerExport("excel")}
+                                    disabled={ledgerExporting !== null || ledgerLoading || !ledger}
+                                    className="px-4 py-2.5 bg-white border border-[#D6E0F5] hover:bg-[#EDF2FF] text-[#2F5BE8] rounded-xl font-semibold text-[13px] transition disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    {ledgerExporting === "excel" ? "Preparing..." : "Export Excel"}
+                                </button>
+                                <button
+                                    onClick={() => handleLedgerExport("pdf")}
+                                    disabled={ledgerExporting !== null || ledgerLoading || !ledger}
+                                    className="px-4 py-2.5 bg-white border border-[#D6E0F5] hover:bg-[#EDF2FF] text-[#2F5BE8] rounded-xl font-semibold text-[13px] transition disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    {ledgerExporting === "pdf" ? "Preparing..." : "Export PDF"}
+                                </button>
+                            </div>
                             <button
                                 onClick={() => setShowLedgerModal(false)}
                                 className="px-4 py-2.5 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[14px] transition"
