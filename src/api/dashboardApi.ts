@@ -12,9 +12,14 @@ export const getSalesTrend = async () => {
   return res.data;
 };
 
-// TOP PRODUCTS
-export const getTopProducts = async () => {
-  const res = await api.get("/dashboard/top-products");
+// TOP PRODUCTS (PRODUCT-WISE SALES)
+export const getTopProducts = async (startDate?: string, endDate?: string) => {
+  const res = await api.get("/dashboard/top-products", {
+    params: {
+      ...(startDate ? { startDate } : {}),
+      ...(endDate ? { endDate } : {}),
+    },
+  });
   return res.data;
 };
 export const getLowStockProducts = async () => {

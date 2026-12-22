@@ -31,6 +31,9 @@ export default function Dashboard() {
   const [topProducts, setTopProducts] = useState<any[]>([]);
   const [lowStock, setLowStock] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [productFrom, setProductFrom] = useState("");
+  const [productTo, setProductTo] = useState("");
+  const [productsLoading, setProductsLoading] = useState(false);
 
   useEffect(() => {
     loadData();
@@ -50,9 +53,28 @@ export default function Dashboard() {
     setTrend(res);
   };
 
-  const loadTopProducts = async () => {
-    const res = await getTopProducts();
-    setTopProducts(res);
+  const loadTopProducts = async (startDate?: string, endDate?: string) => {
+    setProductsLoading(true);
+    try {
+      const res = await getTopProducts(startDate, endDate);
+      setTopProducts(res);
+    } finally {
+      setProductsLoading(false);
+    }
+  };
+
+  const applyProductFilter = () => {
+    if (productFrom && productTo && productFrom > productTo) {
+      alert("From date must be before or equal to To date");
+      return;
+    }
+    loadTopProducts(productFrom || undefined, productTo || undefined);
+  };
+
+  const resetProductFilter = () => {
+    setProductFrom("");
+    setProductTo("");
+    loadTopProducts();
   };
 
   const loadLowStock = async () => {
@@ -60,6 +82,15 @@ export default function Dashboard() {
     setLowStock(res); // ✅ IMPORTANT FIX
     console.log("Low stock products:", res); // Log the low stock products to verify
   };
+
+  const totalQty = topProducts.reduce(
+    (sum, p) => sum + Number(p.quantity || 0),
+    0
+  );
+  const totalRevenue = topProducts.reduce(
+    (sum, p) => sum + Number(p.revenue || 0),
+    0
+  );
 
   if (loading) {
     return (
@@ -140,29 +171,98 @@ export default function Dashboard() {
           </ResponsiveContainer>
         </div>
 
-        {/* TOP PRODUCTS */}
+        {/* PRODUCT-WISE SALES */}
         <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-black/5">
-          <h2 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase mb-2">
-            Top selling products
-          </h2>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-4">
+            <div>
+              <h2 className="text-[11px] font-semibold tracking-widest text-[#64719A] uppercase">
+                Product-wise sales
+              </h2>
+              {!productsLoading && topProducts.length > 0 && (
+                <p className="text-xs text-[#64719A] mt-1">
+                  {topProducts.length} products | {totalQty} items | Rs{" "}
+                  {totalRevenue.toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </p>
+              )}
+            </div>
 
-          {topProducts.length === 0 ? (
+            <div className="flex flex-wrap items-end gap-2">
+              <div>
+                <label className="text-xs font-semibold text-gray-600 block mb-1">
+                  From date
+                </label>
+                <input
+                  type="date"
+                  value={productFrom}
+                  onChange={(e) => setProductFrom(e.target.value)}
+                  className="border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-gray-600 block mb-1">
+                  To date
+                </label>
+                <input
+                  type="date"
+                  value={productTo}
+                  onChange={(e) => setProductTo(e.target.value)}
+                  className="border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
+                />
+              </div>
+              <button
+                onClick={applyProductFilter}
+                disabled={productsLoading}
+                className="bg-[#2F5BE8] hover:bg-[#2447C7] text-white px-4 py-2 rounded-xl font-medium text-sm transition disabled:opacity-50"
+              >
+                Apply
+              </button>
+              <button
+                onClick={resetProductFilter}
+                disabled={productsLoading}
+                className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-medium text-sm transition disabled:opacity-50"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          {productsLoading ? (
+            <div className="space-y-2 py-2">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="h-9 rounded-lg bg-black/5 animate-pulse" />
+              ))}
+            </div>
+          ) : topProducts.length === 0 ? (
             <div className="py-8 text-center text-[#8A97B8] text-sm">
-              No sales data yet
+              {productFrom || productTo
+                ? "No sales data for this date range"
+                : "No sales data yet"}
             </div>
           ) : (
-            <div className="divide-y divide-dashed divide-black/10">
+            <div className="max-h-96 overflow-y-auto divide-y divide-dashed divide-black/10">
               {topProducts.map((p, i) => (
-                <div key={i} className="flex items-center justify-between py-2.5">
-                  <div className="flex items-center gap-3">
+                <div key={p.id || i} className="flex items-center justify-between gap-3 py-2.5">
+                  <div className="flex items-center gap-3 min-w-0">
                     <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#EDF2FF] text-[11px] font-mono font-semibold text-[#55628A] shrink-0">
                       {i + 1}
                     </span>
-                    <span className="text-[14px]">{p.name}</span>
+                    <span className="text-[14px] truncate">{p.name}</span>
                   </div>
-                  <span className="font-mono font-semibold text-[13px] text-[#2F5BE8]">
-                    {p.quantity} sold
-                  </span>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <span className="font-mono text-[13px] text-[#64719A]">
+                      {p.quantity} sold
+                    </span>
+                    <span className="font-mono font-semibold text-[13px] text-[#2F5BE8]">
+                      Rs{" "}
+                      {Number(p.revenue).toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
