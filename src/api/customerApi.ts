@@ -18,6 +18,7 @@ export const getCreditCustomers = async () => {
         country: c.Country || "",
         companyName: c.CompanyName || "",
         customerType: c.CustomerType || "RETAIL",
+        route: c.Route || "Jaffna",
         creditLimit: Number(c.CreditLimit || 0),
         creditBalance: Number(c.CreditBalance || 0),
         availableCredit: Number(c.AvailableCredit || 0),
@@ -56,6 +57,7 @@ export const getCustomerById = async (id: string) => {
         state: res.data.State || "",
         postalCode: res.data.PostalCode || "",
         country: res.data.Country || "",
+        route: res.data.Route || "Jaffna",
         alternativePhone: res.data.AlternativePhone || "",
         companyName: res.data.CompanyName || "",
         taxNumber: res.data.TaxNumber || "",
@@ -137,6 +139,7 @@ export const createCustomer = async (data: {
     state?: string;
     postalCode?: string;
     country?: string;
+    route?: string;
     alternativePhone?: string;
     creditLimit?: number | string;
     companyName?: string;
@@ -165,6 +168,7 @@ export const createCustomer = async (data: {
         State: data.state || null,
         PostalCode: data.postalCode || null,
         Country: data.country || "Bangladesh",
+        Route: data.route || "Jaffna",
         AlternativePhone: data.alternativePhone || null,
         CreditLimit: creditLimitValue,
         CompanyName: data.companyName || null,
@@ -236,6 +240,7 @@ export const updateCustomer = async (id: string, data: {
     state?: string;
     postalCode?: string;
     country?: string;
+    route?: string;
     alternativePhone?: string;
     creditLimit?: number;
     companyName?: string;
@@ -257,6 +262,7 @@ export const updateCustomer = async (id: string, data: {
         State: data.state,
         PostalCode: data.postalCode,
         Country: data.country,
+        Route: data.route,
         AlternativePhone: data.alternativePhone,
         CreditLimit: data.creditLimit,
         CompanyName: data.companyName,

@@ -19,6 +19,7 @@ interface Customer {
     state?: string;
     postalCode?: string;
     country?: string;
+    route?: string;
     alternativePhone?: string;
     companyName?: string;
     taxNumber?: string;
@@ -379,6 +380,7 @@ export default function CustomerCreditDetails() {
                                 <span className="font-mono">{customer.phone}</span>
                                 {customer.email && <span>• {customer.email}</span>}
                                 {customer.companyName && <span>• {customer.companyName}</span>}
+                                {customer.route && <span>• Route: {customer.route}</span>}
                             </div>
                         </div>
                         <button

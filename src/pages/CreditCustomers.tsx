@@ -18,6 +18,7 @@ interface CustomerCredit {
     city?: string;
     state?: string;
     country?: string;
+    route?: string;
     companyName?: string;
     customerType: string;
     creditLimit: number;
@@ -56,6 +57,7 @@ export default function CreditCustomers() {
         state: "jaffna",
         postalCode: "40000",
         country: "Srilanka",
+        route: "Jaffna",
         alternativePhone: "",
         companyName: "",
         taxNumber: "",
@@ -222,6 +224,7 @@ export default function CreditCustomers() {
             state: "jaffna",
             postalCode: "40000",
             country: "Srilanka",
+            route: "Jaffna",
             alternativePhone: "",
             companyName: "",
             taxNumber: "",
@@ -247,6 +250,7 @@ export default function CreditCustomers() {
             state: customer.state || "jaffna",
             postalCode: customer.postalCode || "40000",
             country: customer.country || "Srilanka",
+            route: customer.route || "Jaffna",
             alternativePhone: "",
             companyName: customer.companyName || "",
             taxNumber: "",
@@ -277,6 +281,7 @@ export default function CreditCustomers() {
                     state: formData.state || undefined,
                     postalCode: formData.postalCode || undefined,
                     country: formData.country || "Srilanka",
+                    route: formData.route || "Jaffna",
                     alternativePhone: formData.alternativePhone || undefined,
                     creditLimit: formData.creditLimit,
                     companyName: formData.companyName || undefined,
@@ -299,6 +304,7 @@ export default function CreditCustomers() {
                     state: formData.state || undefined,
                     postalCode: formData.postalCode || undefined,
                     country: formData.country || "Srilanka",
+                    route: formData.route || "Jaffna",
                     alternativePhone: formData.alternativePhone || undefined,
                     creditLimit: formData.creditLimit,
                     companyName: formData.companyName || undefined,
@@ -322,6 +328,7 @@ export default function CreditCustomers() {
                 state: "jaffna",
                 postalCode: "40000",
                 country: "Srilanka",
+            route: "Jaffna",
                 alternativePhone: "",
                 companyName: "",
                 taxNumber: "",
@@ -568,6 +575,7 @@ export default function CreditCustomers() {
                                         {c.email && <span className="hidden xs:inline">• {c.email}</span>}
                                         {c.companyName && <span className="hidden sm:inline">• {c.companyName}</span>}
                                         {c.city && <span className="hidden md:inline">• {c.city}</span>}
+                                        {c.route && <span className="hidden md:inline">• Route: {c.route}</span>}
                                     </div>
                                 </div>
                             </div>
@@ -787,6 +795,19 @@ export default function CreditCustomers() {
                                     value={formData.country}
                                     onChange={handleInputChange}
                                     placeholder="Srilanka"
+                                    className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
+                                />
+                            </div>
+
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[13px] text-[#47547A] font-medium">
+                                    Route
+                                </label>
+                                <input
+                                    name="route"
+                                    value={formData.route}
+                                    onChange={handleInputChange}
+                                    placeholder="Jaffna"
                                     className="w-full border border-black/10 bg-[#F4F7FF] rounded-xl p-2.5 sm:p-3 text-[13px] sm:text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>

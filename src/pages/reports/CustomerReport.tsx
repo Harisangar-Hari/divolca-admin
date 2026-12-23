@@ -58,6 +58,7 @@ export default function CustomerReport() {
     const [search, setSearch] = useState("");
     const [typeFilter, setTypeFilter] = useState("ALL");
     const [bucketFilter, setBucketFilter] = useState("ALL");
+    const [routeFilter, setRouteFilter] = useState("ALL");
 
     useEffect(() => {
         load();
@@ -82,21 +83,35 @@ export default function CustomerReport() {
         }
     };
 
+    const routeOptions = useMemo(() => {
+        const set = new Set<string>();
+        customers.forEach((c) => {
+            if (c.CustomerRoute) set.add(c.CustomerRoute);
+        });
+        invoices.forEach((inv) => {
+            if (inv.CustomerRoute) set.add(inv.CustomerRoute);
+        });
+        return Array.from(set).sort();
+    }, [customers, invoices]);
+
     // ---------------- Summary derived ----------------
     const filteredCustomers = useMemo(() => {
         const q = search.toLowerCase().trim();
         return customers.filter((c) => {
             const matchesType =
                 typeFilter === "ALL" || c.CustomerType === typeFilter;
+            const matchesRoute =
+                routeFilter === "ALL" || c.CustomerRoute === routeFilter;
             const matchesSearch =
                 !q ||
                 c.CustomerName.toLowerCase().includes(q) ||
                 c.CustomerPhone.includes(q) ||
                 (c.CustomerEmail || "").toLowerCase().includes(q) ||
-                (c.CustomerAddress || "").toLowerCase().includes(q);
-            return matchesType && matchesSearch;
+                (c.CustomerAddress || "").toLowerCase().includes(q) ||
+                (c.CustomerRoute || "").toLowerCase().includes(q);
+            return matchesType && matchesRoute && matchesSearch;
         });
-    }, [customers, search, typeFilter]);
+    }, [customers, search, typeFilter, routeFilter]);
 
     const filteredSummaryTotals = useMemo(() => {
         const t = {
@@ -129,10 +144,13 @@ export default function CustomerReport() {
                 inv.InvoiceNumber.toLowerCase().includes(q) ||
                 inv.CustomerName.toLowerCase().includes(q) ||
                 inv.CustomerPhone.includes(q) ||
-                (inv.CustomerAddress || "").toLowerCase().includes(q);
+                (inv.CustomerAddress || "").toLowerCase().includes(q) ||
+                (inv.CustomerRoute || "").toLowerCase().includes(q);
             const matchesBucket =
                 bucketFilter === "ALL" || inv.Bucket === bucketFilter;
-            return matchesSearch && matchesBucket;
+            const matchesRoute =
+                routeFilter === "ALL" || inv.CustomerRoute === routeFilter;
+            return matchesSearch && matchesBucket && matchesRoute;
         });
 
         // ✅ Group by customer → then invoice date ascending within each customer
@@ -145,7 +163,7 @@ export default function CustomerReport() {
                 new Date(b.InvoiceDate).getTime()
             );
         });
-    }, [invoices, search, bucketFilter]);
+    }, [invoices, search, bucketFilter, routeFilter]);
 
     const filteredInvoiceTotals = useMemo(() => {
         const t = { TotalAmount: 0, PaidAmount: 0, BalanceAmount: 0 };
@@ -164,6 +182,7 @@ export default function CustomerReport() {
                 Customer: c.CustomerName,
                 Phone: c.CustomerPhone,
                 Address: c.CustomerAddress,
+                Route: c.CustomerRoute,
                 Type: c.CustomerType,
                 "0-30": c.days0to30,
                 "31-60": c.days31to60,
@@ -179,6 +198,7 @@ export default function CustomerReport() {
                 Customer: "TOTAL",
                 Phone: "",
                 Address: "",
+                Route: "",
                 Type: "",
                 "0-30": filteredSummaryTotals.days0to30,
                 "31-60": filteredSummaryTotals.days31to60,
@@ -192,7 +212,7 @@ export default function CustomerReport() {
 
             const ws = XLSX.utils.json_to_sheet(rows);
             ws["!cols"] = [
-                { wch: 28 }, { wch: 15 }, { wch: 35 }, { wch: 15 },
+                { wch: 28 }, { wch: 15 }, { wch: 35 }, { wch: 15 }, { wch: 15 },
                 { wch: 12 }, { wch: 12 }, { wch: 12 },
                 { wch: 12 }, { wch: 12 }, { wch: 12 },
                 { wch: 14 }, { wch: 10 },
@@ -276,6 +296,7 @@ export default function CustomerReport() {
                     Customer: customerName,
                     Phone: invoices[0]?.CustomerPhone || "",
                     Address: invoices[0]?.CustomerAddress || "",
+                    Route: invoices[0]?.CustomerRoute || "",
                     Date: "",
                     Type: "",
                     "Invoice No": "",
@@ -295,6 +316,7 @@ export default function CustomerReport() {
                         Customer: "",
                         Phone: "",
                         Address: "",
+                        Route: "",
                         Date: new Date(r.InvoiceDate).toLocaleDateString("en-GB"),
                         Type: r.PaymentMode.toUpperCase(),
                         "Invoice No": r.InvoiceNumber,
@@ -311,6 +333,7 @@ export default function CustomerReport() {
                     Customer: `${customerName} TOTAL`,
                     Phone: "",
                     Address: "",
+                    Route: "",
                     Date: "",
                     Type: "",
                     "Invoice No": `${invoices.length} invoice${invoices.length === 1 ? "" : "s"
@@ -327,6 +350,7 @@ export default function CustomerReport() {
                     Customer: "",
                     Phone: "",
                     Address: "",
+                    Route: "",
                     Date: "",
                     Type: "",
                     "Invoice No": "",
@@ -355,6 +379,7 @@ export default function CustomerReport() {
                 Customer: "GRAND TOTAL",
                 Phone: "",
                 Address: "",
+                Route: "",
                 Date: "",
                 Type: "",
                 "Invoice No": `${filteredInvoices.length} invoices`,
@@ -371,6 +396,7 @@ export default function CustomerReport() {
             // Column widths
             ws["!cols"] = [
                 { wch: 32 }, // Customer
+                { wch: 15 }, // Route
                 { wch: 15 }, // Phone
                 { wch: 35 }, // Address
                 { wch: 12 }, // Date
@@ -394,7 +420,7 @@ export default function CustomerReport() {
 
                 // Determine cell's column key
                 const header = [
-                    "Customer", "Phone", "Address", "Date", "Type",
+                    "Customer", "Route", "Phone", "Address", "Date", "Type",
                     "Invoice No", "Amount", "Pending Amount",
                     "Days", "Bucket",
                 ];
@@ -439,11 +465,13 @@ export default function CustomerReport() {
                 await exportCustomerAgingToPDF({
                     search: search.trim() || undefined,
                     customerType: typeFilter === "ALL" ? undefined : typeFilter,
+                    route: routeFilter === "ALL" ? undefined : routeFilter,
                 });
             } else {
                 await exportOutstandingInvoicesToPDF({
                     search: search.trim() || undefined,
                     bucket: bucketFilter === "ALL" ? undefined : bucketFilter,
+                    route: routeFilter === "ALL" ? undefined : routeFilter,
                 });
             }
             showToast("PDF exported successfully!", "success");
@@ -566,7 +594,7 @@ export default function CustomerReport() {
             {/* ============ FILTERS ============ */}
             <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div className={tab === "summary" ? "md:col-span-2" : ""}>
+                    <div>
                         <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                             Search
                         </label>
@@ -579,7 +607,8 @@ export default function CustomerReport() {
                         />
                     </div>
 
-                    {tab === "summary" ? (
+                                        {tab === "summary" ? (
+                        <>
                         <div>
                             <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
                                 Customer Type
@@ -596,6 +625,24 @@ export default function CustomerReport() {
                                 ))}
                             </select>
                         </div>
+                        <div>
+                            <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
+                                Route
+                            </label>
+                            <select
+                                value={routeFilter}
+                                onChange={(e) => setRouteFilter(e.target.value)}
+                                className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
+                            >
+                                <option value="ALL">ALL</option>
+                                {routeOptions.map((r) => (
+                                    <option key={r} value={r}>
+                                        {r}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        </>
                     ) : (
                         <>
                             <div>
@@ -616,33 +663,39 @@ export default function CustomerReport() {
                                     ))}
                                 </select>
                             </div>
-                            <div className="flex items-end">
-                                <button
-                                    onClick={() => {
-                                        setSearch("");
-                                        setBucketFilter("ALL");
-                                    }}
-                                    className="w-full px-4 py-2 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[13px] transition"
+                            <div>
+                                <label className="text-[11px] font-semibold text-[#55628A] uppercase tracking-widest block mb-1">
+                                    Route
+                                </label>
+                                <select
+                                    value={routeFilter}
+                                    onChange={(e) => setRouteFilter(e.target.value)}
+                                    className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 >
-                                    Reset
-                                </button>
+                                    <option value="ALL">ALL</option>
+                                    {routeOptions.map((r) => (
+                                        <option key={r} value={r}>
+                                            {r}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
                         </>
                     )}
                 </div>
 
                 <div className="flex gap-2 justify-end mt-3">
-                    {tab === "summary" && (
-                        <button
-                            onClick={() => {
-                                setSearch("");
-                                setTypeFilter("ALL");
-                            }}
-                            className="px-4 py-2 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[13px] transition"
-                        >
-                            Reset
-                        </button>
-                    )}
+                    <button
+                        onClick={() => {
+                            setSearch("");
+                            setTypeFilter("ALL");
+                            setBucketFilter("ALL");
+                            setRouteFilter("ALL");
+                        }}
+                        className="px-4 py-2 bg-[#EDF2FF] hover:bg-[#DCE6FF] text-[#33405F] rounded-xl font-medium text-[13px] transition"
+                    >
+                        Reset
+                    </button>
                     <button
                         onClick={exportPDF}
                         disabled={exportingPdf}
@@ -695,6 +748,9 @@ export default function CustomerReport() {
                                     <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Customer
                                     </th>
+                                    <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
+                                        Route
+                                    </th>
                                     <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-emerald-700">
                                         0–30
                                     </th>
@@ -722,7 +778,7 @@ export default function CustomerReport() {
                                 {filteredCustomers.length === 0 ? (
                                     <tr>
                                         <td
-                                            colSpan={8}
+                                            colSpan={9}
                                             className="px-4 py-10 text-center text-[#8A97B8]"
                                         >
                                             No customers with outstanding balances
@@ -759,6 +815,9 @@ export default function CustomerReport() {
                                                     </div>
                                                 </div>
                                             </td>
+                                            <td className="px-3 py-3 text-[12px] text-[#47547A] whitespace-nowrap">
+                                                {c.CustomerRoute || "—"}
+                                            </td>
                                             <td className={`px-3 py-3 text-right font-mono ${c.days0to30 > 0 ? "text-emerald-700 font-semibold" : "text-black/20"}`}>
                                                 {fmt(c.days0to30)}
                                             </td>
@@ -790,6 +849,7 @@ export default function CustomerReport() {
                                         <td className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-[#47547A]">
                                             Grand Total
                                         </td>
+                                        <td></td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-emerald-800">
                                             {filteredSummaryTotals.days0to30.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
@@ -830,6 +890,9 @@ export default function CustomerReport() {
                                         Customer
                                     </th>
                                     <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
+                                        Route
+                                    </th>
+                                    <th className="px-3 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
                                         Date
                                     </th>
                                     <th className="px-3 py-3 text-center font-semibold text-[11px] uppercase tracking-widest text-[#64719A]">
@@ -853,7 +916,7 @@ export default function CustomerReport() {
                                 {filteredInvoices.length === 0 ? (
                                     <tr>
                                         <td
-                                            colSpan={7}
+                                            colSpan={8}
                                             className="px-4 py-10 text-center text-[#8A97B8]"
                                         >
                                             No outstanding invoices found
@@ -877,6 +940,9 @@ export default function CustomerReport() {
                                                         {r.CustomerPhone}
                                                     </p>
                                                 )}
+                                            </td>
+                                            <td className="px-3 py-3 text-[12px] text-[#47547A] whitespace-nowrap">
+                                                {r.CustomerRoute || "—"}
                                             </td>
                                             <td className="px-3 py-3 text-[12px] text-[#47547A] whitespace-nowrap">
                                                 {new Date(
@@ -923,7 +989,7 @@ export default function CustomerReport() {
                                 <tfoot className="bg-gray-100 border-t-2 border-black/10">
                                     <tr>
                                         <td
-                                            colSpan={4}
+                                            colSpan={5}
                                             className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-[#47547A]"
                                         >
                                             Grand Total ({filteredInvoices.length} invoices)

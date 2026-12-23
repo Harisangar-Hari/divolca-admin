@@ -320,11 +320,13 @@ export const exportPurchaseToPDF = (filters?: {
 export const exportCustomerAgingToPDF = (filters?: {
     search?: string;
     customerType?: string;
+    route?: string;
 }) => downloadPdf("/reports/export/customer-aging-pdf", filters, "customer_aging_summary.pdf");
 
 export const exportOutstandingInvoicesToPDF = (filters?: {
     search?: string;
     bucket?: string;
+    route?: string;
 }) => downloadPdf("/reports/export/outstanding-invoices-pdf", filters, "outstanding_invoices.pdf");
 
 export const exportProfitLossToPDF = (filters?: {
@@ -356,6 +358,7 @@ export interface AgingCustomer {
     CustomerEmail: string | null;
     CustomerAddress: string;
     CustomerType: string;
+    CustomerRoute: string;
     CreditLimit: number;
     CreditBalance: number;
 
@@ -400,6 +403,7 @@ export const getCustomerAging = async (): Promise<AgingResponse> => {
             CustomerEmail: c.CustomerEmail || null,
             CustomerAddress: c.CustomerAddress || c.Address || c.Customers?.Address || "",
             CustomerType: c.CustomerType,
+            CustomerRoute: c.CustomerRoute || "Jaffna",
             CreditLimit: mapNum(c.CreditLimit),
             CreditBalance: mapNum(c.CreditBalance),
 
@@ -439,6 +443,7 @@ export interface OutstandingInvoice {
     CustomerPhone: string;
     CustomerAddress: string;
     CustomerType: string;
+    CustomerRoute: string;
 
     PaymentMode: string;
     IsCreditSale: boolean;
@@ -479,6 +484,7 @@ export const getOutstandingInvoices = async (): Promise<OutstandingInvoicesRespo
             CustomerPhone: r.CustomerPhone || "",
             CustomerAddress: r.CustomerAddress || r.Address || r.Customers?.Address || "",
             CustomerType: r.CustomerType || "RETAIL",
+            CustomerRoute: r.CustomerRoute || "",
 
             PaymentMode: r.PaymentMode || "cash",
             IsCreditSale: !!r.IsCreditSale,
