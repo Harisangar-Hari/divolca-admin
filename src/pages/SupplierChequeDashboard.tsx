@@ -138,7 +138,11 @@ export default function SupplierChequeDashboard() {
             }
         });
 
-        return Array.from(map.values());
+        return Array.from(map.values()).sort((a, b) => {
+            const aTime = a.chequeDate ? new Date(a.chequeDate).getTime() : Number.MAX_SAFE_INTEGER;
+            const bTime = b.chequeDate ? new Date(b.chequeDate).getTime() : Number.MAX_SAFE_INTEGER;
+            return aTime - bTime;
+        });
     };
 
     const grouped = useMemo(() => {

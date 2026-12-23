@@ -57,7 +57,12 @@ export default function CustomerCheques() {
         }));
     }, [cheques]);
 
-    const filtered = grouped
+    const filtered = [...grouped]
+        .sort((a, b) => {
+            const aTime = a.chequeDate ? new Date(a.chequeDate).getTime() : Number.MAX_SAFE_INTEGER;
+            const bTime = b.chequeDate ? new Date(b.chequeDate).getTime() : Number.MAX_SAFE_INTEGER;
+            return aTime - bTime;
+        })
         .filter((g) => g.status === tab)
         .filter((g) => {
             if (!search.trim()) return true;
