@@ -128,10 +128,11 @@ export default function PurchaseList() {
         supplierFilter,
     ]);
 
-    // ---------- Totals (from filtered set) ----------
+    // ---------- Totals (from filtered set, cancelled invoices excluded) ----------
     const totals = useMemo(() => {
         return filtered.reduce(
             (acc, p) => {
+                if (p.status === 3) return acc; // skip cancelled invoices
                 acc.grand += Number(p.grandTotal || 0);
                 acc.paid += Number(p.paidAmount || 0);
                 acc.balance += Number(p.balanceAmount || 0);
