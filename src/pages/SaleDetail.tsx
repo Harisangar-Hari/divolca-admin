@@ -355,6 +355,19 @@ export default function SaleDetail() {
 
             await editSale(id, updateData);
 
+            const nextRemark = (remark || "").trim();
+            if (nextRemark !== (sale.remark || "").trim()) {
+                try {
+                    await updateSaleRemark(id, nextRemark);
+                } catch (err: any) {
+                    showToast(err?.response?.data?.message || "Remark not saved", "error");
+                    setIsEditing(false);
+                    setIsDiscountManuallySet(false);
+                    await loadSale();
+                    return;
+                }
+            }
+
             showToast(`Invoice updated successfully`, "success");
             setIsEditing(false);
             setIsDiscountManuallySet(false);
@@ -368,6 +381,7 @@ export default function SaleDetail() {
 
     const startEditing = () => {
         setIsEditing(true);
+        setRemark(sale?.remark || "");
         setEditedItems({});
         const totalAmount = sale?.totalAmount || 0;
         const discountAmount = sale?.invoiceDiscountAmount || 0;
@@ -388,6 +402,7 @@ export default function SaleDetail() {
 
     const cancelEditing = () => {
         setIsEditing(false);
+        setRemark(sale?.remark || "");
         setEditedItems({});
         const totalAmount = sale?.totalAmount || 0;
         const discountAmount = sale?.invoiceDiscountAmount || 0;
@@ -432,22 +447,8 @@ export default function SaleDetail() {
         }
     };
 
-    const saveRemarkIfNeeded = async () => {
+    const handlePrint = () => {
         if (!sale) return;
-        const next = (remark || "").trim();
-        if (next === (sale.remark || "").trim()) return;
-        await updateSaleRemark(sale.id, next);
-        setSale((prev: any) => ({ ...prev, remark: next }));
-    };
-
-    const handlePrint = async () => {
-        if (!sale) return;
-
-        try {
-            await saveRemarkIfNeeded();
-        } catch (err: any) {
-            showToast(err?.response?.data?.message || "Remark not saved", "error");
-        }
 
         const invoiceLevelDiscount = sale.invoiceDiscountAmount || 0;
         const base = (sale.totalAmount || 0) + invoiceLevelDiscount;
@@ -489,7 +490,7 @@ export default function SaleDetail() {
             invoiceDiscount: discountPercent,
             invoiceDiscountAmount: invoiceLevelDiscount,
             previousOutstanding: previousOutstanding,
-            remark: remark.trim() || undefined,
+            remark: (sale.remark || "").trim() || undefined,
         };
 
         printA4Receipt(receiptData);
@@ -500,12 +501,6 @@ export default function SaleDetail() {
     const handleDownloadPdf = async () => {
         if (!sale) return;
 
-        try {
-            await saveRemarkIfNeeded();
-        } catch (err: any) {
-            showToast(err?.response?.data?.message || "Remark not saved", "error");
-        }
-
         const invoiceLevelDiscount = sale.invoiceDiscountAmount || 0;
         const base = (sale.totalAmount || 0) + invoiceLevelDiscount;
 
@@ -546,7 +541,7 @@ export default function SaleDetail() {
             invoiceDiscount: discountPercent,
             invoiceDiscountAmount: invoiceLevelDiscount,
             previousOutstanding: previousOutstanding,
-            remark: remark.trim() || undefined,
+            remark: (sale.remark || "").trim() || undefined,
         };
 
         try {
@@ -794,20 +789,11 @@ export default function SaleDetail() {
                     </div>
                 </div>
 
-                {/* REMARK */}
-                {!isEditing && (
-                    <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-3 flex flex-col sm:flex-row sm:items-center gap-2">
-                        <label className="text-[12px] font-semibold text-[#47547A] shrink-0">
-                            Remark (optional)
-                        </label>
-                        <input
-                            type="text"
-                            value={remark}
-                            onChange={(e) => setRemark(e.target.value)}
-                            maxLength={500}
-                            placeholder="Type a remark to print on the bill before bank details"
-                            className="w-full text-[13px] px-3 py-2 rounded-xl border border-black/10 focus:outline-none focus:border-[#3A5CEB]"
-                        />
+                {/* REMARK (read only in the detail view, edit it with Edit Invoice) */}
+                {!isEditing && sale.remark && (
+                    <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-3">
+                        <span className="text-[12px] font-semibold text-[#47547A]">Remark: </span>
+                        <span className="text-[13px]">{sale.remark}</span>
                     </div>
                 )}
 
@@ -884,6 +870,19 @@ export default function SaleDetail() {
                             <span className="text-xs text-[#64719A]">
                                 Original: {sale.createdAt ? new Date(sale.createdAt).toLocaleDateString() : 'N/A'}
                             </span>
+                        </div>
+
+                        {/* Remark Section */}
+                        <div className="flex items-center gap-4 flex-wrap border-t border-black/5 pt-3">
+                            <label className="text-[13px] font-medium text-[#47547A]">Remark (optional):</label>
+                            <input
+                                type="text"
+                                value={remark}
+                                onChange={(e) => setRemark(e.target.value)}
+                                maxLength={500}
+                                placeholder="Type a remark to print on the bill before bank details"
+                                className="flex-1 min-w-[200px] border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
+                            />
                         </div>
                     </div>
                 )}
