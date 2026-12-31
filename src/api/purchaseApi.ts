@@ -4,9 +4,11 @@ import { api } from "./axios";
 export interface Purchase {
     id: string;
     invoiceNumber: string;
+    purchaseNumber?: string;
     purchaseDate: string;
     grandTotal: number;
     supplierId: string;
+    status: number;
     balanceAmount: number;
     paidAmount: number;
 
@@ -30,6 +32,19 @@ export interface Purchase {
 }
 
 
+// Status in DB stays 0 after payments. Derive it from the amounts.
+// 3 = cancelled, 2 = fully paid, 1 = partial, 0 = pending
+const getPurchaseStatus = (p: any): number => {
+    if (Number(p.Status) === 3) return 3;
+
+    const balance = Number(p.BalanceAmount ?? 0);
+    const paid = Number(p.PaidAmount ?? 0);
+
+    if (balance <= 0) return 2;
+    if (paid > 0) return 1;
+    return 0;
+};
+
 export const getPurchases = async (): Promise<Purchase[]> => {
 
     const res = await api.get("/purchases");
@@ -46,7 +61,7 @@ export const getPurchases = async (): Promise<Purchase[]> => {
         grandTotal: Number(p.GrandTotal ?? 0),
 
         supplierId: p.SupplierId,
-        status: p.Status !== undefined ? p.Status : 0,
+        status: getPurchaseStatus(p),
 
         balanceAmount: Number(p.BalanceAmount ?? 0),
 
@@ -99,7 +114,7 @@ export const getPurchaseById = async (id: string) => {
 
         balanceAmount: Number(p.BalanceAmount ?? 0),
 
-        status: p.Status !== undefined ? p.Status : 0,
+        status: getPurchaseStatus(p),
 
         supplier: p.supplier
             ? {
