@@ -59,6 +59,7 @@ export const getSaleById = async (id: string) => {
         invoiceDiscountAmount: parseFloat(sale.InvoiceDiscount || "0"),
         returnedAmount: parseFloat(sale.ReturnedAmount || "0"),
         hasReturns: sale.HasReturns || false,
+        remark: sale.Remark || "",
         // Sum of this customer's other unpaid invoices, computed by the API
         previousOutstanding: parseFloat(sale.PreviousOutstanding || "0"),
 
@@ -143,6 +144,12 @@ export const returnSale = async (invoiceNumber: string) => {
 
 export const payCredits = async (saleId: string, amount: number) => {
     const res = await api.post(`/sales/pay-credits`, { saleId, amount });
+    return res.data;
+};
+
+// Save or clear the optional remark printed on the bill
+export const updateSaleRemark = async (id: string, remark: string) => {
+    const res = await api.put(`/sales/${id}/remark`, { remark });
     return res.data;
 };
 

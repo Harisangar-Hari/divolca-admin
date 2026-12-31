@@ -2,7 +2,7 @@ import { money } from "../utils/money";
 // src/pages/sales/SaleDetail.tsx
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { getSaleById, cancelSale, editSale, updateSaleItem, addSaleItem, removeSaleItem, recordDeliveryCollection } from "../api/salesApi";
+import { getSaleById, cancelSale, editSale, updateSaleItem, addSaleItem, removeSaleItem, recordDeliveryCollection, updateSaleRemark } from "../api/salesApi";
 import { getProducts } from "../api/productsApi";
 import { printA4Receipt, downloadA4ReceiptPdf, type ReceiptData } from "../utils/printA4Receipt";
 import { useToast } from "../store/toastStore";
@@ -18,6 +18,7 @@ export default function SaleDetail() {
     const { showToast } = useToast();
 
     const [sale, setSale] = useState<any>(null);
+    const [remark, setRemark] = useState("");
     const [loading, setLoading] = useState(true);
     const [isEditing, setIsEditing] = useState(false);
     const [editLoading, setEditLoading] = useState(false);
@@ -104,6 +105,7 @@ export default function SaleDetail() {
             const data = await getSaleById(id);
 
             setSale(data);
+            setRemark(data?.remark || "");
             setEditedItems({});
 
             // ✅ Set the date from the sale data
@@ -430,8 +432,22 @@ export default function SaleDetail() {
         }
     };
 
-    const handlePrint = () => {
+    const saveRemarkIfNeeded = async () => {
         if (!sale) return;
+        const next = (remark || "").trim();
+        if (next === (sale.remark || "").trim()) return;
+        await updateSaleRemark(sale.id, next);
+        setSale((prev: any) => ({ ...prev, remark: next }));
+    };
+
+    const handlePrint = async () => {
+        if (!sale) return;
+
+        try {
+            await saveRemarkIfNeeded();
+        } catch (err: any) {
+            showToast(err?.response?.data?.message || "Remark not saved", "error");
+        }
 
         const invoiceLevelDiscount = sale.invoiceDiscountAmount || 0;
         const base = (sale.totalAmount || 0) + invoiceLevelDiscount;
@@ -473,6 +489,7 @@ export default function SaleDetail() {
             invoiceDiscount: discountPercent,
             invoiceDiscountAmount: invoiceLevelDiscount,
             previousOutstanding: previousOutstanding,
+            remark: remark.trim() || undefined,
         };
 
         printA4Receipt(receiptData);
@@ -483,6 +500,12 @@ export default function SaleDetail() {
     const handleDownloadPdf = async () => {
         if (!sale) return;
 
+        try {
+            await saveRemarkIfNeeded();
+        } catch (err: any) {
+            showToast(err?.response?.data?.message || "Remark not saved", "error");
+        }
+
         const invoiceLevelDiscount = sale.invoiceDiscountAmount || 0;
         const base = (sale.totalAmount || 0) + invoiceLevelDiscount;
 
@@ -523,6 +546,7 @@ export default function SaleDetail() {
             invoiceDiscount: discountPercent,
             invoiceDiscountAmount: invoiceLevelDiscount,
             previousOutstanding: previousOutstanding,
+            remark: remark.trim() || undefined,
         };
 
         try {
@@ -769,6 +793,23 @@ export default function SaleDetail() {
                         </button>
                     </div>
                 </div>
+
+                {/* REMARK */}
+                {!isEditing && (
+                    <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-3 flex flex-col sm:flex-row sm:items-center gap-2">
+                        <label className="text-[12px] font-semibold text-[#47547A] shrink-0">
+                            Remark (optional)
+                        </label>
+                        <input
+                            type="text"
+                            value={remark}
+                            onChange={(e) => setRemark(e.target.value)}
+                            maxLength={500}
+                            placeholder="Type a remark to print on the bill before bank details"
+                            className="w-full text-[13px] px-3 py-2 rounded-xl border border-black/10 focus:outline-none focus:border-[#3A5CEB]"
+                        />
+                    </div>
+                )}
 
                 {/* CUSTOMER INFO */}
                 {sale.customer && (
