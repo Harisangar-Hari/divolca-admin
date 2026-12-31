@@ -18,6 +18,12 @@ interface Purchase {
     purchaseDate: string;
     itemsCount: number;
     status?: number;
+    items?: {
+        productId: string;
+        productName: string;
+        productBarcode: string;
+        productSku: string;
+    }[];
 }
 
 type StatusFilter = "all" | "pending" | "completed" | "cancelled";
@@ -83,7 +89,14 @@ export default function PurchaseList() {
                 (p.supplier?.name || p.supplierName || "")
                     .toLowerCase()
                     .includes(q) ||
-                (p.supplier?.phone || "").includes(q);
+                (p.supplier?.phone || "").includes(q) ||
+                // Search product names / barcodes / SKUs inside the purchase
+                (p.items || []).some(
+                    (it) =>
+                        (it.productName || "").toLowerCase().includes(q) ||
+                        (it.productBarcode || "").toLowerCase().includes(q) ||
+                        (it.productSku || "").toLowerCase().includes(q)
+                );
 
             // Date range
             const purchaseDate = new Date(p.purchaseDate);
@@ -283,7 +296,7 @@ export default function PurchaseList() {
                                     onChange={(e) =>
                                         setSearch(e.target.value)
                                     }
-                                    placeholder="Invoice, purchase #, supplier name/phone…"
+                                    placeholder="Invoice, purchase #, supplier, or product name…"
                                     className="w-full border border-black/10 bg-white rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                                 />
                             </div>
@@ -463,6 +476,33 @@ export default function PurchaseList() {
                                                     </span>
                                                 )}
                                             </p>
+
+                                            {(() => {
+                                                const q = search.toLowerCase().trim();
+                                                if (!q) return null;
+
+                                                const matchedItem = (p.items || []).find(
+                                                    (it) =>
+                                                        (it.productName || "").toLowerCase().includes(q) ||
+                                                        (it.productBarcode || "").toLowerCase().includes(q) ||
+                                                        (it.productSku || "").toLowerCase().includes(q)
+                                                );
+
+                                                // Don't show if it matched by invoice/supplier instead
+                                                const matchedByOther =
+                                                    (p.invoiceNumber || "").toLowerCase().includes(q) ||
+                                                    (p.purchaseNumber || "").toLowerCase().includes(q) ||
+                                                    (p.supplier?.name || p.supplierName || "").toLowerCase().includes(q) ||
+                                                    (p.supplier?.phone || "").includes(q);
+
+                                                if (!matchedItem || matchedByOther) return null;
+
+                                                return (
+                                                    <span className="text-[10px] font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full mt-1 inline-block">
+                                                        📦 {matchedItem.productName}
+                                                    </span>
+                                                );
+                                            })()}
                                         </div>
 
                                         {/* Right — amounts */}

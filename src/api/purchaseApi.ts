@@ -19,6 +19,14 @@ export interface Purchase {
     };
 
     itemsCount: number;
+
+    // Product names + barcodes + SKUs for search
+    items?: {
+        productId: string;
+        productName: string;
+        productBarcode: string;
+        productSku: string;
+    }[];
 }
 
 
@@ -55,6 +63,14 @@ export const getPurchases = async (): Promise<Purchase[]> => {
             }
             : null,
 
+
+        // Product names + barcodes + SKUs for search
+        items: (p.PurchaseItems || []).map((it: any) => ({
+            productId: it.ProductId,
+            productName: it.Products?.Name || "",
+            productBarcode: it.Products?.Barcode || "",
+            productSku: it.Products?.SKU || ""
+        })),
 
         itemsCount: p._count?.PurchaseItems ?? 0
     }));
